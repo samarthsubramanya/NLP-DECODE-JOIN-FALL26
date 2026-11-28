@@ -1,0 +1,677 @@
+{
+  "format": "sparse_input_provenance_v1",
+  "dataset": "spider_obfuscated",
+  "duckdb_version": "1.5.6",
+  "databases": [
+    {
+      "db_id": "battle_death",
+      "schema": "spider_204ec4d915250ee80bbf",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "death",
+          "caused_by_ship_id"
+        ],
+        [
+          "ship",
+          "lost_in_battle"
+        ]
+      ],
+      "target_columns": [
+        [
+          "battle",
+          "id"
+        ],
+        [
+          "ship",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "car_1",
+      "schema": "spider_fe225aecc7c068ae5925",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "car_makers",
+          "Country"
+        ],
+        [
+          "car_names",
+          "MakeId"
+        ],
+        [
+          "car_names",
+          "Model"
+        ],
+        [
+          "countries",
+          "Continent"
+        ],
+        [
+          "model_list",
+          "Maker"
+        ]
+      ],
+      "target_columns": [
+        [
+          "car_makers",
+          "Id"
+        ],
+        [
+          "cars_data",
+          "Id"
+        ],
+        [
+          "continents",
+          "ContId"
+        ],
+        [
+          "countries",
+          "CountryId"
+        ],
+        [
+          "model_list",
+          "Model"
+        ]
+      ]
+    },
+    {
+      "db_id": "concert_singer",
+      "schema": "spider_1907b3e05fb3afd4b2a4",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "concert",
+          "Stadium_ID"
+        ],
+        [
+          "singer_in_concert",
+          "Singer_ID"
+        ],
+        [
+          "singer_in_concert",
+          "concert_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "concert",
+          "concert_ID"
+        ],
+        [
+          "singer",
+          "Singer_ID"
+        ],
+        [
+          "stadium",
+          "Stadium_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "course_teach",
+      "schema": "spider_6d40e53c43a0c2068eb8",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "course_arrange",
+          "Course_ID"
+        ],
+        [
+          "course_arrange",
+          "Teacher_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "course",
+          "Course_ID"
+        ],
+        [
+          "teacher",
+          "Teacher_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "cre_Doc_Template_Mgt",
+      "schema": "spider_f855584fa0dc933f44bf",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "Documents",
+          "Template_ID"
+        ],
+        [
+          "Paragraphs",
+          "Document_ID"
+        ],
+        [
+          "Templates",
+          "Template_Type_Code"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Documents",
+          "Document_ID"
+        ],
+        [
+          "Ref_Template_Types",
+          "Template_Type_Code"
+        ],
+        [
+          "Templates",
+          "Template_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "dog_kennels",
+      "schema": "spider_98f78f8fb1ea2b5e33df",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "Dogs",
+          "breed_code"
+        ],
+        [
+          "Dogs",
+          "owner_id"
+        ],
+        [
+          "Dogs",
+          "size_code"
+        ],
+        [
+          "Treatments",
+          "dog_id"
+        ],
+        [
+          "Treatments",
+          "professional_id"
+        ],
+        [
+          "Treatments",
+          "treatment_type_code"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Breeds",
+          "breed_code"
+        ],
+        [
+          "Dogs",
+          "dog_id"
+        ],
+        [
+          "Owners",
+          "owner_id"
+        ],
+        [
+          "Professionals",
+          "professional_id"
+        ],
+        [
+          "Sizes",
+          "size_code"
+        ],
+        [
+          "Treatment_Types",
+          "treatment_type_code"
+        ]
+      ]
+    },
+    {
+      "db_id": "employee_hire_evaluation",
+      "schema": "spider_a744d0b433a7fc5de1b9",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "evaluation",
+          "Employee_ID"
+        ],
+        [
+          "hiring",
+          "Employee_ID"
+        ],
+        [
+          "hiring",
+          "Shop_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "employee",
+          "Employee_ID"
+        ],
+        [
+          "shop",
+          "Shop_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "flight_2",
+      "schema": "spider_629f9fdbc2c5915fcf36",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "flights",
+          "DestAirport"
+        ],
+        [
+          "flights",
+          "SourceAirport"
+        ]
+      ],
+      "target_columns": [
+        [
+          "airports",
+          "AirportCode"
+        ]
+      ]
+    },
+    {
+      "db_id": "museum_visit",
+      "schema": "spider_78fd939c664bef2525a9",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "visit",
+          "Museum_ID"
+        ],
+        [
+          "visit",
+          "visitor_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "museum",
+          "Museum_ID"
+        ],
+        [
+          "visitor",
+          "ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "network_1",
+      "schema": "spider_a232bf775e41b9eacb5a",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "Friend",
+          "friend_id"
+        ],
+        [
+          "Friend",
+          "student_id"
+        ],
+        [
+          "Likes",
+          "liked_id"
+        ],
+        [
+          "Likes",
+          "student_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Highschooler",
+          "ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "orchestra",
+      "schema": "spider_313b2fae18b167432d81",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "conductor",
+          "Conductor_ID"
+        ],
+        [
+          "performance",
+          "Orchestra_ID"
+        ],
+        [
+          "show",
+          "Performance_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "orchestra",
+          "Conductor_ID"
+        ],
+        [
+          "orchestra",
+          "Orchestra_ID"
+        ],
+        [
+          "performance",
+          "Performance_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "pets_1",
+      "schema": "spider_5f1d255046b57c01ffab",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "Has_Pet",
+          "PetID"
+        ],
+        [
+          "Has_Pet",
+          "StuID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Pets",
+          "PetID"
+        ],
+        [
+          "Student",
+          "StuID"
+        ]
+      ]
+    },
+    {
+      "db_id": "poker_player",
+      "schema": "spider_3193f478bd5c888afd7d",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "poker_player",
+          "People_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "people",
+          "People_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "real_estate_properties",
+      "schema": "spider_6a0e3f7535ef75c7bb7e",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "Other_Available_Features",
+          "feature_type_code"
+        ],
+        [
+          "Other_Property_Features",
+          "feature_id"
+        ],
+        [
+          "Other_Property_Features",
+          "property_id"
+        ],
+        [
+          "Properties",
+          "property_type_code"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Other_Available_Features",
+          "feature_id"
+        ],
+        [
+          "Properties",
+          "property_id"
+        ],
+        [
+          "Ref_Feature_Types",
+          "feature_type_code"
+        ],
+        [
+          "Ref_Property_Types",
+          "property_type_code"
+        ]
+      ]
+    },
+    {
+      "db_id": "singer",
+      "schema": "spider_801eb48e9ceb7493ef6e",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "song",
+          "Singer_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "singer",
+          "Singer_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "student_transcripts_tracking",
+      "schema": "spider_6ec120376f2ca138ece5",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "Degree_Programs",
+          "department_id"
+        ],
+        [
+          "Sections",
+          "course_id"
+        ],
+        [
+          "Student_Enrolment",
+          "degree_program_id"
+        ],
+        [
+          "Student_Enrolment",
+          "semester_id"
+        ],
+        [
+          "Student_Enrolment",
+          "student_id"
+        ],
+        [
+          "Student_Enrolment_Courses",
+          "course_id"
+        ],
+        [
+          "Student_Enrolment_Courses",
+          "student_enrolment_id"
+        ],
+        [
+          "Students",
+          "current_address_id"
+        ],
+        [
+          "Students",
+          "permanent_address_id"
+        ],
+        [
+          "Transcript_Contents",
+          "student_course_id"
+        ],
+        [
+          "Transcript_Contents",
+          "transcript_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Addresses",
+          "address_id"
+        ],
+        [
+          "Courses",
+          "course_id"
+        ],
+        [
+          "Degree_Programs",
+          "degree_program_id"
+        ],
+        [
+          "Departments",
+          "department_id"
+        ],
+        [
+          "Semesters",
+          "semester_id"
+        ],
+        [
+          "Student_Enrolment",
+          "student_enrolment_id"
+        ],
+        [
+          "Student_Enrolment_Courses",
+          "student_course_id"
+        ],
+        [
+          "Students",
+          "student_id"
+        ],
+        [
+          "Transcripts",
+          "transcript_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "tvshow",
+      "schema": "spider_4e1a70f97b99653ccba7",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "Cartoon",
+          "Channel"
+        ],
+        [
+          "TV_series",
+          "Channel"
+        ]
+      ],
+      "target_columns": [
+        [
+          "TV_Channel",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "voter_1",
+      "schema": "spider_68bc0c1d4077f4bfd598",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "AREA_CODE_STATE",
+          "state"
+        ],
+        [
+          "VOTES",
+          "contestant_number"
+        ]
+      ],
+      "target_columns": [
+        [
+          "CONTESTANTS",
+          "contestant_number"
+        ],
+        [
+          "VOTES",
+          "state"
+        ]
+      ]
+    },
+    {
+      "db_id": "world_1",
+      "schema": "spider_d9f27f70b36dba1ffced",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "city",
+          "CountryCode"
+        ],
+        [
+          "countrylanguage",
+          "CountryCode"
+        ]
+      ],
+      "target_columns": [
+        [
+          "country",
+          "Code"
+        ]
+      ]
+    },
+    {
+      "db_id": "wta_1",
+      "schema": "spider_b268efe35bce00110340",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "source_columns": [
+        [
+          "matches",
+          "loser_id"
+        ],
+        [
+          "matches",
+          "winner_id"
+        ],
+        [
+          "rankings",
+          "player_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "players",
+          "player_id"
+        ]
+      ]
+    }
+  ],
+  "perturbation": "evals.sparse_conditions; all trusted relationship columns, not only queried edges",
+  "variant_construction": "documented values; constraints removed; positional column renaming for obfuscated",
+  "original_manifest_sha256": "4b1a3ebe718c0de9b5fed9592be477dfa47e80910bb4b7dbd4d4ee002bf46ea5",
+  "retired_gold": {
+    "questions": 239,
+    "conditions": 1912,
+    "questions.jsonl_sha256": "6381fd912be41a8274fd4898b8d8a047e3749de2df5e22de262b0c2c96ff7eb4",
+    "conditions.jsonl_sha256": "7e23787331ecba935ea9561d92acce3cfc1064a878792f425a1687ed296436f9"
+  },
+  "purpose": "Source and mask provenance only; not a question corpus. The controlled template corpus has been retired."
+}

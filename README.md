@@ -56,11 +56,27 @@ code/
   datasets/                  raw KaggleDBQA and FIBEN (retrieval only)
 ```
 
+Get the JoinGR source from the public archive and extract it into the sibling
+directory above. The archive contains the repository contents directly, including
+`joingraph/` and `data/`:
+
+```bash
+curl -fL https://anonymous.4open.science/api/repo/JoinGR-E656/zip -o /tmp/JoinGR-E656.zip
+mkdir ../JoinGR-E656
+python -m zipfile -e /tmp/JoinGR-E656.zip ../JoinGR-E656
+```
+
 Python 3.11 or later:
 
 ```bash
 pip install -r requirements.txt
 ```
+
+On macOS, PyTorch, FAISS and scikit-learn wheels may bundle separate OpenMP
+runtimes, causing a native crash when used together. If that happens, run
+`python evals/share_openmp_macos.py` in the active environment. It links FAISS and
+scikit-learn to PyTorch's ABI-compatible runtime and keeps the original libraries
+as backups. It does not enable duplicate-runtime suppression.
 
 Download the benchmark files (about 20 GB). `src/duckdb_driver.py` reads this folder, or `$DECODE_JOIN_DUCKDB_DIR`, and otherwise downloads each file from Hugging Face when first used.
 
@@ -136,6 +152,159 @@ Batching (`--batch-columns`, `--batch-candidates`) is off by default. We don't r
 ```bash
 python -m pytest tests -q
 ```
+
+### Portable natural-language sparse gold
+
+Use `out/sparse_filtered/<benchmark>_<variant>/` for the original
+benchmark natural-language questions, with SQL and labels mapped to stripped or
+obfuscated schemas. The natural language is preserved verbatim.
+
+Build the frozen question sets once, using the `nlp` environment and cached data:
+
+```bash
+conda activate nlp
+python evals/build_sparse_nl_gold.py
+```
+
+The builder uses the original sources configured by `out/filtered/*/summary.json`
+(or the existing filtered question file). A compact, source-attributed copy of
+KaggleDBQA's original questions is in `data/kaggledbqa/questions.jsonl`. Questions
+must read at least two real tables, resolve against the documented schema, and
+bind in DuckDB. Rejections, including dialect/type incompatibilities, are saved in
+`rejected.jsonl`. Selection never depends on a sparse answer or a model output.
+The same question IDs and NL are used for stripped and obfuscated variants;
+scope-aware renaming changes physical SQL columns while preserving CTE/output aliases.
+
+Each variant has one fixed `questions.jsonl` and `manifest.json`. Rebuilding an
+identical question set is a no-op; changing it requires a new versioned `--out`.
+Do not overwrite the question set to accommodate a particular rate or seed.
+
+Generate condition observations separately, against an actual sparse copy:
+
+```bash
+python evals/observe_sparse_nl_gold.py \
+  --gold out/sparse_filtered/beaver_obfuscated \
+  --db-dir out/sparse_runs/beaver_obfuscated/fk_null_0.9_s0/databases
+```
+
+The input directory follows the filenames/schemas in
+`out/filtered/<variant>/databases.json`. Its `condition.json` identifies the
+condition; `provenance_manifest` records the source data and selected perturbation
+columns. Existing `gold_manifest` metadata is also supported. For externally
+sparsified inputs without that metadata, supply
+`--mode`, `--rate`, and `--seed`; rates and seeds need not have appeared in the
+original experiments. The command reads databases read-only and does not inject
+sparsity. Use `--out` to choose an observation directory; existing observations
+are not overwritten.
+
+```text
+out/sparse_filtered/beaver_obfuscated/
+  questions.jsonl                         # fixed original NL, SQL, tables, joins
+  manifest.json                           # frozen questions hash and provenance
+  rejected.jsonl
+  conditions/
+    clean_0_s0/
+      conditions.jsonl
+      manifest.json
+    fk_null_0.9_s0/
+      conditions.jsonl
+      manifest.json
+```
+
+Each condition retains **every frozen question**, including empty results and SQL
+execution failures. Successful references contain result row counts, typed sample
+rows, and exact multiset/order hashes. Duplicate result rows are preserved.
+Timeouts, result-size limits, and errors have separate statuses and are never
+treated as empty or correct answers. Defaults are 5 seconds and 100,000 result
+rows per query; adjust `--timeout` and `--max-rows` when needed. `zero_answer` means
+an empty result set; a scalar aggregate of zero is recorded as `scalar_zero`.
+Floating-point tolerance and ordering within ties require separate evaluation;
+an exact fingerprint is not a general semantic SQL-equivalence judge.
+
+Potential impact is the intersection of SQL column lineage and the actual
+generator's selected perturbation columns (or sampled tables). With an unknown
+external mask, impact stays unknown and the gold remains usable. `--mask` can
+supply JSON with `columns: [[db, table, shown_column], ...]` and
+`tables: [[db, table], ...]`. Optional `--reference <clean-observation-directory>`
+records whether successful results differ from the clean reference. Neither
+impact nor changed/empty results filters the question set.
+
+The corpus inherits original benchmark SQL semantics over the available records.
+It does not automatically rewrite joins or claim to recover information removed
+by sparsification. Completeness wording is flagged for domain review. Join
+metrics exclude queries whose full requirements cannot be represented as exact
+equality pairs (for example non-equality joins, alternative predicates, and
+ambiguous/repeated table references); their table metrics remain available.
+
+The existing scorer/retriever accept a separate `--conditions` directory:
+
+```bash
+python evals/retrieve_sparse_gold.py \
+  --gold out/sparse_filtered/beaver_obfuscated \
+  --conditions out/sparse_filtered/beaver_obfuscated/conditions/fk_null_0.9_s0 \
+  --graph out/sparse_runs/beaver_obfuscated/fk_null_0.9_s0/stats_graph.json \
+  --encoder minilm --method merged --out out/eval/natural_sparse_retrieval.jsonl
+```
+
+The pipeline runner also supports portable gold and creates its condition file
+automatically after materialization. Portable runs default to
+`out/sparse_runs/nl/<dataset>/<condition>/`, separate from older template runs.
+For example, a previously unlisted rate and seed:
+
+```bash
+python evals/run_sparse_pipeline.py --dataset beaver_obfuscated \
+  --gold out/sparse_filtered/beaver_obfuscated \
+  --mode fk_null --rate 0.75 --seed 7 --encoder minilm --method merged \
+  --no-llm
+```
+
+Omit `--no-llm` to include LLM adjudication/descriptions/refinement. Building or
+observing the gold requires no LLM calls. Retrieval scores still measure schema
+recovery; generating SQL and comparing its execution is a separate task.
+
+The BEAVER matrix also uses the portable NL corpora by default:
+
+```bash
+python evals/run_sparse_matrix.py --include-clean --jobs 2
+```
+
+It generates a separate condition file in each run and saves comparisons under
+`out/eval/sparsity/beaver_nl_matrix_s0/` (workspaces under
+`out/sparse_runs/beaver_nl_matrix_s0/`). Earlier template predictions are not
+reused for the NL question set.
+
+Add `--reuse-inputs` to reuse existing materialized BEAVER copies read-only while
+rerunning key/join inference and NL evaluation. The runner checks the condition
+and original source/mask contract before linking the input directory. Stage 1
+profiles are reused only when the profiler/driver code, original command, seed,
+DuckDB version, schema coverage, and input timestamps still match; otherwise
+profiling reruns. Cache provenance is saved in `profile_cache.json`.
+Standalone runs accept `--input-dir <existing-databases-directory>` for the same
+purpose. Raw single-query encodings are cached across conditions; repeated graph
+scores are memoized without changing JoinGR's formulas or rankings.
+
+Compare the old NL/SQL gold and portable gold after completing that matrix:
+
+```bash
+python evals/compare_sparse_gold.py
+```
+
+This compares the original 7,961-question filtered pool, the historical 120-query
+DW retrieval benchmark, and the new 6,068-question corpus on identical saved
+graphs with the same 381-table pool. It reuses existing rankings and only ranks
+additional question texts. Outputs under
+`out/eval/sparsity/beaver_old_vs_sparse_gold_s0/` include precision, recall, F1,
+all-table recovery, shared-question differences, corpus/label audits, and counts
+of table-complete questions that still lack required join edges. Different
+full-cohort scores reflect selection/composition; shared-question results and
+added join diagnostics should be used to assess evaluation improvements.
+
+Shared schema and sparsification helpers live in `evals/sparse_gold_common.py`.
+The former template builder and generated template corpora have been retired.
+Original source/mask metadata for existing sparse inputs is preserved under
+`out/sparse_filtered/provenance/`; saved inputs and condition observations refer
+to those records. Historical template scores and run snapshots remain as records
+of those experiments. Use the portable NL commands above for new evaluations.
 
 ### Results
 

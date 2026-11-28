@@ -1,0 +1,123 @@
+{
+  "format": "sparse_input_provenance_v1",
+  "dataset": "kaggledbqa_stripped",
+  "duckdb_version": "1.5.6",
+  "databases": [
+    {
+      "db_id": "Pesticide",
+      "schema": "kaggledbqa_1b7ac7352774db42bfeb",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [
+        [
+          "resultsdata15",
+          "sample_pk"
+        ]
+      ],
+      "target_columns": [
+        [
+          "sampledata15",
+          "sample_pk"
+        ]
+      ]
+    },
+    {
+      "db_id": "StudentMathScore",
+      "schema": "kaggledbqa_b3bd767bb63f0ba3f44d",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "TheHistoryofBaseball",
+      "schema": "kaggledbqa_5431e8c054cdb59b62f9",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [
+        [
+          "hall_of_fame",
+          "player_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "player",
+          "player_id"
+        ],
+        [
+          "player_award",
+          "player_id"
+        ],
+        [
+          "player_award_vote",
+          "player_id"
+        ],
+        [
+          "salary",
+          "player_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "WhatCDHipHop",
+      "schema": "kaggledbqa_30d35f1d61f421494231",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [
+        [
+          "tags",
+          "id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "torrents",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "GeoNuclearData",
+      "schema": "kaggledbqa_e2da50e8c056c070e61a",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "GreaterManchesterCrime",
+      "schema": "kaggledbqa_02426ad0426c13e86c01",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "USWildFires",
+      "schema": "kaggledbqa_8a9459df84dfadeb322f",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "WorldSoccerDataBase",
+      "schema": "kaggledbqa_e0e62b0c86604542c870",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "source_columns": [],
+      "target_columns": []
+    }
+  ],
+  "perturbation": "evals.sparse_conditions; all trusted relationship columns, not only queried edges",
+  "variant_construction": "documented values; constraints removed; positional column renaming for obfuscated",
+  "original_manifest_sha256": "c0b31d124ee4542ba6729ad56a1fe5db3ac5402e586677dc406ac519ac4e36c4",
+  "retired_gold": {
+    "questions": 26,
+    "conditions": 208,
+    "questions.jsonl_sha256": "9fe87673bfab96838f5253dd4089577619f2c52f11cbacb73cc2930c8a933745",
+    "conditions.jsonl_sha256": "b54e6f91b1ce986a21d0565175ac953bce5be290f475773ef492d3c7283d118c"
+  },
+  "purpose": "Source and mask provenance only; not a question corpus. The controlled template corpus has been retired."
+}

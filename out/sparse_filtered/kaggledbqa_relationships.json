@@ -1,0 +1,130 @@
+{
+  "source": "https://github.com/Chia-Hsuan-Lee/KaggleDBQA/blob/main/KaggleDBQA_tables.json",
+  "databases": [
+    {
+      "db_id": "WorldSoccerDataBase",
+      "relationships": []
+    },
+    {
+      "db_id": "Pesticide",
+      "relationships": [
+        {
+          "pairs": [
+            [
+              [
+                "sampledata15",
+                "sample_pk"
+              ],
+              [
+                "resultsdata15",
+                "sample_pk"
+              ]
+            ]
+          ],
+          "provenance": "KaggleDBQA_tables.json foreign_keys"
+        }
+      ]
+    },
+    {
+      "db_id": "USWildFires",
+      "relationships": []
+    },
+    {
+      "db_id": "GeoNuclearData",
+      "relationships": []
+    },
+    {
+      "db_id": "WhatCDHipHop",
+      "relationships": [
+        {
+          "pairs": [
+            [
+              [
+                "torrents",
+                "id"
+              ],
+              [
+                "tags",
+                "id"
+              ]
+            ]
+          ],
+          "provenance": "KaggleDBQA_tables.json foreign_keys"
+        }
+      ]
+    },
+    {
+      "db_id": "TheHistoryofBaseball",
+      "relationships": [
+        {
+          "pairs": [
+            [
+              [
+                "player_award",
+                "player_id"
+              ],
+              [
+                "hall_of_fame",
+                "player_id"
+              ]
+            ]
+          ],
+          "provenance": "KaggleDBQA_tables.json foreign_keys"
+        },
+        {
+          "pairs": [
+            [
+              [
+                "player_award_vote",
+                "player_id"
+              ],
+              [
+                "hall_of_fame",
+                "player_id"
+              ]
+            ]
+          ],
+          "provenance": "KaggleDBQA_tables.json foreign_keys"
+        },
+        {
+          "pairs": [
+            [
+              [
+                "salary",
+                "player_id"
+              ],
+              [
+                "hall_of_fame",
+                "player_id"
+              ]
+            ]
+          ],
+          "provenance": "KaggleDBQA_tables.json foreign_keys"
+        },
+        {
+          "pairs": [
+            [
+              [
+                "player",
+                "player_id"
+              ],
+              [
+                "hall_of_fame",
+                "player_id"
+              ]
+            ]
+          ],
+          "provenance": "KaggleDBQA_tables.json foreign_keys"
+        }
+      ]
+    },
+    {
+      "db_id": "StudentMathScore",
+      "relationships": []
+    },
+    {
+      "db_id": "GreaterManchesterCrime",
+      "relationships": []
+    }
+  ]
+}

@@ -1,0 +1,3302 @@
+{
+  "format": "portable_sparse_nl_v1",
+  "dataset": "fiben_obfuscated",
+  "benchmark": "fiben",
+  "duckdb_version": "1.5.6",
+  "questions": 275,
+  "rejected": 23,
+  "rejection_reasons": {
+    "clean_bind_error": 23
+  },
+  "join_evaluable_questions": 128,
+  "semantic_review_flagged_questions": 42,
+  "selection": "original NL; at least two resolved base tables; SQL qualifies and binds on documented data; no sparse-answer filtering",
+  "semantics": "inherits original benchmark SQL; completeness flags require domain review before making stronger NL semantic claims",
+  "conditions": "generated separately from any actual corresponding sparse database; rates and seeds are unrestricted",
+  "databases": [
+    {
+      "db_id": "FIBEN",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_fiben.duckdb",
+      "source_bytes": 318255104,
+      "schema": "fiben_5bcd33a420a7364d3c78",
+      "source_columns": [
+        [
+          "ACCOUNTSPAYABLEANDACCRUEDLIABILITIES",
+          "ACCOUNTSPAYABLEANDACCRUEDLIABILITIESID"
+        ],
+        [
+          "ACCOUNTSPAYABLEDETAILS",
+          "ACCOUNTSPAYABLEDETAILSID"
+        ],
+        [
+          "ACCRUEDLIABILITIES",
+          "ACCRUEDLIABILITIESID"
+        ],
+        [
+          "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS",
+          "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSID"
+        ],
+        [
+          "ADDRESS",
+          "ISINDEXTO"
+        ],
+        [
+          "ALLOWANCEFORCREDITLOSSES",
+          "ALLOWANCEFORCREDITLOSSESID"
+        ],
+        [
+          "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE",
+          "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHAREID"
+        ],
+        [
+          "ASSET",
+          "ASSETID"
+        ],
+        [
+          "ASSETIMPAIRMENTCHARGES",
+          "ASSETIMPAIRMENTCHARGESID"
+        ],
+        [
+          "ASSETRETIREMENTOBLIGATIONDISCLOSURE",
+          "ASSETRETIREMENTOBLIGATIONDISCLOSUREID"
+        ],
+        [
+          "AVAILABLEFORSALESECURITIES",
+          "AVAILABLEFORSALESECURITIESID"
+        ],
+        [
+          "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS",
+          "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTSID"
+        ],
+        [
+          "BUSINESSACQUISITIONPROFORMAINFORMATION",
+          "BUSINESSACQUISITIONPROFORMAINFORMATIONID"
+        ],
+        [
+          "BUSINESSCOMBINATIONDISCLOSURE",
+          "BUSINESSCOMBINATIONDISCLOSUREID"
+        ],
+        [
+          "CAPITALUNITS",
+          "CAPITALUNITSID"
+        ],
+        [
+          "CASHANDCASHEQUIVALENTS",
+          "CASHANDCASHEQUIVALENTSID"
+        ],
+        [
+          "CASHANDCASHEQUIVALENTSDISCLOSURE",
+          "CASHANDCASHEQUIVALENTSDISCLOSUREID"
+        ],
+        [
+          "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS",
+          "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTSID"
+        ],
+        [
+          "CHANGEINACCOUNTINGESTIMATE",
+          "CHANGEINACCOUNTINGESTIMATEID"
+        ],
+        [
+          "CHANGESINFAIRVALUEOFPLANASSETS",
+          "CHANGESINFAIRVALUEOFPLANASSETSID"
+        ],
+        [
+          "COMMITMENTSCONTINGENCIESANDGUARANTEES",
+          "COMMITMENTSCONTINGENCIESANDGUARANTEESID"
+        ],
+        [
+          "COMPREHENSIVEINCOME",
+          "COMPREHENSIVEINCOMEID"
+        ],
+        [
+          "COMPREHENSIVEINCOMELOSS",
+          "COMPREHENSIVEINCOMELOSSID"
+        ],
+        [
+          "CONTRACT",
+          "HASCONTRACTPARTY"
+        ],
+        [
+          "CONTRACT",
+          "ISMANAGEDBY"
+        ],
+        [
+          "CONTRACTPARTY",
+          "CONTRACTPARTYID"
+        ],
+        [
+          "CONVERSIONOFSTOCK",
+          "CONVERSIONOFSTOCKID"
+        ],
+        [
+          "CORPORATION",
+          "CORPORATIONID"
+        ],
+        [
+          "CORPORATION",
+          "ISCLASSIFIEDBY"
+        ],
+        [
+          "CORPORATION",
+          "ISDOMICILEDIN"
+        ],
+        [
+          "COSTMETHODINVESTMENTS",
+          "COSTMETHODINVESTMENTSID"
+        ],
+        [
+          "COSTSOFRETIREMENTPLANS",
+          "COSTSOFRETIREMENTPLANSID"
+        ],
+        [
+          "DEBT",
+          "DEBTID"
+        ],
+        [
+          "DEBTCONVERSION",
+          "DEBTCONVERSIONID"
+        ],
+        [
+          "DEFERREDTAXASSETSANDLIABILITIES",
+          "DEFERREDTAXASSETSANDLIABILITIESID"
+        ],
+        [
+          "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSS",
+          "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSSID"
+        ],
+        [
+          "DERIVATIVE",
+          "DERIVATIVEID"
+        ],
+        [
+          "DISCLOSURE",
+          "DISCLOSUREID"
+        ],
+        [
+          "DISTRIBUTIONTOOWNER",
+          "DISTRIBUTIONTOOWNERID"
+        ],
+        [
+          "DIVIDENDPAYMENTRESTRICTIONS",
+          "DIVIDENDPAYMENTRESTRICTIONSID"
+        ],
+        [
+          "DIVIDENDSPAYABLE",
+          "DIVIDENDSPAYABLEID"
+        ],
+        [
+          "EFFECTIVEINCOMETAXRATERECONCILIATION",
+          "EFFECTIVEINCOMETAXRATERECONCILIATIONID"
+        ],
+        [
+          "ELEMENTOFFINANCIALSTATEMENT",
+          "ELEMENTOFFINANCIALSTATEMENTID"
+        ],
+        [
+          "ELEMENTSOFFINANCIALREPORT",
+          "ISMEMBEROF"
+        ],
+        [
+          "EMAILADDRESS",
+          "EMAILADDRESSID"
+        ],
+        [
+          "ENTITYLOCATION",
+          "ENTITYLOCATIONID"
+        ],
+        [
+          "EQUITY",
+          "EQUITYID"
+        ],
+        [
+          "EQUITYMETHODINVESTMENTS",
+          "EQUITYMETHODINVESTMENTSID"
+        ],
+        [
+          "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS",
+          "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTSID"
+        ],
+        [
+          "EXPENSE",
+          "EXPENSEID"
+        ],
+        [
+          "EXTINGUISHMENTOFDEBT",
+          "EXTINGUISHMENTOFDEBTID"
+        ],
+        [
+          "EXTRAORDINARYITEMS",
+          "EXTRAORDINARYITEMSID"
+        ],
+        [
+          "FINANCIALINSTRUMENT",
+          "FINANCIALINSTRUMENTID"
+        ],
+        [
+          "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION",
+          "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTIONID"
+        ],
+        [
+          "FINANCIALMETRICS",
+          "FINANCIALMETRICSID"
+        ],
+        [
+          "FINANCIALREPORT",
+          "ISPROVIDEDBY"
+        ],
+        [
+          "FINANCIALSERVICEACCOUNT",
+          "ISMANAGEDBY"
+        ],
+        [
+          "FINANCIALSERVICEACCOUNT",
+          "ISOWNEDBY"
+        ],
+        [
+          "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES",
+          "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSESID"
+        ],
+        [
+          "FINANCINGRECEIVABLECREDITQUALITYINDICATORS",
+          "FINANCINGRECEIVABLECREDITQUALITYINDICATORSID"
+        ],
+        [
+          "FINANCINGRECEIVABLES",
+          "FINANCINGRECEIVABLESID"
+        ],
+        [
+          "FINANCINGRECEIVABLESPASTDUE",
+          "FINANCINGRECEIVABLESPASTDUEID"
+        ],
+        [
+          "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS",
+          "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGSID"
+        ],
+        [
+          "FOREIGNCURRENCYTRANSLATION",
+          "FOREIGNCURRENCYTRANSLATIONID"
+        ],
+        [
+          "FORWARDCONTRACTINDEXEDTOISSUERSEQUITY",
+          "FORWARDCONTRACTINDEXEDTOISSUERSEQUITYID"
+        ],
+        [
+          "FRESHSTARTADJUSTMENTS",
+          "FRESHSTARTADJUSTMENTSID"
+        ],
+        [
+          "GAINLOSSONINVESTMENTS",
+          "GAINLOSSONINVESTMENTSID"
+        ],
+        [
+          "GOODWILL",
+          "GOODWILLID"
+        ],
+        [
+          "GUARANTEES",
+          "GUARANTEESID"
+        ],
+        [
+          "GUARANTOROBLIGATIONS",
+          "GUARANTOROBLIGATIONSID"
+        ],
+        [
+          "HELDTOMATURITYSECURITIES",
+          "HELDTOMATURITYSECURITIESID"
+        ],
+        [
+          "HOLDING",
+          "ISHELDBY"
+        ],
+        [
+          "HOLDING",
+          "REFERSTO"
+        ],
+        [
+          "IMPAIREDFINANCINGRECEIVABLES",
+          "IMPAIREDFINANCINGRECEIVABLESID"
+        ],
+        [
+          "INCOMETAXCONTINGENCY",
+          "INCOMETAXCONTINGENCYID"
+        ],
+        [
+          "INDEFINITELIVEDINTANGIBLEASSETS",
+          "INDEFINITELIVEDINTANGIBLEASSETSID"
+        ],
+        [
+          "INDUSTRYSECTORCLASSIFIER",
+          "ISDEFINEDBY"
+        ],
+        [
+          "INTANGIBLEASSETSANDGOODWILL",
+          "INTANGIBLEASSETSANDGOODWILLID"
+        ],
+        [
+          "INTERESTANDOTHERINCOME",
+          "INTERESTANDOTHERINCOMEID"
+        ],
+        [
+          "INTERESTCOSTSINCURRED",
+          "INTERESTCOSTSINCURREDID"
+        ],
+        [
+          "INVENTORYCURRENT",
+          "INVENTORYCURRENTID"
+        ],
+        [
+          "INVENTORYNONCURRENT",
+          "INVENTORYNONCURRENTID"
+        ],
+        [
+          "INVESTMENTINCOME",
+          "INVESTMENTINCOMEID"
+        ],
+        [
+          "INVESTMENTSANDOTHERNONCURRENTASSETS",
+          "INVESTMENTSANDOTHERNONCURRENTASSETSID"
+        ],
+        [
+          "LIABILITY",
+          "LIABILITYID"
+        ],
+        [
+          "LINEOFCREDITFACILITY",
+          "LINEOFCREDITFACILITYID"
+        ],
+        [
+          "LISTEDSECURITY",
+          "HASLASTTRADEDVALUE"
+        ],
+        [
+          "LISTEDSECURITY",
+          "LISTEDSECURITYID"
+        ],
+        [
+          "LONGLIVEDASSETSHELDFORSALE",
+          "LONGLIVEDASSETSHELDFORSALEID"
+        ],
+        [
+          "LONGLIVEDASSETSTOBEABANDONED",
+          "LONGLIVEDASSETSTOBEABANDONEDID"
+        ],
+        [
+          "LONGTERMDEBT",
+          "LONGTERMDEBTID"
+        ],
+        [
+          "LONGTERMDEBTMATURITIES",
+          "LONGTERMDEBTMATURITIESID"
+        ],
+        [
+          "LONGTERMPURCHASECOMMITMENT",
+          "LONGTERMPURCHASECOMMITMENTID"
+        ],
+        [
+          "LOSS",
+          "LOSSID"
+        ],
+        [
+          "MARKETABLESECURITIES",
+          "MARKETABLESECURITIESID"
+        ],
+        [
+          "MONETARYAMOUNT",
+          "HASCURRENCY"
+        ],
+        [
+          "NETPERIODICBENEFITCOSTNOTYETRECOGNIZED",
+          "NETPERIODICBENEFITCOSTNOTYETRECOGNIZEDID"
+        ],
+        [
+          "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION",
+          "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTIONID"
+        ],
+        [
+          "NONCONTROLLINGINTEREST",
+          "NONCONTROLLINGINTERESTID"
+        ],
+        [
+          "OPERATINGLOSSCARRYFORWARDS",
+          "OPERATINGLOSSCARRYFORWARDSID"
+        ],
+        [
+          "OTHERASSETS",
+          "OTHERASSETSID"
+        ],
+        [
+          "OTHERASSETSANDOTHERLIABILITIES",
+          "OTHERASSETSANDOTHERLIABILITIESID"
+        ],
+        [
+          "OTHERASSETSDISCLOSURE",
+          "OTHERASSETSDISCLOSUREID"
+        ],
+        [
+          "OTHERASSETSNONCURRENT",
+          "OTHERASSETSNONCURRENTID"
+        ],
+        [
+          "OTHERLIABILITIESDISCLOSURE",
+          "OTHERLIABILITIESDISCLOSUREID"
+        ],
+        [
+          "OTHERNONOPERATINGINCOMEEXPENSE",
+          "OTHERNONOPERATINGINCOMEEXPENSEID"
+        ],
+        [
+          "OTHEROWNERSHIPINTERESTS",
+          "OTHEROWNERSHIPINTERESTSID"
+        ],
+        [
+          "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS",
+          "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGSID"
+        ],
+        [
+          "PERSON",
+          "HASCITIZENSHIP"
+        ],
+        [
+          "PERSON",
+          "HASPLACEOFBIRTH"
+        ],
+        [
+          "PERSON",
+          "PERSONID"
+        ],
+        [
+          "PHONENUMBER",
+          "PHONENUMBERID"
+        ],
+        [
+          "POSTALADDRESS",
+          "HASCOUNTRY"
+        ],
+        [
+          "POSTALADDRESS",
+          "POSTALADDRESSID"
+        ],
+        [
+          "PREFERREDSTOCK",
+          "PREFERREDSTOCKID"
+        ],
+        [
+          "PRODUCTWARRANTYLIABILITY",
+          "PRODUCTWARRANTYLIABILITYID"
+        ],
+        [
+          "PROPERTYMANAGEMENTFEE",
+          "PROPERTYMANAGEMENTFEEID"
+        ],
+        [
+          "PROPERTYPLANTANDEQUIPMENT",
+          "PROPERTYPLANTANDEQUIPMENTID"
+        ],
+        [
+          "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES",
+          "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURESID"
+        ],
+        [
+          "PROPERTYPLANTANDEQUIPMENTUSEFULLIVES",
+          "PROPERTYPLANTANDEQUIPMENTUSEFULLIVESID"
+        ],
+        [
+          "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE",
+          "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASEID"
+        ],
+        [
+          "REALESTATEPROPERTIES",
+          "REALESTATEPROPERTIESID"
+        ],
+        [
+          "REALIZEDGAINLOSS",
+          "REALIZEDGAINLOSSID"
+        ],
+        [
+          "REALIZEDGAINLOSSONINVESTMENTS",
+          "REALIZEDGAINLOSSONINVESTMENTSID"
+        ],
+        [
+          "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED",
+          "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATEDID"
+        ],
+        [
+          "RECORDEDUNCONDITIONALPURCHASEOBLIGATION",
+          "RECORDEDUNCONDITIONALPURCHASEOBLIGATIONID"
+        ],
+        [
+          "REDEEMABLENONCONTROLLINGINTEREST",
+          "REDEEMABLENONCONTROLLINGINTERESTID"
+        ],
+        [
+          "RELATEDPARTYTRANSACTIONSBYRELATEDPARTY",
+          "RELATEDPARTYTRANSACTIONSBYRELATEDPARTYID"
+        ],
+        [
+          "RENTEXPENSE",
+          "RENTEXPENSEID"
+        ],
+        [
+          "RESTRICTEDCASHANDCASHEQUIVALENTS",
+          "RESTRICTEDCASHANDCASHEQUIVALENTSID"
+        ],
+        [
+          "RESTRUCTURINGANDRELATEDCOSTS",
+          "RESTRUCTURINGANDRELATEDCOSTSID"
+        ],
+        [
+          "REVENUE",
+          "REVENUEID"
+        ],
+        [
+          "SALELEASEBACKTRANSACTION",
+          "SALELEASEBACKTRANSACTIONID"
+        ],
+        [
+          "SECURITIESTRANSACTION",
+          "HASPRICE"
+        ],
+        [
+          "SECURITIESTRANSACTION",
+          "ISFACILITATEDBY"
+        ],
+        [
+          "SECURITIESTRANSACTION",
+          "REFERSTO"
+        ],
+        [
+          "SECURITY",
+          "ISPROVIDEDBY"
+        ],
+        [
+          "SECURITY",
+          "ISTRADEDON"
+        ],
+        [
+          "SHAREBASEDCOMPENSATIONACTIVITY",
+          "SHAREBASEDCOMPENSATIONACTIVITYID"
+        ],
+        [
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUE",
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUEID"
+        ],
+        [
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUE",
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUEID"
+        ],
+        [
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLE",
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLEID"
+        ],
+        [
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLE",
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLEID"
+        ],
+        [
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVEST",
+          "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVESTID"
+        ],
+        [
+          "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY",
+          "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITYID"
+        ],
+        [
+          "SHORTTERMDEBT",
+          "SHORTTERMDEBTID"
+        ],
+        [
+          "STOCKHOLDERSEQUITY",
+          "STOCKHOLDERSEQUITYID"
+        ],
+        [
+          "SUBSEQUENTEVENTS",
+          "SUBSEQUENTEVENTSID"
+        ],
+        [
+          "TAXCREDITCARRYFORWARD",
+          "TAXCREDITCARRYFORWARDID"
+        ],
+        [
+          "TRADINGSECURITIESANDOTHERTRADINGASSETS",
+          "TRADINGSECURITIESANDOTHERTRADINGASSETSID"
+        ],
+        [
+          "TREASURYSTOCK",
+          "TREASURYSTOCKID"
+        ],
+        [
+          "UNREALIZEDGAINLOSSONINVESTMENTS",
+          "UNREALIZEDGAINLOSSONINVESTMENTSID"
+        ],
+        [
+          "UNREALIZEDLOSSONINVESTMENTS",
+          "UNREALIZEDLOSSONINVESTMENTSID"
+        ],
+        [
+          "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION",
+          "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONID"
+        ],
+        [
+          "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE",
+          "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSUREID"
+        ],
+        [
+          "VALUATIONALLOWANCE",
+          "VALUATIONALLOWANCEID"
+        ],
+        [
+          "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE",
+          "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSUREID"
+        ],
+        [
+          "VIRTUALADDRESS",
+          "VIRTUALADDRESSID"
+        ],
+        [
+          "WEIGHTEDAVERAGENUMBEROFSHARES",
+          "WEIGHTEDAVERAGENUMBEROFSHARESID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "ADDRESS",
+          "POSTALADDRESS"
+        ],
+        [
+          "ADDRESS",
+          "VIRTUALADDRESS"
+        ],
+        [
+          "AUTONOMOUSAGENT",
+          "AUTONOMOUSAGENTID"
+        ],
+        [
+          "CONTRACTPARTY",
+          "CONTRACTPARTYID"
+        ],
+        [
+          "CORPORATION",
+          "CORPORATIONID"
+        ],
+        [
+          "COUNTRY",
+          "COUNTRYID"
+        ],
+        [
+          "CURRENCY",
+          "CURRENCYID"
+        ],
+        [
+          "DISCLOSURE",
+          "DISCLOSUREID"
+        ],
+        [
+          "ELEMENTOFFINANCIALSTATEMENT",
+          "ELEMENTOFFINANCIALSTATEMENTID"
+        ],
+        [
+          "ELEMENTSOFFINANCIALREPORT",
+          "ELEMENTSOFFINANCIALREPORTID"
+        ],
+        [
+          "FINANCIALMARKET",
+          "FINANCIALMARKETID"
+        ],
+        [
+          "FINANCIALREPORT",
+          "FINANCIALREPORTID"
+        ],
+        [
+          "FINANCIALSERVICEACCOUNT",
+          "FINANCIALSERVICEACCOUNTID"
+        ],
+        [
+          "INDUSTRYSECTORCLASSIFICATIONSCHEME",
+          "INDUSTRYSECTORCLASSIFICATIONSCHEMEID"
+        ],
+        [
+          "INDUSTRYSECTORCLASSIFIER",
+          "INDUSTRYSECTORCLASSIFIERID"
+        ],
+        [
+          "LISTEDSECURITY",
+          "LISTEDSECURITYID"
+        ],
+        [
+          "MONETARYAMOUNT",
+          "MONETARYAMOUNTID"
+        ],
+        [
+          "PERSON",
+          "PERSONID"
+        ],
+        [
+          "SECURITY",
+          "SECURITYID"
+        ],
+        [
+          "VIRTUALADDRESS",
+          "VIRTUALADDRESSID"
+        ]
+      ]
+    }
+  ],
+  "schema": {
+    "FIBEN": {
+      "accountspayableandaccruedliabilities": {
+        "accountspayableandaccruedliabilitiesid": {
+          "table": "ACCOUNTSPAYABLEANDACCRUEDLIABILITIES",
+          "column": "ACCOUNTSPAYABLEANDACCRUEDLIABILITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ACCOUNTSPAYABLEANDACCRUEDLIABILITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "accountspayabledetails": {
+        "accountspayabledetailsid": {
+          "table": "ACCOUNTSPAYABLEDETAILS",
+          "column": "ACCOUNTSPAYABLEDETAILSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ACCOUNTSPAYABLEDETAILS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "accruedliabilities": {
+        "accruedliabilitiesid": {
+          "table": "ACCRUEDLIABILITIES",
+          "column": "ACCRUEDLIABILITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ACCRUEDLIABILITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "accumulatedothercomprehensiveincomeloss": {
+        "accumulatedothercomprehensiveincomelossid": {
+          "table": "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS",
+          "column": "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "address": {
+        "addressid": {
+          "table": "ADDRESS",
+          "column": "ADDRESSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "isindexto": {
+          "table": "ADDRESS",
+          "column": "ISINDEXTO",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "postaladdress": {
+          "table": "ADDRESS",
+          "column": "POSTALADDRESS",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "virtualaddress": {
+          "table": "ADDRESS",
+          "column": "VIRTUALADDRESS",
+          "type": "BIGINT",
+          "position": 4
+        }
+      },
+      "allowanceforcreditlosses": {
+        "allowanceforcreditlossesid": {
+          "table": "ALLOWANCEFORCREDITLOSSES",
+          "column": "ALLOWANCEFORCREDITLOSSESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ALLOWANCEFORCREDITLOSSES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "antidilutivesecuritiesexcludedfromcomputationofearningspershare": {
+        "antidilutivesecuritiesexcludedfromcomputationofearningspershareid": {
+          "table": "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE",
+          "column": "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHAREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "asset": {
+        "assetid": {
+          "table": "ASSET",
+          "column": "ASSETID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ASSET",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "assetimpairmentcharges": {
+        "assetimpairmentchargesid": {
+          "table": "ASSETIMPAIRMENTCHARGES",
+          "column": "ASSETIMPAIRMENTCHARGESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ASSETIMPAIRMENTCHARGES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "assetretirementobligationdisclosure": {
+        "assetretirementobligationdisclosureid": {
+          "table": "ASSETRETIREMENTOBLIGATIONDISCLOSURE",
+          "column": "ASSETRETIREMENTOBLIGATIONDISCLOSUREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ASSETRETIREMENTOBLIGATIONDISCLOSURE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "autonomousagent": {
+        "autonomousagentid": {
+          "table": "AUTONOMOUSAGENT",
+          "column": "AUTONOMOUSAGENTID",
+          "type": "BIGINT",
+          "position": 1
+        }
+      },
+      "availableforsalesecurities": {
+        "availableforsalesecuritiesid": {
+          "table": "AVAILABLEFORSALESECURITIES",
+          "column": "AVAILABLEFORSALESECURITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "AVAILABLEFORSALESECURITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "businessacquisitionintegrationrestructuringandotherrelatedcosts": {
+        "businessacquisitionintegrationrestructuringandotherrelatedcostsid": {
+          "table": "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS",
+          "column": "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "businessacquisitionproformainformation": {
+        "businessacquisitionproformainformationid": {
+          "table": "BUSINESSACQUISITIONPROFORMAINFORMATION",
+          "column": "BUSINESSACQUISITIONPROFORMAINFORMATIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "BUSINESSACQUISITIONPROFORMAINFORMATION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "businesscombinationdisclosure": {
+        "businesscombinationdisclosureid": {
+          "table": "BUSINESSCOMBINATIONDISCLOSURE",
+          "column": "BUSINESSCOMBINATIONDISCLOSUREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "BUSINESSCOMBINATIONDISCLOSURE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "capitalunits": {
+        "capitalunitsid": {
+          "table": "CAPITALUNITS",
+          "column": "CAPITALUNITSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "CAPITALUNITS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "cashandcashequivalents": {
+        "cashandcashequivalentsid": {
+          "table": "CASHANDCASHEQUIVALENTS",
+          "column": "CASHANDCASHEQUIVALENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "CASHANDCASHEQUIVALENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "cashandcashequivalentsdisclosure": {
+        "cashandcashequivalentsdisclosureid": {
+          "table": "CASHANDCASHEQUIVALENTSDISCLOSURE",
+          "column": "CASHANDCASHEQUIVALENTSDISCLOSUREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "CASHANDCASHEQUIVALENTSDISCLOSURE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "cashcashequivalentsandshortterminvestments": {
+        "cashcashequivalentsandshortterminvestmentsid": {
+          "table": "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS",
+          "column": "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "changeinaccountingestimate": {
+        "changeinaccountingestimateid": {
+          "table": "CHANGEINACCOUNTINGESTIMATE",
+          "column": "CHANGEINACCOUNTINGESTIMATEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "CHANGEINACCOUNTINGESTIMATE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "changesinfairvalueofplanassets": {
+        "changesinfairvalueofplanassetsid": {
+          "table": "CHANGESINFAIRVALUEOFPLANASSETS",
+          "column": "CHANGESINFAIRVALUEOFPLANASSETSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "CHANGESINFAIRVALUEOFPLANASSETS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "commitmentscontingenciesandguarantees": {
+        "commitmentscontingenciesandguaranteesid": {
+          "table": "COMMITMENTSCONTINGENCIESANDGUARANTEES",
+          "column": "COMMITMENTSCONTINGENCIESANDGUARANTEESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "COMMITMENTSCONTINGENCIESANDGUARANTEES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "comprehensiveincome": {
+        "comprehensiveincomeid": {
+          "table": "COMPREHENSIVEINCOME",
+          "column": "COMPREHENSIVEINCOMEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "COMPREHENSIVEINCOME",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "comprehensiveincomeloss": {
+        "comprehensiveincomelossid": {
+          "table": "COMPREHENSIVEINCOMELOSS",
+          "column": "COMPREHENSIVEINCOMELOSSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "COMPREHENSIVEINCOMELOSS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "contract": {
+        "contractid": {
+          "table": "CONTRACT",
+          "column": "CONTRACTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hascontractparty": {
+          "table": "CONTRACT",
+          "column": "HASCONTRACTPARTY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "ismanagedby": {
+          "table": "CONTRACT",
+          "column": "ISMANAGEDBY",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "haseffectivedate": {
+          "table": "CONTRACT",
+          "column": "HASEFFECTIVEDATE",
+          "type": "TIMESTAMP",
+          "position": 4
+        },
+        "hasposition": {
+          "table": "CONTRACT",
+          "column": "HASPOSITION",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "hasexpirationdate": {
+          "table": "CONTRACT",
+          "column": "HASEXPIRATIONDATE",
+          "type": "TIMESTAMP",
+          "position": 6
+        },
+        "hastitle": {
+          "table": "CONTRACT",
+          "column": "HASTITLE",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "contractparty": {
+        "contractpartyid": {
+          "table": "CONTRACTPARTY",
+          "column": "CONTRACTPARTYID",
+          "type": "BIGINT",
+          "position": 1
+        }
+      },
+      "conversionofstock": {
+        "conversionofstockid": {
+          "table": "CONVERSIONOFSTOCK",
+          "column": "CONVERSIONOFSTOCKID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "CONVERSIONOFSTOCK",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "corporation": {
+        "corporationid": {
+          "table": "CORPORATION",
+          "column": "CORPORATIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "isclassifiedby": {
+          "table": "CORPORATION",
+          "column": "ISCLASSIFIEDBY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "isdomiciledin": {
+          "table": "CORPORATION",
+          "column": "ISDOMICILEDIN",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "hastickersymbol": {
+          "table": "CORPORATION",
+          "column": "HASTICKERSYMBOL",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "haslegalname": {
+          "table": "CORPORATION",
+          "column": "HASLEGALNAME",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "costmethodinvestments": {
+        "costmethodinvestmentsid": {
+          "table": "COSTMETHODINVESTMENTS",
+          "column": "COSTMETHODINVESTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "COSTMETHODINVESTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "costsofretirementplans": {
+        "costsofretirementplansid": {
+          "table": "COSTSOFRETIREMENTPLANS",
+          "column": "COSTSOFRETIREMENTPLANSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "COSTSOFRETIREMENTPLANS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "country": {
+        "countryid": {
+          "table": "COUNTRY",
+          "column": "COUNTRYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "COUNTRY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "hasnumericcountrycode": {
+          "table": "COUNTRY",
+          "column": "HASNUMERICCOUNTRYCODE",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "currency": {
+        "currencyid": {
+          "table": "CURRENCY",
+          "column": "CURRENCYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasnumericcode": {
+          "table": "CURRENCY",
+          "column": "HASNUMERICCODE",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "hascurrencyname": {
+          "table": "CURRENCY",
+          "column": "HASCURRENCYNAME",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "hasminorunit": {
+          "table": "CURRENCY",
+          "column": "HASMINORUNIT",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "debt": {
+        "debtid": {
+          "table": "DEBT",
+          "column": "DEBTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DEBT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "debtconversion": {
+        "debtconversionid": {
+          "table": "DEBTCONVERSION",
+          "column": "DEBTCONVERSIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DEBTCONVERSION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "deferredtaxassetsandliabilities": {
+        "deferredtaxassetsandliabilitiesid": {
+          "table": "DEFERREDTAXASSETSANDLIABILITIES",
+          "column": "DEFERREDTAXASSETSANDLIABILITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DEFERREDTAXASSETSANDLIABILITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "definedbenefitplanamountsrecognizedinothercomprehensiveincomeloss": {
+        "definedbenefitplanamountsrecognizedinothercomprehensiveincomelossid": {
+          "table": "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSS",
+          "column": "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "derivative": {
+        "derivativeid": {
+          "table": "DERIVATIVE",
+          "column": "DERIVATIVEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DERIVATIVE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "disclosure": {
+        "disclosureid": {
+          "table": "DISCLOSURE",
+          "column": "DISCLOSUREID",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "hasmetricyearcalendar": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICYEARCALENDAR",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "hasmetricstartdate": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICSTARTDATE",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "hasdocumenttype": {
+          "table": "DISCLOSURE",
+          "column": "HASDOCUMENTTYPE",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "hasmetricendquarter": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICENDQUARTER",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "hasunit": {
+          "table": "DISCLOSURE",
+          "column": "HASUNIT",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "applicableperiod": {
+          "table": "DISCLOSURE",
+          "column": "APPLICABLEPERIOD",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "hasuniqueidentifier": {
+          "table": "DISCLOSURE",
+          "column": "HASUNIQUEIDENTIFIER",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "hasmetricenddate": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICENDDATE",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "iscomputed": {
+          "table": "DISCLOSURE",
+          "column": "ISCOMPUTED",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "hasmetricvalue": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICVALUE",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "hasmetricyearfiscal": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICYEARFISCAL",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "hasurl": {
+          "table": "DISCLOSURE",
+          "column": "HASURL",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "hasmetriccontextdimensions": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICCONTEXTDIMENSIONS",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "hasmetricstartquarter": {
+          "table": "DISCLOSURE",
+          "column": "HASMETRICSTARTQUARTER",
+          "type": "VARCHAR",
+          "position": 15
+        }
+      },
+      "distributiontoowner": {
+        "distributiontoownerid": {
+          "table": "DISTRIBUTIONTOOWNER",
+          "column": "DISTRIBUTIONTOOWNERID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DISTRIBUTIONTOOWNER",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "dividendpaymentrestrictions": {
+        "dividendpaymentrestrictionsid": {
+          "table": "DIVIDENDPAYMENTRESTRICTIONS",
+          "column": "DIVIDENDPAYMENTRESTRICTIONSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DIVIDENDPAYMENTRESTRICTIONS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "dividendspayable": {
+        "dividendspayableid": {
+          "table": "DIVIDENDSPAYABLE",
+          "column": "DIVIDENDSPAYABLEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "DIVIDENDSPAYABLE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "effectiveincometaxratereconciliation": {
+        "effectiveincometaxratereconciliationid": {
+          "table": "EFFECTIVEINCOMETAXRATERECONCILIATION",
+          "column": "EFFECTIVEINCOMETAXRATERECONCILIATIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "EFFECTIVEINCOMETAXRATERECONCILIATION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "elementoffinancialstatement": {
+        "elementoffinancialstatementid": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "ELEMENTOFFINANCIALSTATEMENTID",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "hasmetricyearcalendar": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICYEARCALENDAR",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "hasmetricstartdate": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICSTARTDATE",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "hasdocumenttype": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASDOCUMENTTYPE",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "hasmetricendquarter": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICENDQUARTER",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "hasunit": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASUNIT",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "applicableperiod": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "APPLICABLEPERIOD",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "hasuniqueidentifier": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASUNIQUEIDENTIFIER",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "hasmetricenddate": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICENDDATE",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "iscomputed": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "ISCOMPUTED",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "hasmetricvalue": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICVALUE",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "hasmetricyearfiscal": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICYEARFISCAL",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "hasurl": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASURL",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "hasmetriccontextdimensions": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICCONTEXTDIMENSIONS",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "hasmetricstartquarter": {
+          "table": "ELEMENTOFFINANCIALSTATEMENT",
+          "column": "HASMETRICSTARTQUARTER",
+          "type": "VARCHAR",
+          "position": 15
+        }
+      },
+      "elementsoffinancialreport": {
+        "elementsoffinancialreportid": {
+          "table": "ELEMENTSOFFINANCIALREPORT",
+          "column": "ELEMENTSOFFINANCIALREPORTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "ismemberof": {
+          "table": "ELEMENTSOFFINANCIALREPORT",
+          "column": "ISMEMBEROF",
+          "type": "BIGINT",
+          "position": 2
+        }
+      },
+      "emailaddress": {
+        "emailaddressid": {
+          "table": "EMAILADDRESS",
+          "column": "EMAILADDRESSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasvalue": {
+          "table": "EMAILADDRESS",
+          "column": "HASVALUE",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "entitylocation": {
+        "entitylocationid": {
+          "table": "ENTITYLOCATION",
+          "column": "ENTITYLOCATIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ENTITYLOCATION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "equity": {
+        "equityid": {
+          "table": "EQUITY",
+          "column": "EQUITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "EQUITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "equitymethodinvestments": {
+        "equitymethodinvestmentsid": {
+          "table": "EQUITYMETHODINVESTMENTS",
+          "column": "EQUITYMETHODINVESTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "EQUITYMETHODINVESTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "errorcorrectionsandpriorperiodadjustments": {
+        "errorcorrectionsandpriorperiodadjustmentsid": {
+          "table": "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS",
+          "column": "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "expense": {
+        "expenseid": {
+          "table": "EXPENSE",
+          "column": "EXPENSEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "EXPENSE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "extinguishmentofdebt": {
+        "extinguishmentofdebtid": {
+          "table": "EXTINGUISHMENTOFDEBT",
+          "column": "EXTINGUISHMENTOFDEBTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "EXTINGUISHMENTOFDEBT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "extraordinaryitems": {
+        "extraordinaryitemsid": {
+          "table": "EXTRAORDINARYITEMS",
+          "column": "EXTRAORDINARYITEMSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "EXTRAORDINARYITEMS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financialinstrument": {
+        "financialinstrumentid": {
+          "table": "FINANCIALINSTRUMENT",
+          "column": "FINANCIALINSTRUMENTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "istransferable": {
+          "table": "FINANCIALINSTRUMENT",
+          "column": "ISTRANSFERABLE",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financialinstrumentssubjecttomandatoryredemption": {
+        "financialinstrumentssubjecttomandatoryredemptionid": {
+          "table": "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION",
+          "column": "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financialmarket": {
+        "financialmarketid": {
+          "table": "FINANCIALMARKET",
+          "column": "FINANCIALMARKETID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCIALMARKET",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financialmetrics": {
+        "financialmetricsid": {
+          "table": "FINANCIALMETRICS",
+          "column": "FINANCIALMETRICSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCIALMETRICS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financialreport": {
+        "financialreportid": {
+          "table": "FINANCIALREPORT",
+          "column": "FINANCIALREPORTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "isprovidedby": {
+          "table": "FINANCIALREPORT",
+          "column": "ISPROVIDEDBY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "hasuniqueidentifier": {
+          "table": "FINANCIALREPORT",
+          "column": "HASUNIQUEIDENTIFIER",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "financialserviceaccount": {
+        "financialserviceaccountid": {
+          "table": "FINANCIALSERVICEACCOUNT",
+          "column": "FINANCIALSERVICEACCOUNTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "isownedby": {
+          "table": "FINANCIALSERVICEACCOUNT",
+          "column": "ISOWNEDBY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "ismanagedby": {
+          "table": "FINANCIALSERVICEACCOUNT",
+          "column": "ISMANAGEDBY",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "hasaccountnumber": {
+          "table": "FINANCIALSERVICEACCOUNT",
+          "column": "HASACCOUNTNUMBER",
+          "type": "INTEGER",
+          "position": 4
+        },
+        "hasstartdate": {
+          "table": "FINANCIALSERVICEACCOUNT",
+          "column": "HASSTARTDATE",
+          "type": "TIMESTAMP",
+          "position": 5
+        }
+      },
+      "financingreceivableallowanceforcreditlosses": {
+        "financingreceivableallowanceforcreditlossesid": {
+          "table": "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES",
+          "column": "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financingreceivablecreditqualityindicators": {
+        "financingreceivablecreditqualityindicatorsid": {
+          "table": "FINANCINGRECEIVABLECREDITQUALITYINDICATORS",
+          "column": "FINANCINGRECEIVABLECREDITQUALITYINDICATORSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCINGRECEIVABLECREDITQUALITYINDICATORS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financingreceivables": {
+        "financingreceivablesid": {
+          "table": "FINANCINGRECEIVABLES",
+          "column": "FINANCINGRECEIVABLESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCINGRECEIVABLES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financingreceivablespastdue": {
+        "financingreceivablespastdueid": {
+          "table": "FINANCINGRECEIVABLESPASTDUE",
+          "column": "FINANCINGRECEIVABLESPASTDUEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCINGRECEIVABLESPASTDUE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "financingreceivabletroubleddebtrestructurings": {
+        "financingreceivabletroubleddebtrestructuringsid": {
+          "table": "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS",
+          "column": "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "foreigncurrencytranslation": {
+        "foreigncurrencytranslationid": {
+          "table": "FOREIGNCURRENCYTRANSLATION",
+          "column": "FOREIGNCURRENCYTRANSLATIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FOREIGNCURRENCYTRANSLATION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "forwardcontractindexedtoissuersequity": {
+        "forwardcontractindexedtoissuersequityid": {
+          "table": "FORWARDCONTRACTINDEXEDTOISSUERSEQUITY",
+          "column": "FORWARDCONTRACTINDEXEDTOISSUERSEQUITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FORWARDCONTRACTINDEXEDTOISSUERSEQUITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "freshstartadjustments": {
+        "freshstartadjustmentsid": {
+          "table": "FRESHSTARTADJUSTMENTS",
+          "column": "FRESHSTARTADJUSTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "FRESHSTARTADJUSTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "gainlossoninvestments": {
+        "gainlossoninvestmentsid": {
+          "table": "GAINLOSSONINVESTMENTS",
+          "column": "GAINLOSSONINVESTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "GAINLOSSONINVESTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "goodwill": {
+        "goodwillid": {
+          "table": "GOODWILL",
+          "column": "GOODWILLID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "GOODWILL",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "guarantees": {
+        "guaranteesid": {
+          "table": "GUARANTEES",
+          "column": "GUARANTEESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "GUARANTEES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "guarantorobligations": {
+        "guarantorobligationsid": {
+          "table": "GUARANTOROBLIGATIONS",
+          "column": "GUARANTOROBLIGATIONSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "GUARANTOROBLIGATIONS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "heldtomaturitysecurities": {
+        "heldtomaturitysecuritiesid": {
+          "table": "HELDTOMATURITYSECURITIES",
+          "column": "HELDTOMATURITYSECURITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "HELDTOMATURITYSECURITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "holding": {
+        "holdingid": {
+          "table": "HOLDING",
+          "column": "HOLDINGID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "isheldby": {
+          "table": "HOLDING",
+          "column": "ISHELDBY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "refersto": {
+          "table": "HOLDING",
+          "column": "REFERSTO",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "hasdescription": {
+          "table": "HOLDING",
+          "column": "HASDESCRIPTION",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "hascount": {
+          "table": "HOLDING",
+          "column": "HASCOUNT",
+          "type": "DOUBLE",
+          "position": 5
+        }
+      },
+      "impairedfinancingreceivables": {
+        "impairedfinancingreceivablesid": {
+          "table": "IMPAIREDFINANCINGRECEIVABLES",
+          "column": "IMPAIREDFINANCINGRECEIVABLESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "IMPAIREDFINANCINGRECEIVABLES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "incometaxcontingency": {
+        "incometaxcontingencyid": {
+          "table": "INCOMETAXCONTINGENCY",
+          "column": "INCOMETAXCONTINGENCYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INCOMETAXCONTINGENCY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "indefinitelivedintangibleassets": {
+        "indefinitelivedintangibleassetsid": {
+          "table": "INDEFINITELIVEDINTANGIBLEASSETS",
+          "column": "INDEFINITELIVEDINTANGIBLEASSETSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INDEFINITELIVEDINTANGIBLEASSETS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "industrysectorclassificationscheme": {
+        "industrysectorclassificationschemeid": {
+          "table": "INDUSTRYSECTORCLASSIFICATIONSCHEME",
+          "column": "INDUSTRYSECTORCLASSIFICATIONSCHEMEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasdescription": {
+          "table": "INDUSTRYSECTORCLASSIFICATIONSCHEME",
+          "column": "HASDESCRIPTION",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "hasname": {
+          "table": "INDUSTRYSECTORCLASSIFICATIONSCHEME",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "industrysectorclassifier": {
+        "industrysectorclassifierid": {
+          "table": "INDUSTRYSECTORCLASSIFIER",
+          "column": "INDUSTRYSECTORCLASSIFIERID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "isdefinedby": {
+          "table": "INDUSTRYSECTORCLASSIFIER",
+          "column": "ISDEFINEDBY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "hasuniqueidentifier": {
+          "table": "INDUSTRYSECTORCLASSIFIER",
+          "column": "HASUNIQUEIDENTIFIER",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "hasdescription": {
+          "table": "INDUSTRYSECTORCLASSIFIER",
+          "column": "HASDESCRIPTION",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "hasnumericcode": {
+          "table": "INDUSTRYSECTORCLASSIFIER",
+          "column": "HASNUMERICCODE",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "hasformalname": {
+          "table": "INDUSTRYSECTORCLASSIFIER",
+          "column": "HASFORMALNAME",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      },
+      "intangibleassetsandgoodwill": {
+        "intangibleassetsandgoodwillid": {
+          "table": "INTANGIBLEASSETSANDGOODWILL",
+          "column": "INTANGIBLEASSETSANDGOODWILLID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INTANGIBLEASSETSANDGOODWILL",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "interestandotherincome": {
+        "interestandotherincomeid": {
+          "table": "INTERESTANDOTHERINCOME",
+          "column": "INTERESTANDOTHERINCOMEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INTERESTANDOTHERINCOME",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "interestcostsincurred": {
+        "interestcostsincurredid": {
+          "table": "INTERESTCOSTSINCURRED",
+          "column": "INTERESTCOSTSINCURREDID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INTERESTCOSTSINCURRED",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "inventorycurrent": {
+        "inventorycurrentid": {
+          "table": "INVENTORYCURRENT",
+          "column": "INVENTORYCURRENTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INVENTORYCURRENT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "inventorynoncurrent": {
+        "inventorynoncurrentid": {
+          "table": "INVENTORYNONCURRENT",
+          "column": "INVENTORYNONCURRENTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INVENTORYNONCURRENT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "investmentincome": {
+        "investmentincomeid": {
+          "table": "INVESTMENTINCOME",
+          "column": "INVESTMENTINCOMEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INVESTMENTINCOME",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "investmentsandothernoncurrentassets": {
+        "investmentsandothernoncurrentassetsid": {
+          "table": "INVESTMENTSANDOTHERNONCURRENTASSETS",
+          "column": "INVESTMENTSANDOTHERNONCURRENTASSETSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "INVESTMENTSANDOTHERNONCURRENTASSETS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "liability": {
+        "liabilityid": {
+          "table": "LIABILITY",
+          "column": "LIABILITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LIABILITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "lineofcreditfacility": {
+        "lineofcreditfacilityid": {
+          "table": "LINEOFCREDITFACILITY",
+          "column": "LINEOFCREDITFACILITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LINEOFCREDITFACILITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "listedsecurity": {
+        "listedsecurityid": {
+          "table": "LISTEDSECURITY",
+          "column": "LISTEDSECURITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "haslasttradedvalue": {
+          "table": "LISTEDSECURITY",
+          "column": "HASLASTTRADEDVALUE",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "haslistingdate": {
+          "table": "LISTEDSECURITY",
+          "column": "HASLISTINGDATE",
+          "type": "TIMESTAMP",
+          "position": 3
+        },
+        "hastickersymbol": {
+          "table": "LISTEDSECURITY",
+          "column": "HASTICKERSYMBOL",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "haslegalname": {
+          "table": "LISTEDSECURITY",
+          "column": "HASLEGALNAME",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "longlivedassetsheldforsale": {
+        "longlivedassetsheldforsaleid": {
+          "table": "LONGLIVEDASSETSHELDFORSALE",
+          "column": "LONGLIVEDASSETSHELDFORSALEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LONGLIVEDASSETSHELDFORSALE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "longlivedassetstobeabandoned": {
+        "longlivedassetstobeabandonedid": {
+          "table": "LONGLIVEDASSETSTOBEABANDONED",
+          "column": "LONGLIVEDASSETSTOBEABANDONEDID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LONGLIVEDASSETSTOBEABANDONED",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "longtermdebt": {
+        "longtermdebtid": {
+          "table": "LONGTERMDEBT",
+          "column": "LONGTERMDEBTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LONGTERMDEBT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "longtermdebtmaturities": {
+        "longtermdebtmaturitiesid": {
+          "table": "LONGTERMDEBTMATURITIES",
+          "column": "LONGTERMDEBTMATURITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LONGTERMDEBTMATURITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "longtermpurchasecommitment": {
+        "longtermpurchasecommitmentid": {
+          "table": "LONGTERMPURCHASECOMMITMENT",
+          "column": "LONGTERMPURCHASECOMMITMENTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LONGTERMPURCHASECOMMITMENT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "loss": {
+        "lossid": {
+          "table": "LOSS",
+          "column": "LOSSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "LOSS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "marketablesecurities": {
+        "marketablesecuritiesid": {
+          "table": "MARKETABLESECURITIES",
+          "column": "MARKETABLESECURITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "MARKETABLESECURITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "monetaryamount": {
+        "monetaryamountid": {
+          "table": "MONETARYAMOUNT",
+          "column": "MONETARYAMOUNTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hascurrency": {
+          "table": "MONETARYAMOUNT",
+          "column": "HASCURRENCY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "hasamount": {
+          "table": "MONETARYAMOUNT",
+          "column": "HASAMOUNT",
+          "type": "DOUBLE",
+          "position": 3
+        }
+      },
+      "netperiodicbenefitcostnotyetrecognized": {
+        "netperiodicbenefitcostnotyetrecognizedid": {
+          "table": "NETPERIODICBENEFITCOSTNOTYETRECOGNIZED",
+          "column": "NETPERIODICBENEFITCOSTNOTYETRECOGNIZEDID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "NETPERIODICBENEFITCOSTNOTYETRECOGNIZED",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "newaccountingpronouncementearlyadoption": {
+        "newaccountingpronouncementearlyadoptionid": {
+          "table": "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION",
+          "column": "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "noncontrollinginterest": {
+        "noncontrollinginterestid": {
+          "table": "NONCONTROLLINGINTEREST",
+          "column": "NONCONTROLLINGINTERESTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "NONCONTROLLINGINTEREST",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "operatinglosscarryforwards": {
+        "operatinglosscarryforwardsid": {
+          "table": "OPERATINGLOSSCARRYFORWARDS",
+          "column": "OPERATINGLOSSCARRYFORWARDSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OPERATINGLOSSCARRYFORWARDS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "otherassets": {
+        "otherassetsid": {
+          "table": "OTHERASSETS",
+          "column": "OTHERASSETSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHERASSETS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "otherassetsandotherliabilities": {
+        "otherassetsandotherliabilitiesid": {
+          "table": "OTHERASSETSANDOTHERLIABILITIES",
+          "column": "OTHERASSETSANDOTHERLIABILITIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHERASSETSANDOTHERLIABILITIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "otherassetsdisclosure": {
+        "otherassetsdisclosureid": {
+          "table": "OTHERASSETSDISCLOSURE",
+          "column": "OTHERASSETSDISCLOSUREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHERASSETSDISCLOSURE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "otherassetsnoncurrent": {
+        "otherassetsnoncurrentid": {
+          "table": "OTHERASSETSNONCURRENT",
+          "column": "OTHERASSETSNONCURRENTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHERASSETSNONCURRENT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "otherliabilitiesdisclosure": {
+        "otherliabilitiesdisclosureid": {
+          "table": "OTHERLIABILITIESDISCLOSURE",
+          "column": "OTHERLIABILITIESDISCLOSUREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHERLIABILITIESDISCLOSURE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "othernonoperatingincomeexpense": {
+        "othernonoperatingincomeexpenseid": {
+          "table": "OTHERNONOPERATINGINCOMEEXPENSE",
+          "column": "OTHERNONOPERATINGINCOMEEXPENSEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHERNONOPERATINGINCOMEEXPENSE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "otherownershipinterests": {
+        "otherownershipinterestsid": {
+          "table": "OTHEROWNERSHIPINTERESTS",
+          "column": "OTHEROWNERSHIPINTERESTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHEROWNERSHIPINTERESTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "otherthantemporaryimpairmentcreditlossesrecognizedinearnings": {
+        "otherthantemporaryimpairmentcreditlossesrecognizedinearningsid": {
+          "table": "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS",
+          "column": "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "person": {
+        "personid": {
+          "table": "PERSON",
+          "column": "PERSONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasplaceofbirth": {
+          "table": "PERSON",
+          "column": "HASPLACEOFBIRTH",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "hascitizenship": {
+          "table": "PERSON",
+          "column": "HASCITIZENSHIP",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "hasgender": {
+          "table": "PERSON",
+          "column": "HASGENDER",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "hasdateofbirth": {
+          "table": "PERSON",
+          "column": "HASDATEOFBIRTH",
+          "type": "TIMESTAMP",
+          "position": 5
+        },
+        "haspersonname": {
+          "table": "PERSON",
+          "column": "HASPERSONNAME",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "haslastname": {
+          "table": "PERSON",
+          "column": "HASLASTNAME",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "hasfirstname": {
+          "table": "PERSON",
+          "column": "HASFIRSTNAME",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "hasmiddlenameorinitial": {
+          "table": "PERSON",
+          "column": "HASMIDDLENAMEORINITIAL",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "phonenumber": {
+        "phonenumberid": {
+          "table": "PHONENUMBER",
+          "column": "PHONENUMBERID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasvalue": {
+          "table": "PHONENUMBER",
+          "column": "HASVALUE",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "postaladdress": {
+        "postaladdressid": {
+          "table": "POSTALADDRESS",
+          "column": "POSTALADDRESSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hascountry": {
+          "table": "POSTALADDRESS",
+          "column": "HASCOUNTRY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "hasaddressline1": {
+          "table": "POSTALADDRESS",
+          "column": "HASADDRESSLINE1",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "hasaddressline2": {
+          "table": "POSTALADDRESS",
+          "column": "HASADDRESSLINE2",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "hascity": {
+          "table": "POSTALADDRESS",
+          "column": "HASCITY",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "haspostalcode": {
+          "table": "POSTALADDRESS",
+          "column": "HASPOSTALCODE",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "hasstate": {
+          "table": "POSTALADDRESS",
+          "column": "HASSTATE",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "preferredstock": {
+        "preferredstockid": {
+          "table": "PREFERREDSTOCK",
+          "column": "PREFERREDSTOCKID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "PREFERREDSTOCK",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "productwarrantyliability": {
+        "productwarrantyliabilityid": {
+          "table": "PRODUCTWARRANTYLIABILITY",
+          "column": "PRODUCTWARRANTYLIABILITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "PRODUCTWARRANTYLIABILITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "propertymanagementfee": {
+        "propertymanagementfeeid": {
+          "table": "PROPERTYMANAGEMENTFEE",
+          "column": "PROPERTYMANAGEMENTFEEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "PROPERTYMANAGEMENTFEE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "propertyplantandequipment": {
+        "propertyplantandequipmentid": {
+          "table": "PROPERTYPLANTANDEQUIPMENT",
+          "column": "PROPERTYPLANTANDEQUIPMENTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "PROPERTYPLANTANDEQUIPMENT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "propertyplantandequipmentincomestatementdisclosures": {
+        "propertyplantandequipmentincomestatementdisclosuresid": {
+          "table": "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES",
+          "column": "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "propertyplantandequipmentusefullives": {
+        "propertyplantandequipmentusefullivesid": {
+          "table": "PROPERTYPLANTANDEQUIPMENTUSEFULLIVES",
+          "column": "PROPERTYPLANTANDEQUIPMENTUSEFULLIVESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "PROPERTYPLANTANDEQUIPMENTUSEFULLIVES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "propertysubjecttooravailableforoperatinglease": {
+        "propertysubjecttooravailableforoperatingleaseid": {
+          "table": "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE",
+          "column": "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "realestateproperties": {
+        "realestatepropertiesid": {
+          "table": "REALESTATEPROPERTIES",
+          "column": "REALESTATEPROPERTIESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "REALESTATEPROPERTIES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "realizedgainloss": {
+        "realizedgainlossid": {
+          "table": "REALIZEDGAINLOSS",
+          "column": "REALIZEDGAINLOSSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "REALIZEDGAINLOSS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "realizedgainlossoninvestments": {
+        "realizedgainlossoninvestmentsid": {
+          "table": "REALIZEDGAINLOSSONINVESTMENTS",
+          "column": "REALIZEDGAINLOSSONINVESTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "REALIZEDGAINLOSSONINVESTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "reconciliationofoperatingprofitlossfromsegmentstoconsolidated": {
+        "reconciliationofoperatingprofitlossfromsegmentstoconsolidatedid": {
+          "table": "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED",
+          "column": "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATEDID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "recordedunconditionalpurchaseobligation": {
+        "recordedunconditionalpurchaseobligationid": {
+          "table": "RECORDEDUNCONDITIONALPURCHASEOBLIGATION",
+          "column": "RECORDEDUNCONDITIONALPURCHASEOBLIGATIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "RECORDEDUNCONDITIONALPURCHASEOBLIGATION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "redeemablenoncontrollinginterest": {
+        "redeemablenoncontrollinginterestid": {
+          "table": "REDEEMABLENONCONTROLLINGINTEREST",
+          "column": "REDEEMABLENONCONTROLLINGINTERESTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "REDEEMABLENONCONTROLLINGINTEREST",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "relatedpartytransactionsbyrelatedparty": {
+        "relatedpartytransactionsbyrelatedpartyid": {
+          "table": "RELATEDPARTYTRANSACTIONSBYRELATEDPARTY",
+          "column": "RELATEDPARTYTRANSACTIONSBYRELATEDPARTYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "RELATEDPARTYTRANSACTIONSBYRELATEDPARTY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "rentexpense": {
+        "rentexpenseid": {
+          "table": "RENTEXPENSE",
+          "column": "RENTEXPENSEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "RENTEXPENSE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "restrictedcashandcashequivalents": {
+        "restrictedcashandcashequivalentsid": {
+          "table": "RESTRICTEDCASHANDCASHEQUIVALENTS",
+          "column": "RESTRICTEDCASHANDCASHEQUIVALENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "RESTRICTEDCASHANDCASHEQUIVALENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "restructuringandrelatedcosts": {
+        "restructuringandrelatedcostsid": {
+          "table": "RESTRUCTURINGANDRELATEDCOSTS",
+          "column": "RESTRUCTURINGANDRELATEDCOSTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "RESTRUCTURINGANDRELATEDCOSTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "revenue": {
+        "revenueid": {
+          "table": "REVENUE",
+          "column": "REVENUEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "REVENUE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "saleleasebacktransaction": {
+        "saleleasebacktransactionid": {
+          "table": "SALELEASEBACKTRANSACTION",
+          "column": "SALELEASEBACKTRANSACTIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SALELEASEBACKTRANSACTION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "securitiestransaction": {
+        "securitiestransactionid": {
+          "table": "SECURITIESTRANSACTION",
+          "column": "SECURITIESTRANSACTIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "isfacilitatedby": {
+          "table": "SECURITIESTRANSACTION",
+          "column": "ISFACILITATEDBY",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "hasprice": {
+          "table": "SECURITIESTRANSACTION",
+          "column": "HASPRICE",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "refersto": {
+          "table": "SECURITIESTRANSACTION",
+          "column": "REFERSTO",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "hastype": {
+          "table": "SECURITIESTRANSACTION",
+          "column": "HASTYPE",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "hassettlementdate": {
+          "table": "SECURITIESTRANSACTION",
+          "column": "HASSETTLEMENTDATE",
+          "type": "TIMESTAMP",
+          "position": 6
+        },
+        "hascount": {
+          "table": "SECURITIESTRANSACTION",
+          "column": "HASCOUNT",
+          "type": "DOUBLE",
+          "position": 7
+        }
+      },
+      "security": {
+        "securityid": {
+          "table": "SECURITY",
+          "column": "SECURITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "istradedon": {
+          "table": "SECURITY",
+          "column": "ISTRADEDON",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "isprovidedby": {
+          "table": "SECURITY",
+          "column": "ISPROVIDEDBY",
+          "type": "BIGINT",
+          "position": 3
+        }
+      },
+      "sharebasedcompensationactivity": {
+        "sharebasedcompensationactivityid": {
+          "table": "SHAREBASEDCOMPENSATIONACTIVITY",
+          "column": "SHAREBASEDCOMPENSATIONACTIVITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHAREBASEDCOMPENSATIONACTIVITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodgrantdateintrinsicvalue": {
+        "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodgrantdateintrinsicvalueid": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUE",
+          "column": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodweightedaveragegrantdatefairvalue": {
+        "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodweightedaveragegrantdatefairvalueid": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUE",
+          "column": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestexercisable": {
+        "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestexercisableid": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLE",
+          "column": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestoutstandingandexercisable": {
+        "sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestoutstandingandexercisableid": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLE",
+          "column": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "sharebasedcompensationarrangementbysharebasedpaymentawardrestrictedstockunitsvestedandexpectedtovest": {
+        "sharebasedcompensationarrangementbysharebasedpaymentawardrestrictedstockunitsvestedandexpectedtovestid": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVEST",
+          "column": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVESTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVEST",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "sharebasedcompensationrestrictedstockunitsawardactivity": {
+        "sharebasedcompensationrestrictedstockunitsawardactivityid": {
+          "table": "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY",
+          "column": "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "shorttermdebt": {
+        "shorttermdebtid": {
+          "table": "SHORTTERMDEBT",
+          "column": "SHORTTERMDEBTID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SHORTTERMDEBT",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "stockholdersequity": {
+        "stockholdersequityid": {
+          "table": "STOCKHOLDERSEQUITY",
+          "column": "STOCKHOLDERSEQUITYID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "STOCKHOLDERSEQUITY",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "subsequentevents": {
+        "subsequenteventsid": {
+          "table": "SUBSEQUENTEVENTS",
+          "column": "SUBSEQUENTEVENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "SUBSEQUENTEVENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "taxcreditcarryforward": {
+        "taxcreditcarryforwardid": {
+          "table": "TAXCREDITCARRYFORWARD",
+          "column": "TAXCREDITCARRYFORWARDID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "TAXCREDITCARRYFORWARD",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "tradingsecuritiesandothertradingassets": {
+        "tradingsecuritiesandothertradingassetsid": {
+          "table": "TRADINGSECURITIESANDOTHERTRADINGASSETS",
+          "column": "TRADINGSECURITIESANDOTHERTRADINGASSETSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "TRADINGSECURITIESANDOTHERTRADINGASSETS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "treasurystock": {
+        "treasurystockid": {
+          "table": "TREASURYSTOCK",
+          "column": "TREASURYSTOCKID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "TREASURYSTOCK",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "unrealizedgainlossoninvestments": {
+        "unrealizedgainlossoninvestmentsid": {
+          "table": "UNREALIZEDGAINLOSSONINVESTMENTS",
+          "column": "UNREALIZEDGAINLOSSONINVESTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "UNREALIZEDGAINLOSSONINVESTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "unrealizedlossoninvestments": {
+        "unrealizedlossoninvestmentsid": {
+          "table": "UNREALIZEDLOSSONINVESTMENTS",
+          "column": "UNREALIZEDLOSSONINVESTMENTSID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "UNREALIZEDLOSSONINVESTMENTS",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "unrecordedunconditionalpurchaseobligation": {
+        "unrecordedunconditionalpurchaseobligationid": {
+          "table": "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION",
+          "column": "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "unrecordedunconditionalpurchaseobligationsdisclosure": {
+        "unrecordedunconditionalpurchaseobligationsdisclosureid": {
+          "table": "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE",
+          "column": "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSUREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "valuationallowance": {
+        "valuationallowanceid": {
+          "table": "VALUATIONALLOWANCE",
+          "column": "VALUATIONALLOWANCEID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "VALUATIONALLOWANCE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "valuationandqualifyingaccountsdisclosure": {
+        "valuationandqualifyingaccountsdisclosureid": {
+          "table": "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE",
+          "column": "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSUREID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "virtualaddress": {
+        "virtualaddressid": {
+          "table": "VIRTUALADDRESS",
+          "column": "VIRTUALADDRESSID",
+          "type": "BIGINT",
+          "position": 1
+        }
+      },
+      "weightedaveragenumberofshares": {
+        "weightedaveragenumberofsharesid": {
+          "table": "WEIGHTEDAVERAGENUMBEROFSHARES",
+          "column": "WEIGHTEDAVERAGENUMBEROFSHARESID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "hasname": {
+          "table": "WEIGHTEDAVERAGENUMBEROFSHARES",
+          "column": "HASNAME",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      }
+    }
+  },
+  "limitations": [
+    "no automatic natural-language rewrites or semantic review",
+    "join metrics apply only to fully representable equality-join labels",
+    "result fingerprints are exact multisets; ordering/tolerance need separate evaluation"
+  ],
+  "questions.jsonl_sha256": "fc9aebcc1f0c718081a73b222e78cb544eeb52c701feba5bbc138af8c0f906dc"
+}

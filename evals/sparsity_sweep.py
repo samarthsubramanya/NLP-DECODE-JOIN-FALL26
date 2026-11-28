@@ -28,7 +28,6 @@ Writes out/eval/sparsity/sweep.jsonl (one line per dataset x db x mode x rate x 
 import argparse
 import copy
 import json
-import math
 import statistics
 import sys
 import time
@@ -36,6 +35,8 @@ from collections import Counter
 from pathlib import Path
 
 import duckdb
+
+from sparse_conditions import POINTS, perturb, pick
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "src"), str(ROOT / "evals")]
@@ -48,8 +49,6 @@ from grade_beaver import query_joins            # noqa: E402
 from grade_joins_all import load_gold           # noqa: E402
 from profile_columns import DEFAULTS as P_DEFAULTS, key_like, mark_dense_picks, mark_near_unique, profile_database, q  # noqa: E402
 
-POINTS = [("clean", 0)] + [("pk_null", r) for r in (0.001, 0.01, 0.1)] + \
-         [("fk_null", r) for r in (0.5, 0.9)] + [("row_sample", r) for r in (0.5, 0.1)]
 RANK = {"accepted": 0, "band": 1, "rejected_score": 2, "rejected_gate": 3}
 OUT = ROOT / "out/eval/sparsity/sweep.jsonl"
 
@@ -102,22 +101,6 @@ def copy_db(src_file, schema, tables):
         con.execute(f"CREATE TABLE s.{q(t)} AS SELECT * FROM src.{q(schema)}.{q(t)}")
     con.execute("DETACH src")
     return con
-
-
-def pick(table, n, seed):
-    return f"SELECT rowid FROM s.{q(table)} ORDER BY hash(rowid, {int(seed)}) LIMIT {int(n)}"
-
-
-def perturb(con, mode, rate, cols, tables, seed):
-    if mode in ("pk_null", "fk_null"):
-        for t, c in cols:
-            rows = con.execute(f"SELECT count(*) FROM s.{q(t)}").fetchone()[0]
-            if rows:
-                con.execute(f"UPDATE s.{q(t)} SET {q(c)} = NULL WHERE rowid IN ({pick(t, max(1, round(rate * rows)), seed)})")
-    elif mode == "row_sample":
-        for t in tables:
-            rows = con.execute(f"SELECT count(*) FROM s.{q(t)}").fetchone()[0]
-            con.execute(f"DELETE FROM s.{q(t)} WHERE rowid NOT IN ({pick(t, max(1, math.ceil(rate * rows)), seed)})")
 
 
 def variant_profile(prof, n=0, null_max=None, fallback=False, near_unique=None, store_min=0.5):

@@ -9,9 +9,10 @@ from baselines.joingr import ENCODERS, embeddings_dir, load_graph
 from beaver_index_builder import _node_text, _edge_text, save_node_embeddings, save_edge_embeddings
 
 
-def build(dataset, setting, encoder):
+def build(dataset, setting, encoder, model=None):
     g = load_graph(dataset, setting)
-    model = SentenceTransformer(ENCODERS[encoder])
+    if model is None:
+        model = SentenceTransformer(ENCODERS[encoder])
     out = embeddings_dir(dataset, setting, encoder)
 
     nids = list(g["nodes"])

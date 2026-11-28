@@ -1,0 +1,1257 @@
+{
+  "format": "portable_sparse_nl_v1",
+  "dataset": "kaggledbqa_stripped",
+  "benchmark": "kaggledbqa",
+  "duckdb_version": "1.5.6",
+  "questions": 25,
+  "rejected": 247,
+  "rejection_reasons": {
+    "fewer_than_two_tables": 228,
+    "clean_bind_error": 19
+  },
+  "join_evaluable_questions": 25,
+  "semantic_review_flagged_questions": 0,
+  "selection": "original NL; at least two resolved base tables; SQL qualifies and binds on documented data; no sparse-answer filtering",
+  "semantics": "inherits original benchmark SQL; completeness flags require domain review before making stronger NL semantic claims",
+  "conditions": "generated separately from any actual corresponding sparse database; rates and seeds are unrestricted",
+  "databases": [
+    {
+      "db_id": "Pesticide",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_1b7ac7352774db42bfeb",
+      "source_columns": [
+        [
+          "resultsdata15",
+          "sample_pk"
+        ]
+      ],
+      "target_columns": [
+        [
+          "sampledata15",
+          "sample_pk"
+        ]
+      ]
+    },
+    {
+      "db_id": "StudentMathScore",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_b3bd767bb63f0ba3f44d",
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "TheHistoryofBaseball",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_5431e8c054cdb59b62f9",
+      "source_columns": [
+        [
+          "hall_of_fame",
+          "player_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "player",
+          "player_id"
+        ],
+        [
+          "player_award",
+          "player_id"
+        ],
+        [
+          "player_award_vote",
+          "player_id"
+        ],
+        [
+          "salary",
+          "player_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "WhatCDHipHop",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_30d35f1d61f421494231",
+      "source_columns": [
+        [
+          "tags",
+          "id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "torrents",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "GeoNuclearData",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_e2da50e8c056c070e61a",
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "GreaterManchesterCrime",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_02426ad0426c13e86c01",
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "USWildFires",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_8a9459df84dfadeb322f",
+      "source_columns": [],
+      "target_columns": []
+    },
+    {
+      "db_id": "WorldSoccerDataBase",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_kaggledbqa.duckdb",
+      "source_bytes": 77344768,
+      "schema": "kaggledbqa_e0e62b0c86604542c870",
+      "source_columns": [],
+      "target_columns": []
+    }
+  ],
+  "schema": {
+    "Pesticide": {
+      "resultsdata15": {
+        "sample_pk": {
+          "table": "resultsdata15",
+          "column": "sample_pk",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "commod": {
+          "table": "resultsdata15",
+          "column": "commod",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "commtype": {
+          "table": "resultsdata15",
+          "column": "commtype",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "lab": {
+          "table": "resultsdata15",
+          "column": "lab",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "pestcode": {
+          "table": "resultsdata15",
+          "column": "pestcode",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "testclass": {
+          "table": "resultsdata15",
+          "column": "testclass",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "concen": {
+          "table": "resultsdata15",
+          "column": "concen",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "lod": {
+          "table": "resultsdata15",
+          "column": "lod",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "conunit": {
+          "table": "resultsdata15",
+          "column": "conunit",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "confmethod": {
+          "table": "resultsdata15",
+          "column": "confmethod",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "confmethod2": {
+          "table": "resultsdata15",
+          "column": "confmethod2",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "annotate": {
+          "table": "resultsdata15",
+          "column": "annotate",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "quantitate": {
+          "table": "resultsdata15",
+          "column": "quantitate",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "mean": {
+          "table": "resultsdata15",
+          "column": "mean",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "extract": {
+          "table": "resultsdata15",
+          "column": "extract",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "determin": {
+          "table": "resultsdata15",
+          "column": "determin",
+          "type": "VARCHAR",
+          "position": 16
+        }
+      },
+      "sampledata15": {
+        "sample_pk": {
+          "table": "sampledata15",
+          "column": "sample_pk",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "state": {
+          "table": "sampledata15",
+          "column": "state",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "year": {
+          "table": "sampledata15",
+          "column": "year",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "month": {
+          "table": "sampledata15",
+          "column": "month",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "day": {
+          "table": "sampledata15",
+          "column": "day",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "site": {
+          "table": "sampledata15",
+          "column": "site",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "commod": {
+          "table": "sampledata15",
+          "column": "commod",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "source_id": {
+          "table": "sampledata15",
+          "column": "source_id",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "variety": {
+          "table": "sampledata15",
+          "column": "variety",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "origin": {
+          "table": "sampledata15",
+          "column": "origin",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "country": {
+          "table": "sampledata15",
+          "column": "country",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "disttype": {
+          "table": "sampledata15",
+          "column": "disttype",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "commtype": {
+          "table": "sampledata15",
+          "column": "commtype",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "claim": {
+          "table": "sampledata15",
+          "column": "claim",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "quantity": {
+          "table": "sampledata15",
+          "column": "quantity",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "growst": {
+          "table": "sampledata15",
+          "column": "growst",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "packst": {
+          "table": "sampledata15",
+          "column": "packst",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "distst": {
+          "table": "sampledata15",
+          "column": "distst",
+          "type": "VARCHAR",
+          "position": 18
+        }
+      }
+    },
+    "StudentMathScore": {
+      "finrev_fed_17": {
+        "state_code": {
+          "table": "FINREV_FED_17",
+          "column": "state_code",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "idcensus": {
+          "table": "FINREV_FED_17",
+          "column": "idcensus",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "school_district": {
+          "table": "FINREV_FED_17",
+          "column": "school_district",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "nces_id": {
+          "table": "FINREV_FED_17",
+          "column": "nces_id",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "yr_data": {
+          "table": "FINREV_FED_17",
+          "column": "yr_data",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "t_fed_rev": {
+          "table": "FINREV_FED_17",
+          "column": "t_fed_rev",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "c14": {
+          "table": "FINREV_FED_17",
+          "column": "c14",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "c25": {
+          "table": "FINREV_FED_17",
+          "column": "c25",
+          "type": "BIGINT",
+          "position": 8
+        }
+      },
+      "finrev_fed_key_17": {
+        "state_code": {
+          "table": "FINREV_FED_KEY_17",
+          "column": "State_Code",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "state": {
+          "table": "FINREV_FED_KEY_17",
+          "column": "State",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "#_records": {
+          "table": "FINREV_FED_KEY_17",
+          "column": "#_Records",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "ndecoreexcel_math_grade8": {
+        "year": {
+          "table": "NDECoreExcel_Math_Grade8",
+          "column": "year",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "state": {
+          "table": "NDECoreExcel_Math_Grade8",
+          "column": "state",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "all_students": {
+          "table": "NDECoreExcel_Math_Grade8",
+          "column": "all_students",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "average_scale_score": {
+          "table": "NDECoreExcel_Math_Grade8",
+          "column": "average_scale_score",
+          "type": "BIGINT",
+          "position": 4
+        }
+      }
+    },
+    "TheHistoryofBaseball": {
+      "hall_of_fame": {
+        "player_id": {
+          "table": "hall_of_fame",
+          "column": "player_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "yearid": {
+          "table": "hall_of_fame",
+          "column": "yearid",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "votedby": {
+          "table": "hall_of_fame",
+          "column": "votedby",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "ballots": {
+          "table": "hall_of_fame",
+          "column": "ballots",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "needed": {
+          "table": "hall_of_fame",
+          "column": "needed",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "votes": {
+          "table": "hall_of_fame",
+          "column": "votes",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "inducted": {
+          "table": "hall_of_fame",
+          "column": "inducted",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "category": {
+          "table": "hall_of_fame",
+          "column": "category",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "needed_note": {
+          "table": "hall_of_fame",
+          "column": "needed_note",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "player": {
+        "player_id": {
+          "table": "player",
+          "column": "player_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "birth_year": {
+          "table": "player",
+          "column": "birth_year",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "birth_month": {
+          "table": "player",
+          "column": "birth_month",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "birth_day": {
+          "table": "player",
+          "column": "birth_day",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "birth_country": {
+          "table": "player",
+          "column": "birth_country",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "birth_state": {
+          "table": "player",
+          "column": "birth_state",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "birth_city": {
+          "table": "player",
+          "column": "birth_city",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "death_year": {
+          "table": "player",
+          "column": "death_year",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "death_month": {
+          "table": "player",
+          "column": "death_month",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "death_day": {
+          "table": "player",
+          "column": "death_day",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "death_country": {
+          "table": "player",
+          "column": "death_country",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "death_state": {
+          "table": "player",
+          "column": "death_state",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "death_city": {
+          "table": "player",
+          "column": "death_city",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "name_first": {
+          "table": "player",
+          "column": "name_first",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "name_last": {
+          "table": "player",
+          "column": "name_last",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "name_given": {
+          "table": "player",
+          "column": "name_given",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "weight": {
+          "table": "player",
+          "column": "weight",
+          "type": "VARCHAR",
+          "position": 17
+        }
+      },
+      "player_award": {
+        "player_id": {
+          "table": "player_award",
+          "column": "player_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "award_id": {
+          "table": "player_award",
+          "column": "award_id",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "year": {
+          "table": "player_award",
+          "column": "year",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "league_id": {
+          "table": "player_award",
+          "column": "league_id",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "tie": {
+          "table": "player_award",
+          "column": "tie",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "notes": {
+          "table": "player_award",
+          "column": "notes",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      },
+      "player_award_vote": {
+        "award_id": {
+          "table": "player_award_vote",
+          "column": "award_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "year": {
+          "table": "player_award_vote",
+          "column": "year",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "league_id": {
+          "table": "player_award_vote",
+          "column": "league_id",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "player_id": {
+          "table": "player_award_vote",
+          "column": "player_id",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "points_won": {
+          "table": "player_award_vote",
+          "column": "points_won",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "points_max": {
+          "table": "player_award_vote",
+          "column": "points_max",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "votes_first": {
+          "table": "player_award_vote",
+          "column": "votes_first",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "salary": {
+        "year": {
+          "table": "salary",
+          "column": "year",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "team_id": {
+          "table": "salary",
+          "column": "team_id",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "league_id": {
+          "table": "salary",
+          "column": "league_id",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "player_id": {
+          "table": "salary",
+          "column": "player_id",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "salary": {
+          "table": "salary",
+          "column": "salary",
+          "type": "BIGINT",
+          "position": 5
+        }
+      }
+    },
+    "WhatCDHipHop": {
+      "tags": {
+        "index": {
+          "table": "tags",
+          "column": "index",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "id": {
+          "table": "tags",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "tag": {
+          "table": "tags",
+          "column": "tag",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "torrents": {
+        "groupname": {
+          "table": "torrents",
+          "column": "groupName",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "totalsnatched": {
+          "table": "torrents",
+          "column": "totalSnatched",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "artist": {
+          "table": "torrents",
+          "column": "artist",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "groupyear": {
+          "table": "torrents",
+          "column": "groupYear",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "releasetype": {
+          "table": "torrents",
+          "column": "releaseType",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "groupid": {
+          "table": "torrents",
+          "column": "groupId",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "id": {
+          "table": "torrents",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 7
+        }
+      }
+    },
+    "GeoNuclearData": {
+      "nuclear_power_plants": {
+        "id": {
+          "table": "nuclear_power_plants",
+          "column": "Id",
+          "type": "BLOB",
+          "position": 1
+        },
+        "name": {
+          "table": "nuclear_power_plants",
+          "column": "Name",
+          "type": "BLOB",
+          "position": 2
+        },
+        "latitude": {
+          "table": "nuclear_power_plants",
+          "column": "Latitude",
+          "type": "BLOB",
+          "position": 3
+        },
+        "longitude": {
+          "table": "nuclear_power_plants",
+          "column": "Longitude",
+          "type": "BLOB",
+          "position": 4
+        },
+        "country": {
+          "table": "nuclear_power_plants",
+          "column": "Country",
+          "type": "BLOB",
+          "position": 5
+        },
+        "status": {
+          "table": "nuclear_power_plants",
+          "column": "Status",
+          "type": "BLOB",
+          "position": 6
+        },
+        "reactortype": {
+          "table": "nuclear_power_plants",
+          "column": "ReactorType",
+          "type": "BLOB",
+          "position": 7
+        },
+        "reactormodel": {
+          "table": "nuclear_power_plants",
+          "column": "ReactorModel",
+          "type": "BLOB",
+          "position": 8
+        },
+        "constructionstartat": {
+          "table": "nuclear_power_plants",
+          "column": "ConstructionStartAt",
+          "type": "BLOB",
+          "position": 9
+        },
+        "operationalfrom": {
+          "table": "nuclear_power_plants",
+          "column": "OperationalFrom",
+          "type": "BLOB",
+          "position": 10
+        },
+        "operationalto": {
+          "table": "nuclear_power_plants",
+          "column": "OperationalTo",
+          "type": "BLOB",
+          "position": 11
+        },
+        "capacity": {
+          "table": "nuclear_power_plants",
+          "column": "Capacity",
+          "type": "BLOB",
+          "position": 12
+        },
+        "lastupdatedat": {
+          "table": "nuclear_power_plants",
+          "column": "LastUpdatedAt",
+          "type": "BLOB",
+          "position": 13
+        },
+        "source": {
+          "table": "nuclear_power_plants",
+          "column": "Source",
+          "type": "BLOB",
+          "position": 14
+        }
+      }
+    },
+    "GreaterManchesterCrime": {
+      "greatermanchestercrime": {
+        "crimeid": {
+          "table": "GreaterManchesterCrime",
+          "column": "CrimeID",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "crimets": {
+          "table": "GreaterManchesterCrime",
+          "column": "CrimeTS",
+          "type": "TIMESTAMP",
+          "position": 2
+        },
+        "location": {
+          "table": "GreaterManchesterCrime",
+          "column": "Location",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "lsoa": {
+          "table": "GreaterManchesterCrime",
+          "column": "LSOA",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "type": {
+          "table": "GreaterManchesterCrime",
+          "column": "Type",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "outcome": {
+          "table": "GreaterManchesterCrime",
+          "column": "Outcome",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      }
+    },
+    "USWildFires": {
+      "fires": {
+        "fire_year": {
+          "table": "Fires",
+          "column": "FIRE_YEAR",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "discovery_date": {
+          "table": "Fires",
+          "column": "DISCOVERY_DATE",
+          "type": "DOUBLE",
+          "position": 2
+        },
+        "discovery_doy": {
+          "table": "Fires",
+          "column": "DISCOVERY_DOY",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "discovery_time": {
+          "table": "Fires",
+          "column": "DISCOVERY_TIME",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "stat_cause_code": {
+          "table": "Fires",
+          "column": "STAT_CAUSE_CODE",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "stat_cause_descr": {
+          "table": "Fires",
+          "column": "STAT_CAUSE_DESCR",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "cont_date": {
+          "table": "Fires",
+          "column": "CONT_DATE",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "cont_doy": {
+          "table": "Fires",
+          "column": "CONT_DOY",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "cont_time": {
+          "table": "Fires",
+          "column": "CONT_TIME",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "fire_size": {
+          "table": "Fires",
+          "column": "FIRE_SIZE",
+          "type": "DOUBLE",
+          "position": 10
+        },
+        "fire_size_class": {
+          "table": "Fires",
+          "column": "FIRE_SIZE_CLASS",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "latitude": {
+          "table": "Fires",
+          "column": "LATITUDE",
+          "type": "DOUBLE",
+          "position": 12
+        },
+        "longitude": {
+          "table": "Fires",
+          "column": "LONGITUDE",
+          "type": "DOUBLE",
+          "position": 13
+        },
+        "owner_code": {
+          "table": "Fires",
+          "column": "OWNER_CODE",
+          "type": "DOUBLE",
+          "position": 14
+        },
+        "owner_descr": {
+          "table": "Fires",
+          "column": "OWNER_DESCR",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "state": {
+          "table": "Fires",
+          "column": "STATE",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "county": {
+          "table": "Fires",
+          "column": "COUNTY",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "fips_code": {
+          "table": "Fires",
+          "column": "FIPS_CODE",
+          "type": "VARCHAR",
+          "position": 18
+        },
+        "fips_name": {
+          "table": "Fires",
+          "column": "FIPS_NAME",
+          "type": "VARCHAR",
+          "position": 19
+        }
+      }
+    },
+    "WorldSoccerDataBase": {
+      "betfront": {
+        "year": {
+          "table": "betfront",
+          "column": "YEAR",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "datetime": {
+          "table": "betfront",
+          "column": "DATETIME",
+          "type": "TIMESTAMP",
+          "position": 2
+        },
+        "country": {
+          "table": "betfront",
+          "column": "COUNTRY",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "competion": {
+          "table": "betfront",
+          "column": "COMPETION",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "match": {
+          "table": "betfront",
+          "column": "MATCH",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "home_opening": {
+          "table": "betfront",
+          "column": "HOME_OPENING",
+          "type": "DOUBLE",
+          "position": 6
+        },
+        "draw_opening": {
+          "table": "betfront",
+          "column": "DRAW_OPENING",
+          "type": "DOUBLE",
+          "position": 7
+        },
+        "away_opening": {
+          "table": "betfront",
+          "column": "AWAY_OPENING",
+          "type": "DOUBLE",
+          "position": 8
+        },
+        "home_closing": {
+          "table": "betfront",
+          "column": "HOME_CLOSING",
+          "type": "DOUBLE",
+          "position": 9
+        },
+        "draw_closing": {
+          "table": "betfront",
+          "column": "DRAW_CLOSING",
+          "type": "DOUBLE",
+          "position": 10
+        },
+        "away_closing": {
+          "table": "betfront",
+          "column": "AWAY_CLOSING",
+          "type": "DOUBLE",
+          "position": 11
+        }
+      },
+      "football_data": {
+        "season": {
+          "table": "football_data",
+          "column": "Season",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "datetime": {
+          "table": "football_data",
+          "column": "Datetime",
+          "type": "TIMESTAMP",
+          "position": 2
+        },
+        "div": {
+          "table": "football_data",
+          "column": "Div",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "country": {
+          "table": "football_data",
+          "column": "Country",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "league": {
+          "table": "football_data",
+          "column": "League",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "referee": {
+          "table": "football_data",
+          "column": "Referee",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "hometeam": {
+          "table": "football_data",
+          "column": "HomeTeam",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "awayteam": {
+          "table": "football_data",
+          "column": "AwayTeam",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "fthg": {
+          "table": "football_data",
+          "column": "FTHG",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "ftag": {
+          "table": "football_data",
+          "column": "FTAG",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "ftr": {
+          "table": "football_data",
+          "column": "FTR",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "hthg": {
+          "table": "football_data",
+          "column": "HTHG",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "htag": {
+          "table": "football_data",
+          "column": "HTAG",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "htr": {
+          "table": "football_data",
+          "column": "HTR",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "psh": {
+          "table": "football_data",
+          "column": "PSH",
+          "type": "DOUBLE",
+          "position": 15
+        },
+        "psd": {
+          "table": "football_data",
+          "column": "PSD",
+          "type": "DOUBLE",
+          "position": 16
+        },
+        "psa": {
+          "table": "football_data",
+          "column": "PSA",
+          "type": "DOUBLE",
+          "position": 17
+        },
+        "b365h": {
+          "table": "football_data",
+          "column": "B365H",
+          "type": "DOUBLE",
+          "position": 18
+        },
+        "b365d": {
+          "table": "football_data",
+          "column": "B365D",
+          "type": "DOUBLE",
+          "position": 19
+        },
+        "b365a": {
+          "table": "football_data",
+          "column": "B365A",
+          "type": "DOUBLE",
+          "position": 20
+        },
+        "lbh": {
+          "table": "football_data",
+          "column": "LBH",
+          "type": "DOUBLE",
+          "position": 21
+        },
+        "lbd": {
+          "table": "football_data",
+          "column": "LBD",
+          "type": "DOUBLE",
+          "position": 22
+        },
+        "lba": {
+          "table": "football_data",
+          "column": "LBA",
+          "type": "DOUBLE",
+          "position": 23
+        },
+        "bwh": {
+          "table": "football_data",
+          "column": "BWH",
+          "type": "DOUBLE",
+          "position": 24
+        },
+        "bwd": {
+          "table": "football_data",
+          "column": "BWD",
+          "type": "DOUBLE",
+          "position": 25
+        },
+        "bwa": {
+          "table": "football_data",
+          "column": "BWA",
+          "type": "DOUBLE",
+          "position": 26
+        }
+      }
+    }
+  },
+  "limitations": [
+    "no automatic natural-language rewrites or semantic review",
+    "join metrics apply only to fully representable equality-join labels",
+    "result fingerprints are exact multisets; ordering/tolerance need separate evaluation"
+  ],
+  "questions.jsonl_sha256": "969a4fa93e434409d4982c4c91803565fdbf61072cc9850bf81c432c0849e7d9"
+}

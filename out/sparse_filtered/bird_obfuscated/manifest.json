@@ -1,0 +1,5669 @@
+{
+  "format": "portable_sparse_nl_v1",
+  "dataset": "bird_obfuscated",
+  "benchmark": "bird",
+  "duckdb_version": "1.5.6",
+  "questions": 1108,
+  "rejected": 426,
+  "rejection_reasons": {
+    "fewer_than_two_tables": 363,
+    "clean_bind_error": 63
+  },
+  "join_evaluable_questions": 1032,
+  "semantic_review_flagged_questions": 121,
+  "selection": "original NL; at least two resolved base tables; SQL qualifies and binds on documented data; no sparse-answer filtering",
+  "semantics": "inherits original benchmark SQL; completeness flags require domain review before making stronger NL semantic claims",
+  "conditions": "generated separately from any actual corresponding sparse database; rates and seeds are unrestricted",
+  "databases": [
+    {
+      "db_id": "california_schools",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_california_schools",
+      "source_columns": [
+        [
+          "frpm",
+          "CDSCode"
+        ],
+        [
+          "satscores",
+          "cds"
+        ]
+      ],
+      "target_columns": [
+        [
+          "schools",
+          "CDSCode"
+        ]
+      ]
+    },
+    {
+      "db_id": "card_games",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_card_games",
+      "source_columns": [
+        [
+          "foreign_data",
+          "uuid"
+        ],
+        [
+          "legalities",
+          "uuid"
+        ],
+        [
+          "rulings",
+          "uuid"
+        ],
+        [
+          "set_translations",
+          "setCode"
+        ]
+      ],
+      "target_columns": [
+        [
+          "cards",
+          "uuid"
+        ],
+        [
+          "sets",
+          "code"
+        ]
+      ]
+    },
+    {
+      "db_id": "codebase_community",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_codebase_community",
+      "source_columns": [
+        [
+          "badges",
+          "UserId"
+        ],
+        [
+          "comments",
+          "PostId"
+        ],
+        [
+          "comments",
+          "UserId"
+        ],
+        [
+          "postHistory",
+          "PostId"
+        ],
+        [
+          "postHistory",
+          "UserId"
+        ],
+        [
+          "postLinks",
+          "PostId"
+        ],
+        [
+          "postLinks",
+          "RelatedPostId"
+        ],
+        [
+          "posts",
+          "LastEditorUserId"
+        ],
+        [
+          "posts",
+          "OwnerUserId"
+        ],
+        [
+          "tags",
+          "ExcerptPostId"
+        ],
+        [
+          "votes",
+          "PostId"
+        ],
+        [
+          "votes",
+          "UserId"
+        ]
+      ],
+      "target_columns": [
+        [
+          "posts",
+          "Id"
+        ],
+        [
+          "users",
+          "Id"
+        ]
+      ]
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_debit_card_specializing",
+      "source_columns": [
+        [
+          "yearmonth",
+          "CustomerID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "customers",
+          "CustomerID"
+        ]
+      ]
+    },
+    {
+      "db_id": "european_football_2",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_european_football_2",
+      "source_columns": [
+        [
+          "Country",
+          "id"
+        ],
+        [
+          "Match",
+          "away_player_1"
+        ],
+        [
+          "Match",
+          "away_player_10"
+        ],
+        [
+          "Match",
+          "away_player_11"
+        ],
+        [
+          "Match",
+          "away_player_2"
+        ],
+        [
+          "Match",
+          "away_player_3"
+        ],
+        [
+          "Match",
+          "away_player_4"
+        ],
+        [
+          "Match",
+          "away_player_5"
+        ],
+        [
+          "Match",
+          "away_player_6"
+        ],
+        [
+          "Match",
+          "away_player_7"
+        ],
+        [
+          "Match",
+          "away_player_8"
+        ],
+        [
+          "Match",
+          "away_player_9"
+        ],
+        [
+          "Match",
+          "away_team_api_id"
+        ],
+        [
+          "Match",
+          "country_id"
+        ],
+        [
+          "Match",
+          "home_player_1"
+        ],
+        [
+          "Match",
+          "home_player_10"
+        ],
+        [
+          "Match",
+          "home_player_11"
+        ],
+        [
+          "Match",
+          "home_player_2"
+        ],
+        [
+          "Match",
+          "home_player_3"
+        ],
+        [
+          "Match",
+          "home_player_4"
+        ],
+        [
+          "Match",
+          "home_player_5"
+        ],
+        [
+          "Match",
+          "home_player_6"
+        ],
+        [
+          "Match",
+          "home_player_7"
+        ],
+        [
+          "Match",
+          "home_player_8"
+        ],
+        [
+          "Match",
+          "home_player_9"
+        ],
+        [
+          "Match",
+          "home_team_api_id"
+        ],
+        [
+          "Match",
+          "league_id"
+        ],
+        [
+          "Player_Attributes",
+          "player_api_id"
+        ],
+        [
+          "Player_Attributes",
+          "player_fifa_api_id"
+        ],
+        [
+          "Team",
+          "team_fifa_api_id"
+        ],
+        [
+          "Team_Attributes",
+          "team_api_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Country",
+          "id"
+        ],
+        [
+          "League",
+          "country_id"
+        ],
+        [
+          "League",
+          "id"
+        ],
+        [
+          "Player",
+          "player_api_id"
+        ],
+        [
+          "Player",
+          "player_fifa_api_id"
+        ],
+        [
+          "Team",
+          "team_api_id"
+        ],
+        [
+          "Team_Attributes",
+          "team_fifa_api_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "financial",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_financial",
+      "source_columns": [
+        [
+          "account",
+          "district_id"
+        ],
+        [
+          "card",
+          "disp_id"
+        ],
+        [
+          "client",
+          "client_id"
+        ],
+        [
+          "client",
+          "district_id"
+        ],
+        [
+          "disp",
+          "account_id"
+        ],
+        [
+          "loan",
+          "account_id"
+        ],
+        [
+          "order",
+          "account_id"
+        ],
+        [
+          "trans",
+          "account_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "account",
+          "account_id"
+        ],
+        [
+          "disp",
+          "client_id"
+        ],
+        [
+          "disp",
+          "disp_id"
+        ],
+        [
+          "district",
+          "district_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "formula_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_formula_1",
+      "source_columns": [
+        [
+          "constructorResults",
+          "constructorId"
+        ],
+        [
+          "constructorResults",
+          "raceId"
+        ],
+        [
+          "constructorStandings",
+          "constructorId"
+        ],
+        [
+          "constructorStandings",
+          "raceId"
+        ],
+        [
+          "driverStandings",
+          "driverId"
+        ],
+        [
+          "driverStandings",
+          "raceId"
+        ],
+        [
+          "lapTimes",
+          "driverId"
+        ],
+        [
+          "lapTimes",
+          "raceId"
+        ],
+        [
+          "pitStops",
+          "driverId"
+        ],
+        [
+          "pitStops",
+          "raceId"
+        ],
+        [
+          "qualifying",
+          "constructorId"
+        ],
+        [
+          "qualifying",
+          "driverId"
+        ],
+        [
+          "qualifying",
+          "raceId"
+        ],
+        [
+          "races",
+          "circuitId"
+        ],
+        [
+          "races",
+          "year"
+        ],
+        [
+          "results",
+          "constructorId"
+        ],
+        [
+          "results",
+          "driverId"
+        ],
+        [
+          "results",
+          "raceId"
+        ],
+        [
+          "results",
+          "statusId"
+        ]
+      ],
+      "target_columns": [
+        [
+          "circuits",
+          "circuitId"
+        ],
+        [
+          "constructors",
+          "constructorId"
+        ],
+        [
+          "drivers",
+          "driverId"
+        ],
+        [
+          "races",
+          "raceId"
+        ],
+        [
+          "seasons",
+          "year"
+        ],
+        [
+          "status",
+          "statusId"
+        ]
+      ]
+    },
+    {
+      "db_id": "student_club",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_student_club",
+      "source_columns": [
+        [
+          "attendance",
+          "link_to_event"
+        ],
+        [
+          "attendance",
+          "link_to_member"
+        ],
+        [
+          "budget",
+          "link_to_event"
+        ],
+        [
+          "expense",
+          "link_to_budget"
+        ],
+        [
+          "expense",
+          "link_to_member"
+        ],
+        [
+          "income",
+          "link_to_member"
+        ],
+        [
+          "member",
+          "link_to_major"
+        ],
+        [
+          "member",
+          "zip"
+        ]
+      ],
+      "target_columns": [
+        [
+          "budget",
+          "budget_id"
+        ],
+        [
+          "event",
+          "event_id"
+        ],
+        [
+          "major",
+          "major_id"
+        ],
+        [
+          "member",
+          "member_id"
+        ],
+        [
+          "zip_code",
+          "zip_code"
+        ]
+      ]
+    },
+    {
+      "db_id": "superhero",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_superhero",
+      "source_columns": [
+        [
+          "hero_attribute",
+          "attribute_id"
+        ],
+        [
+          "hero_attribute",
+          "hero_id"
+        ],
+        [
+          "hero_power",
+          "hero_id"
+        ],
+        [
+          "hero_power",
+          "power_id"
+        ],
+        [
+          "superhero",
+          "alignment_id"
+        ],
+        [
+          "superhero",
+          "eye_colour_id"
+        ],
+        [
+          "superhero",
+          "gender_id"
+        ],
+        [
+          "superhero",
+          "hair_colour_id"
+        ],
+        [
+          "superhero",
+          "publisher_id"
+        ],
+        [
+          "superhero",
+          "race_id"
+        ],
+        [
+          "superhero",
+          "skin_colour_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "alignment",
+          "id"
+        ],
+        [
+          "attribute",
+          "id"
+        ],
+        [
+          "colour",
+          "id"
+        ],
+        [
+          "gender",
+          "id"
+        ],
+        [
+          "publisher",
+          "id"
+        ],
+        [
+          "race",
+          "id"
+        ],
+        [
+          "superhero",
+          "id"
+        ],
+        [
+          "superpower",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_thrombosis_prediction",
+      "source_columns": [
+        [
+          "Examination",
+          "ID"
+        ],
+        [
+          "Laboratory",
+          "ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Patient",
+          "ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "toxicology",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "schema": "bird_toxicology",
+      "source_columns": [
+        [
+          "atom",
+          "molecule_id"
+        ],
+        [
+          "bond",
+          "molecule_id"
+        ],
+        [
+          "connected",
+          "atom_id"
+        ],
+        [
+          "connected",
+          "atom_id2"
+        ],
+        [
+          "connected",
+          "bond_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "atom",
+          "atom_id"
+        ],
+        [
+          "bond",
+          "bond_id"
+        ],
+        [
+          "molecule",
+          "molecule_id"
+        ]
+      ]
+    }
+  ],
+  "schema": {
+    "california_schools": {
+      "frpm": {
+        "cdscode": {
+          "table": "frpm",
+          "column": "CDSCode",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "academic year": {
+          "table": "frpm",
+          "column": "Academic Year",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "county code": {
+          "table": "frpm",
+          "column": "County Code",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "district code": {
+          "table": "frpm",
+          "column": "District Code",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "school code": {
+          "table": "frpm",
+          "column": "School Code",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "county name": {
+          "table": "frpm",
+          "column": "County Name",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "district name": {
+          "table": "frpm",
+          "column": "District Name",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "school name": {
+          "table": "frpm",
+          "column": "School Name",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "district type": {
+          "table": "frpm",
+          "column": "District Type",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "school type": {
+          "table": "frpm",
+          "column": "School Type",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "educational option type": {
+          "table": "frpm",
+          "column": "Educational Option Type",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "nslp provision status": {
+          "table": "frpm",
+          "column": "NSLP Provision Status",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "charter school (y/n)": {
+          "table": "frpm",
+          "column": "Charter School (Y/N)",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "charter school number": {
+          "table": "frpm",
+          "column": "Charter School Number",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "charter funding type": {
+          "table": "frpm",
+          "column": "Charter Funding Type",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "irc": {
+          "table": "frpm",
+          "column": "IRC",
+          "type": "BIGINT",
+          "position": 16
+        },
+        "low grade": {
+          "table": "frpm",
+          "column": "Low Grade",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "high grade": {
+          "table": "frpm",
+          "column": "High Grade",
+          "type": "VARCHAR",
+          "position": 18
+        },
+        "enrollment (k-12)": {
+          "table": "frpm",
+          "column": "Enrollment (K-12)",
+          "type": "DOUBLE",
+          "position": 19
+        },
+        "free meal count (k-12)": {
+          "table": "frpm",
+          "column": "Free Meal Count (K-12)",
+          "type": "DOUBLE",
+          "position": 20
+        },
+        "percent (%) eligible free (k-12)": {
+          "table": "frpm",
+          "column": "Percent (%) Eligible Free (K-12)",
+          "type": "DOUBLE",
+          "position": 21
+        },
+        "frpm count (k-12)": {
+          "table": "frpm",
+          "column": "FRPM Count (K-12)",
+          "type": "DOUBLE",
+          "position": 22
+        },
+        "percent (%) eligible frpm (k-12)": {
+          "table": "frpm",
+          "column": "Percent (%) Eligible FRPM (K-12)",
+          "type": "DOUBLE",
+          "position": 23
+        },
+        "enrollment (ages 5-17)": {
+          "table": "frpm",
+          "column": "Enrollment (Ages 5-17)",
+          "type": "DOUBLE",
+          "position": 24
+        },
+        "free meal count (ages 5-17)": {
+          "table": "frpm",
+          "column": "Free Meal Count (Ages 5-17)",
+          "type": "DOUBLE",
+          "position": 25
+        },
+        "percent (%) eligible free (ages 5-17)": {
+          "table": "frpm",
+          "column": "Percent (%) Eligible Free (Ages 5-17)",
+          "type": "DOUBLE",
+          "position": 26
+        },
+        "frpm count (ages 5-17)": {
+          "table": "frpm",
+          "column": "FRPM Count (Ages 5-17)",
+          "type": "DOUBLE",
+          "position": 27
+        },
+        "percent (%) eligible frpm (ages 5-17)": {
+          "table": "frpm",
+          "column": "Percent (%) Eligible FRPM (Ages 5-17)",
+          "type": "DOUBLE",
+          "position": 28
+        },
+        "2013-14 calpads fall 1 certification status": {
+          "table": "frpm",
+          "column": "2013-14 CALPADS Fall 1 Certification Status",
+          "type": "BIGINT",
+          "position": 29
+        }
+      },
+      "satscores": {
+        "cds": {
+          "table": "satscores",
+          "column": "cds",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "rtype": {
+          "table": "satscores",
+          "column": "rtype",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "sname": {
+          "table": "satscores",
+          "column": "sname",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "dname": {
+          "table": "satscores",
+          "column": "dname",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "cname": {
+          "table": "satscores",
+          "column": "cname",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "enroll12": {
+          "table": "satscores",
+          "column": "enroll12",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "numtsttakr": {
+          "table": "satscores",
+          "column": "NumTstTakr",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "avgscrread": {
+          "table": "satscores",
+          "column": "AvgScrRead",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "avgscrmath": {
+          "table": "satscores",
+          "column": "AvgScrMath",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "avgscrwrite": {
+          "table": "satscores",
+          "column": "AvgScrWrite",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "numge1500": {
+          "table": "satscores",
+          "column": "NumGE1500",
+          "type": "BIGINT",
+          "position": 11
+        }
+      },
+      "schools": {
+        "cdscode": {
+          "table": "schools",
+          "column": "CDSCode",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "ncesdist": {
+          "table": "schools",
+          "column": "NCESDist",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "ncesschool": {
+          "table": "schools",
+          "column": "NCESSchool",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "statustype": {
+          "table": "schools",
+          "column": "StatusType",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "county": {
+          "table": "schools",
+          "column": "County",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "district": {
+          "table": "schools",
+          "column": "District",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "school": {
+          "table": "schools",
+          "column": "School",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "street": {
+          "table": "schools",
+          "column": "Street",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "streetabr": {
+          "table": "schools",
+          "column": "StreetAbr",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "city": {
+          "table": "schools",
+          "column": "City",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "zip": {
+          "table": "schools",
+          "column": "Zip",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "state": {
+          "table": "schools",
+          "column": "State",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "mailstreet": {
+          "table": "schools",
+          "column": "MailStreet",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "mailstrabr": {
+          "table": "schools",
+          "column": "MailStrAbr",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "mailcity": {
+          "table": "schools",
+          "column": "MailCity",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "mailzip": {
+          "table": "schools",
+          "column": "MailZip",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "mailstate": {
+          "table": "schools",
+          "column": "MailState",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "phone": {
+          "table": "schools",
+          "column": "Phone",
+          "type": "VARCHAR",
+          "position": 18
+        },
+        "ext": {
+          "table": "schools",
+          "column": "Ext",
+          "type": "VARCHAR",
+          "position": 19
+        },
+        "website": {
+          "table": "schools",
+          "column": "Website",
+          "type": "VARCHAR",
+          "position": 20
+        },
+        "opendate": {
+          "table": "schools",
+          "column": "OpenDate",
+          "type": "VARCHAR",
+          "position": 21
+        },
+        "closeddate": {
+          "table": "schools",
+          "column": "ClosedDate",
+          "type": "VARCHAR",
+          "position": 22
+        },
+        "charter": {
+          "table": "schools",
+          "column": "Charter",
+          "type": "BIGINT",
+          "position": 23
+        },
+        "charternum": {
+          "table": "schools",
+          "column": "CharterNum",
+          "type": "VARCHAR",
+          "position": 24
+        },
+        "fundingtype": {
+          "table": "schools",
+          "column": "FundingType",
+          "type": "VARCHAR",
+          "position": 25
+        },
+        "doc": {
+          "table": "schools",
+          "column": "DOC",
+          "type": "VARCHAR",
+          "position": 26
+        },
+        "doctype": {
+          "table": "schools",
+          "column": "DOCType",
+          "type": "VARCHAR",
+          "position": 27
+        },
+        "soc": {
+          "table": "schools",
+          "column": "SOC",
+          "type": "VARCHAR",
+          "position": 28
+        },
+        "soctype": {
+          "table": "schools",
+          "column": "SOCType",
+          "type": "VARCHAR",
+          "position": 29
+        },
+        "edopscode": {
+          "table": "schools",
+          "column": "EdOpsCode",
+          "type": "VARCHAR",
+          "position": 30
+        },
+        "edopsname": {
+          "table": "schools",
+          "column": "EdOpsName",
+          "type": "VARCHAR",
+          "position": 31
+        },
+        "eilcode": {
+          "table": "schools",
+          "column": "EILCode",
+          "type": "VARCHAR",
+          "position": 32
+        },
+        "eilname": {
+          "table": "schools",
+          "column": "EILName",
+          "type": "VARCHAR",
+          "position": 33
+        },
+        "gsoffered": {
+          "table": "schools",
+          "column": "GSoffered",
+          "type": "VARCHAR",
+          "position": 34
+        },
+        "gsserved": {
+          "table": "schools",
+          "column": "GSserved",
+          "type": "VARCHAR",
+          "position": 35
+        },
+        "virtual": {
+          "table": "schools",
+          "column": "Virtual",
+          "type": "VARCHAR",
+          "position": 36
+        },
+        "magnet": {
+          "table": "schools",
+          "column": "Magnet",
+          "type": "BIGINT",
+          "position": 37
+        },
+        "latitude": {
+          "table": "schools",
+          "column": "Latitude",
+          "type": "DOUBLE",
+          "position": 38
+        },
+        "longitude": {
+          "table": "schools",
+          "column": "Longitude",
+          "type": "DOUBLE",
+          "position": 39
+        },
+        "admfname1": {
+          "table": "schools",
+          "column": "AdmFName1",
+          "type": "VARCHAR",
+          "position": 40
+        },
+        "admlname1": {
+          "table": "schools",
+          "column": "AdmLName1",
+          "type": "VARCHAR",
+          "position": 41
+        },
+        "admemail1": {
+          "table": "schools",
+          "column": "AdmEmail1",
+          "type": "VARCHAR",
+          "position": 42
+        },
+        "admfname2": {
+          "table": "schools",
+          "column": "AdmFName2",
+          "type": "VARCHAR",
+          "position": 43
+        },
+        "admlname2": {
+          "table": "schools",
+          "column": "AdmLName2",
+          "type": "VARCHAR",
+          "position": 44
+        },
+        "admemail2": {
+          "table": "schools",
+          "column": "AdmEmail2",
+          "type": "VARCHAR",
+          "position": 45
+        },
+        "admfname3": {
+          "table": "schools",
+          "column": "AdmFName3",
+          "type": "VARCHAR",
+          "position": 46
+        },
+        "admlname3": {
+          "table": "schools",
+          "column": "AdmLName3",
+          "type": "VARCHAR",
+          "position": 47
+        },
+        "admemail3": {
+          "table": "schools",
+          "column": "AdmEmail3",
+          "type": "VARCHAR",
+          "position": 48
+        },
+        "lastupdate": {
+          "table": "schools",
+          "column": "LastUpdate",
+          "type": "VARCHAR",
+          "position": 49
+        }
+      }
+    },
+    "card_games": {
+      "cards": {
+        "id": {
+          "table": "cards",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "artist": {
+          "table": "cards",
+          "column": "artist",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "asciiname": {
+          "table": "cards",
+          "column": "asciiName",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "availability": {
+          "table": "cards",
+          "column": "availability",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "bordercolor": {
+          "table": "cards",
+          "column": "borderColor",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "cardkingdomfoilid": {
+          "table": "cards",
+          "column": "cardKingdomFoilId",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "cardkingdomid": {
+          "table": "cards",
+          "column": "cardKingdomId",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "coloridentity": {
+          "table": "cards",
+          "column": "colorIdentity",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "colorindicator": {
+          "table": "cards",
+          "column": "colorIndicator",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "colors": {
+          "table": "cards",
+          "column": "colors",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "convertedmanacost": {
+          "table": "cards",
+          "column": "convertedManaCost",
+          "type": "DOUBLE",
+          "position": 11
+        },
+        "dueldeck": {
+          "table": "cards",
+          "column": "duelDeck",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "edhrecrank": {
+          "table": "cards",
+          "column": "edhrecRank",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "faceconvertedmanacost": {
+          "table": "cards",
+          "column": "faceConvertedManaCost",
+          "type": "DOUBLE",
+          "position": 14
+        },
+        "facename": {
+          "table": "cards",
+          "column": "faceName",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "flavorname": {
+          "table": "cards",
+          "column": "flavorName",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "flavortext": {
+          "table": "cards",
+          "column": "flavorText",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "frameeffects": {
+          "table": "cards",
+          "column": "frameEffects",
+          "type": "VARCHAR",
+          "position": 18
+        },
+        "frameversion": {
+          "table": "cards",
+          "column": "frameVersion",
+          "type": "VARCHAR",
+          "position": 19
+        },
+        "hand": {
+          "table": "cards",
+          "column": "hand",
+          "type": "VARCHAR",
+          "position": 20
+        },
+        "hasalternativedecklimit": {
+          "table": "cards",
+          "column": "hasAlternativeDeckLimit",
+          "type": "BIGINT",
+          "position": 21
+        },
+        "hascontentwarning": {
+          "table": "cards",
+          "column": "hasContentWarning",
+          "type": "BIGINT",
+          "position": 22
+        },
+        "hasfoil": {
+          "table": "cards",
+          "column": "hasFoil",
+          "type": "BIGINT",
+          "position": 23
+        },
+        "hasnonfoil": {
+          "table": "cards",
+          "column": "hasNonFoil",
+          "type": "BIGINT",
+          "position": 24
+        },
+        "isalternative": {
+          "table": "cards",
+          "column": "isAlternative",
+          "type": "BIGINT",
+          "position": 25
+        },
+        "isfullart": {
+          "table": "cards",
+          "column": "isFullArt",
+          "type": "BIGINT",
+          "position": 26
+        },
+        "isonlineonly": {
+          "table": "cards",
+          "column": "isOnlineOnly",
+          "type": "BIGINT",
+          "position": 27
+        },
+        "isoversized": {
+          "table": "cards",
+          "column": "isOversized",
+          "type": "BIGINT",
+          "position": 28
+        },
+        "ispromo": {
+          "table": "cards",
+          "column": "isPromo",
+          "type": "BIGINT",
+          "position": 29
+        },
+        "isreprint": {
+          "table": "cards",
+          "column": "isReprint",
+          "type": "BIGINT",
+          "position": 30
+        },
+        "isreserved": {
+          "table": "cards",
+          "column": "isReserved",
+          "type": "BIGINT",
+          "position": 31
+        },
+        "isstarter": {
+          "table": "cards",
+          "column": "isStarter",
+          "type": "BIGINT",
+          "position": 32
+        },
+        "isstoryspotlight": {
+          "table": "cards",
+          "column": "isStorySpotlight",
+          "type": "BIGINT",
+          "position": 33
+        },
+        "istextless": {
+          "table": "cards",
+          "column": "isTextless",
+          "type": "BIGINT",
+          "position": 34
+        },
+        "istimeshifted": {
+          "table": "cards",
+          "column": "isTimeshifted",
+          "type": "BIGINT",
+          "position": 35
+        },
+        "keywords": {
+          "table": "cards",
+          "column": "keywords",
+          "type": "VARCHAR",
+          "position": 36
+        },
+        "layout": {
+          "table": "cards",
+          "column": "layout",
+          "type": "VARCHAR",
+          "position": 37
+        },
+        "leadershipskills": {
+          "table": "cards",
+          "column": "leadershipSkills",
+          "type": "VARCHAR",
+          "position": 38
+        },
+        "life": {
+          "table": "cards",
+          "column": "life",
+          "type": "VARCHAR",
+          "position": 39
+        },
+        "loyalty": {
+          "table": "cards",
+          "column": "loyalty",
+          "type": "VARCHAR",
+          "position": 40
+        },
+        "manacost": {
+          "table": "cards",
+          "column": "manaCost",
+          "type": "VARCHAR",
+          "position": 41
+        },
+        "mcmid": {
+          "table": "cards",
+          "column": "mcmId",
+          "type": "VARCHAR",
+          "position": 42
+        },
+        "mcmmetaid": {
+          "table": "cards",
+          "column": "mcmMetaId",
+          "type": "VARCHAR",
+          "position": 43
+        },
+        "mtgarenaid": {
+          "table": "cards",
+          "column": "mtgArenaId",
+          "type": "VARCHAR",
+          "position": 44
+        },
+        "mtgjsonv4id": {
+          "table": "cards",
+          "column": "mtgjsonV4Id",
+          "type": "VARCHAR",
+          "position": 45
+        },
+        "mtgofoilid": {
+          "table": "cards",
+          "column": "mtgoFoilId",
+          "type": "VARCHAR",
+          "position": 46
+        },
+        "mtgoid": {
+          "table": "cards",
+          "column": "mtgoId",
+          "type": "VARCHAR",
+          "position": 47
+        },
+        "multiverseid": {
+          "table": "cards",
+          "column": "multiverseId",
+          "type": "VARCHAR",
+          "position": 48
+        },
+        "name": {
+          "table": "cards",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 49
+        },
+        "number": {
+          "table": "cards",
+          "column": "number",
+          "type": "VARCHAR",
+          "position": 50
+        },
+        "originalreleasedate": {
+          "table": "cards",
+          "column": "originalReleaseDate",
+          "type": "VARCHAR",
+          "position": 51
+        },
+        "originaltext": {
+          "table": "cards",
+          "column": "originalText",
+          "type": "VARCHAR",
+          "position": 52
+        },
+        "originaltype": {
+          "table": "cards",
+          "column": "originalType",
+          "type": "VARCHAR",
+          "position": 53
+        },
+        "otherfaceids": {
+          "table": "cards",
+          "column": "otherFaceIds",
+          "type": "VARCHAR",
+          "position": 54
+        },
+        "power": {
+          "table": "cards",
+          "column": "power",
+          "type": "VARCHAR",
+          "position": 55
+        },
+        "printings": {
+          "table": "cards",
+          "column": "printings",
+          "type": "VARCHAR",
+          "position": 56
+        },
+        "promotypes": {
+          "table": "cards",
+          "column": "promoTypes",
+          "type": "VARCHAR",
+          "position": 57
+        },
+        "purchaseurls": {
+          "table": "cards",
+          "column": "purchaseUrls",
+          "type": "VARCHAR",
+          "position": 58
+        },
+        "rarity": {
+          "table": "cards",
+          "column": "rarity",
+          "type": "VARCHAR",
+          "position": 59
+        },
+        "scryfallid": {
+          "table": "cards",
+          "column": "scryfallId",
+          "type": "VARCHAR",
+          "position": 60
+        },
+        "scryfallillustrationid": {
+          "table": "cards",
+          "column": "scryfallIllustrationId",
+          "type": "VARCHAR",
+          "position": 61
+        },
+        "scryfalloracleid": {
+          "table": "cards",
+          "column": "scryfallOracleId",
+          "type": "VARCHAR",
+          "position": 62
+        },
+        "setcode": {
+          "table": "cards",
+          "column": "setCode",
+          "type": "VARCHAR",
+          "position": 63
+        },
+        "side": {
+          "table": "cards",
+          "column": "side",
+          "type": "VARCHAR",
+          "position": 64
+        },
+        "subtypes": {
+          "table": "cards",
+          "column": "subtypes",
+          "type": "VARCHAR",
+          "position": 65
+        },
+        "supertypes": {
+          "table": "cards",
+          "column": "supertypes",
+          "type": "VARCHAR",
+          "position": 66
+        },
+        "tcgplayerproductid": {
+          "table": "cards",
+          "column": "tcgplayerProductId",
+          "type": "VARCHAR",
+          "position": 67
+        },
+        "text": {
+          "table": "cards",
+          "column": "text",
+          "type": "VARCHAR",
+          "position": 68
+        },
+        "toughness": {
+          "table": "cards",
+          "column": "toughness",
+          "type": "VARCHAR",
+          "position": 69
+        },
+        "type": {
+          "table": "cards",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 70
+        },
+        "types": {
+          "table": "cards",
+          "column": "types",
+          "type": "VARCHAR",
+          "position": 71
+        },
+        "uuid": {
+          "table": "cards",
+          "column": "uuid",
+          "type": "VARCHAR",
+          "position": 72
+        },
+        "variations": {
+          "table": "cards",
+          "column": "variations",
+          "type": "VARCHAR",
+          "position": 73
+        },
+        "watermark": {
+          "table": "cards",
+          "column": "watermark",
+          "type": "VARCHAR",
+          "position": 74
+        }
+      },
+      "foreign_data": {
+        "id": {
+          "table": "foreign_data",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "flavortext": {
+          "table": "foreign_data",
+          "column": "flavorText",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "language": {
+          "table": "foreign_data",
+          "column": "language",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "multiverseid": {
+          "table": "foreign_data",
+          "column": "multiverseid",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "name": {
+          "table": "foreign_data",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "text": {
+          "table": "foreign_data",
+          "column": "text",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "type": {
+          "table": "foreign_data",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "uuid": {
+          "table": "foreign_data",
+          "column": "uuid",
+          "type": "VARCHAR",
+          "position": 8
+        }
+      },
+      "legalities": {
+        "id": {
+          "table": "legalities",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "format": {
+          "table": "legalities",
+          "column": "format",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "status": {
+          "table": "legalities",
+          "column": "status",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "uuid": {
+          "table": "legalities",
+          "column": "uuid",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "rulings": {
+        "id": {
+          "table": "rulings",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "date": {
+          "table": "rulings",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "text": {
+          "table": "rulings",
+          "column": "text",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "uuid": {
+          "table": "rulings",
+          "column": "uuid",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "set_translations": {
+        "id": {
+          "table": "set_translations",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "language": {
+          "table": "set_translations",
+          "column": "language",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "setcode": {
+          "table": "set_translations",
+          "column": "setCode",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "translation": {
+          "table": "set_translations",
+          "column": "translation",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "sets": {
+        "id": {
+          "table": "sets",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "basesetsize": {
+          "table": "sets",
+          "column": "baseSetSize",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "block": {
+          "table": "sets",
+          "column": "block",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "booster": {
+          "table": "sets",
+          "column": "booster",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "code": {
+          "table": "sets",
+          "column": "code",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "isfoilonly": {
+          "table": "sets",
+          "column": "isFoilOnly",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "isforeignonly": {
+          "table": "sets",
+          "column": "isForeignOnly",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "isnonfoilonly": {
+          "table": "sets",
+          "column": "isNonFoilOnly",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "isonlineonly": {
+          "table": "sets",
+          "column": "isOnlineOnly",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "ispartialpreview": {
+          "table": "sets",
+          "column": "isPartialPreview",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "keyrunecode": {
+          "table": "sets",
+          "column": "keyruneCode",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "mcmid": {
+          "table": "sets",
+          "column": "mcmId",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "mcmidextras": {
+          "table": "sets",
+          "column": "mcmIdExtras",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "mcmname": {
+          "table": "sets",
+          "column": "mcmName",
+          "type": "VARCHAR",
+          "position": 14
+        },
+        "mtgocode": {
+          "table": "sets",
+          "column": "mtgoCode",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "name": {
+          "table": "sets",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "parentcode": {
+          "table": "sets",
+          "column": "parentCode",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "releasedate": {
+          "table": "sets",
+          "column": "releaseDate",
+          "type": "VARCHAR",
+          "position": 18
+        },
+        "tcgplayergroupid": {
+          "table": "sets",
+          "column": "tcgplayerGroupId",
+          "type": "BIGINT",
+          "position": 19
+        },
+        "totalsetsize": {
+          "table": "sets",
+          "column": "totalSetSize",
+          "type": "BIGINT",
+          "position": 20
+        },
+        "type": {
+          "table": "sets",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 21
+        }
+      }
+    },
+    "codebase_community": {
+      "badges": {
+        "id": {
+          "table": "badges",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "userid": {
+          "table": "badges",
+          "column": "UserId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "name": {
+          "table": "badges",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "date": {
+          "table": "badges",
+          "column": "Date",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "comments": {
+        "id": {
+          "table": "comments",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "postid": {
+          "table": "comments",
+          "column": "PostId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "score": {
+          "table": "comments",
+          "column": "Score",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "text": {
+          "table": "comments",
+          "column": "Text",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "creationdate": {
+          "table": "comments",
+          "column": "CreationDate",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "userid": {
+          "table": "comments",
+          "column": "UserId",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "userdisplayname": {
+          "table": "comments",
+          "column": "UserDisplayName",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "posthistory": {
+        "id": {
+          "table": "postHistory",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "posthistorytypeid": {
+          "table": "postHistory",
+          "column": "PostHistoryTypeId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "postid": {
+          "table": "postHistory",
+          "column": "PostId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "revisionguid": {
+          "table": "postHistory",
+          "column": "RevisionGUID",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "creationdate": {
+          "table": "postHistory",
+          "column": "CreationDate",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "userid": {
+          "table": "postHistory",
+          "column": "UserId",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "text": {
+          "table": "postHistory",
+          "column": "Text",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "comment": {
+          "table": "postHistory",
+          "column": "Comment",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "userdisplayname": {
+          "table": "postHistory",
+          "column": "UserDisplayName",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "postlinks": {
+        "id": {
+          "table": "postLinks",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "creationdate": {
+          "table": "postLinks",
+          "column": "CreationDate",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "postid": {
+          "table": "postLinks",
+          "column": "PostId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "relatedpostid": {
+          "table": "postLinks",
+          "column": "RelatedPostId",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "linktypeid": {
+          "table": "postLinks",
+          "column": "LinkTypeId",
+          "type": "BIGINT",
+          "position": 5
+        }
+      },
+      "posts": {
+        "id": {
+          "table": "posts",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "posttypeid": {
+          "table": "posts",
+          "column": "PostTypeId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "acceptedanswerid": {
+          "table": "posts",
+          "column": "AcceptedAnswerId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "creaiondate": {
+          "table": "posts",
+          "column": "CreaionDate",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "score": {
+          "table": "posts",
+          "column": "Score",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "viewcount": {
+          "table": "posts",
+          "column": "ViewCount",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "body": {
+          "table": "posts",
+          "column": "Body",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "owneruserid": {
+          "table": "posts",
+          "column": "OwnerUserId",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "lasactivitydate": {
+          "table": "posts",
+          "column": "LasActivityDate",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "title": {
+          "table": "posts",
+          "column": "Title",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "tags": {
+          "table": "posts",
+          "column": "Tags",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "answercount": {
+          "table": "posts",
+          "column": "AnswerCount",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "commentcount": {
+          "table": "posts",
+          "column": "CommentCount",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "favoritecount": {
+          "table": "posts",
+          "column": "FavoriteCount",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "lasteditoruserid": {
+          "table": "posts",
+          "column": "LastEditorUserId",
+          "type": "BIGINT",
+          "position": 15
+        },
+        "lasteditdate": {
+          "table": "posts",
+          "column": "LastEditDate",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "communityowneddate": {
+          "table": "posts",
+          "column": "CommunityOwnedDate",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "parentid": {
+          "table": "posts",
+          "column": "ParentId",
+          "type": "BIGINT",
+          "position": 18
+        },
+        "closeddate": {
+          "table": "posts",
+          "column": "ClosedDate",
+          "type": "VARCHAR",
+          "position": 19
+        },
+        "ownerdisplayname": {
+          "table": "posts",
+          "column": "OwnerDisplayName",
+          "type": "VARCHAR",
+          "position": 20
+        },
+        "lasteditordisplayname": {
+          "table": "posts",
+          "column": "LastEditorDisplayName",
+          "type": "VARCHAR",
+          "position": 21
+        }
+      },
+      "tags": {
+        "id": {
+          "table": "tags",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "tagname": {
+          "table": "tags",
+          "column": "TagName",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "count": {
+          "table": "tags",
+          "column": "Count",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "excerptpostid": {
+          "table": "tags",
+          "column": "ExcerptPostId",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "wikipostid": {
+          "table": "tags",
+          "column": "WikiPostId",
+          "type": "BIGINT",
+          "position": 5
+        }
+      },
+      "users": {
+        "id": {
+          "table": "users",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "reputation": {
+          "table": "users",
+          "column": "Reputation",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "creationdate": {
+          "table": "users",
+          "column": "CreationDate",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "displayname": {
+          "table": "users",
+          "column": "DisplayName",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "lastaccessdate": {
+          "table": "users",
+          "column": "LastAccessDate",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "websiteurl": {
+          "table": "users",
+          "column": "WebsiteUrl",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "location": {
+          "table": "users",
+          "column": "Location",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "aboutme": {
+          "table": "users",
+          "column": "AboutMe",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "views": {
+          "table": "users",
+          "column": "Views",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "upvotes": {
+          "table": "users",
+          "column": "UpVotes",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "downvotes": {
+          "table": "users",
+          "column": "DownVotes",
+          "type": "BIGINT",
+          "position": 11
+        },
+        "accountid": {
+          "table": "users",
+          "column": "AccountId",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "age": {
+          "table": "users",
+          "column": "Age",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "profileimageurl": {
+          "table": "users",
+          "column": "ProfileImageUrl",
+          "type": "VARCHAR",
+          "position": 14
+        }
+      },
+      "votes": {
+        "id": {
+          "table": "votes",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "postid": {
+          "table": "votes",
+          "column": "PostId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "votetypeid": {
+          "table": "votes",
+          "column": "VoteTypeId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "creationdate": {
+          "table": "votes",
+          "column": "CreationDate",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "userid": {
+          "table": "votes",
+          "column": "UserId",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "bountyamount": {
+          "table": "votes",
+          "column": "BountyAmount",
+          "type": "BIGINT",
+          "position": 6
+        }
+      }
+    },
+    "debit_card_specializing": {
+      "customers": {
+        "customerid": {
+          "table": "customers",
+          "column": "CustomerID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "segment": {
+          "table": "customers",
+          "column": "Segment",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "currency": {
+          "table": "customers",
+          "column": "Currency",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "gasstations": {
+        "gasstationid": {
+          "table": "gasstations",
+          "column": "GasStationID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "chainid": {
+          "table": "gasstations",
+          "column": "ChainID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "country": {
+          "table": "gasstations",
+          "column": "Country",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "segment": {
+          "table": "gasstations",
+          "column": "Segment",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "products": {
+        "productid": {
+          "table": "products",
+          "column": "ProductID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "description": {
+          "table": "products",
+          "column": "Description",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "transactions_1k": {
+        "transactionid": {
+          "table": "transactions_1k",
+          "column": "TransactionID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "date": {
+          "table": "transactions_1k",
+          "column": "Date",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "time": {
+          "table": "transactions_1k",
+          "column": "Time",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "customerid": {
+          "table": "transactions_1k",
+          "column": "CustomerID",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "cardid": {
+          "table": "transactions_1k",
+          "column": "CardID",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "gasstationid": {
+          "table": "transactions_1k",
+          "column": "GasStationID",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "productid": {
+          "table": "transactions_1k",
+          "column": "ProductID",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "amount": {
+          "table": "transactions_1k",
+          "column": "Amount",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "price": {
+          "table": "transactions_1k",
+          "column": "Price",
+          "type": "DOUBLE",
+          "position": 9
+        }
+      },
+      "yearmonth": {
+        "customerid": {
+          "table": "yearmonth",
+          "column": "CustomerID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "date": {
+          "table": "yearmonth",
+          "column": "Date",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "consumption": {
+          "table": "yearmonth",
+          "column": "Consumption",
+          "type": "DOUBLE",
+          "position": 3
+        }
+      }
+    },
+    "european_football_2": {
+      "country": {
+        "id": {
+          "table": "Country",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "Country",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "league": {
+        "id": {
+          "table": "League",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "country_id": {
+          "table": "League",
+          "column": "country_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "name": {
+          "table": "League",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "match": {
+        "id": {
+          "table": "Match",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "country_id": {
+          "table": "Match",
+          "column": "country_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "league_id": {
+          "table": "Match",
+          "column": "league_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "season": {
+          "table": "Match",
+          "column": "season",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "stage": {
+          "table": "Match",
+          "column": "stage",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "date": {
+          "table": "Match",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "match_api_id": {
+          "table": "Match",
+          "column": "match_api_id",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "home_team_api_id": {
+          "table": "Match",
+          "column": "home_team_api_id",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "away_team_api_id": {
+          "table": "Match",
+          "column": "away_team_api_id",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "home_team_goal": {
+          "table": "Match",
+          "column": "home_team_goal",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "away_team_goal": {
+          "table": "Match",
+          "column": "away_team_goal",
+          "type": "BIGINT",
+          "position": 11
+        },
+        "home_player_x1": {
+          "table": "Match",
+          "column": "home_player_X1",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "home_player_x2": {
+          "table": "Match",
+          "column": "home_player_X2",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "home_player_x3": {
+          "table": "Match",
+          "column": "home_player_X3",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "home_player_x4": {
+          "table": "Match",
+          "column": "home_player_X4",
+          "type": "BIGINT",
+          "position": 15
+        },
+        "home_player_x5": {
+          "table": "Match",
+          "column": "home_player_X5",
+          "type": "BIGINT",
+          "position": 16
+        },
+        "home_player_x6": {
+          "table": "Match",
+          "column": "home_player_X6",
+          "type": "BIGINT",
+          "position": 17
+        },
+        "home_player_x7": {
+          "table": "Match",
+          "column": "home_player_X7",
+          "type": "BIGINT",
+          "position": 18
+        },
+        "home_player_x8": {
+          "table": "Match",
+          "column": "home_player_X8",
+          "type": "BIGINT",
+          "position": 19
+        },
+        "home_player_x9": {
+          "table": "Match",
+          "column": "home_player_X9",
+          "type": "BIGINT",
+          "position": 20
+        },
+        "home_player_x10": {
+          "table": "Match",
+          "column": "home_player_X10",
+          "type": "BIGINT",
+          "position": 21
+        },
+        "home_player_x11": {
+          "table": "Match",
+          "column": "home_player_X11",
+          "type": "BIGINT",
+          "position": 22
+        },
+        "away_player_x1": {
+          "table": "Match",
+          "column": "away_player_X1",
+          "type": "BIGINT",
+          "position": 23
+        },
+        "away_player_x2": {
+          "table": "Match",
+          "column": "away_player_X2",
+          "type": "BIGINT",
+          "position": 24
+        },
+        "away_player_x3": {
+          "table": "Match",
+          "column": "away_player_X3",
+          "type": "BIGINT",
+          "position": 25
+        },
+        "away_player_x4": {
+          "table": "Match",
+          "column": "away_player_X4",
+          "type": "BIGINT",
+          "position": 26
+        },
+        "away_player_x5": {
+          "table": "Match",
+          "column": "away_player_X5",
+          "type": "BIGINT",
+          "position": 27
+        },
+        "away_player_x6": {
+          "table": "Match",
+          "column": "away_player_X6",
+          "type": "BIGINT",
+          "position": 28
+        },
+        "away_player_x7": {
+          "table": "Match",
+          "column": "away_player_X7",
+          "type": "BIGINT",
+          "position": 29
+        },
+        "away_player_x8": {
+          "table": "Match",
+          "column": "away_player_X8",
+          "type": "BIGINT",
+          "position": 30
+        },
+        "away_player_x9": {
+          "table": "Match",
+          "column": "away_player_X9",
+          "type": "BIGINT",
+          "position": 31
+        },
+        "away_player_x10": {
+          "table": "Match",
+          "column": "away_player_X10",
+          "type": "BIGINT",
+          "position": 32
+        },
+        "away_player_x11": {
+          "table": "Match",
+          "column": "away_player_X11",
+          "type": "BIGINT",
+          "position": 33
+        },
+        "home_player_y1": {
+          "table": "Match",
+          "column": "home_player_Y1",
+          "type": "BIGINT",
+          "position": 34
+        },
+        "home_player_y2": {
+          "table": "Match",
+          "column": "home_player_Y2",
+          "type": "BIGINT",
+          "position": 35
+        },
+        "home_player_y3": {
+          "table": "Match",
+          "column": "home_player_Y3",
+          "type": "BIGINT",
+          "position": 36
+        },
+        "home_player_y4": {
+          "table": "Match",
+          "column": "home_player_Y4",
+          "type": "BIGINT",
+          "position": 37
+        },
+        "home_player_y5": {
+          "table": "Match",
+          "column": "home_player_Y5",
+          "type": "BIGINT",
+          "position": 38
+        },
+        "home_player_y6": {
+          "table": "Match",
+          "column": "home_player_Y6",
+          "type": "BIGINT",
+          "position": 39
+        },
+        "home_player_y7": {
+          "table": "Match",
+          "column": "home_player_Y7",
+          "type": "BIGINT",
+          "position": 40
+        },
+        "home_player_y8": {
+          "table": "Match",
+          "column": "home_player_Y8",
+          "type": "BIGINT",
+          "position": 41
+        },
+        "home_player_y9": {
+          "table": "Match",
+          "column": "home_player_Y9",
+          "type": "BIGINT",
+          "position": 42
+        },
+        "home_player_y10": {
+          "table": "Match",
+          "column": "home_player_Y10",
+          "type": "BIGINT",
+          "position": 43
+        },
+        "home_player_y11": {
+          "table": "Match",
+          "column": "home_player_Y11",
+          "type": "BIGINT",
+          "position": 44
+        },
+        "away_player_y1": {
+          "table": "Match",
+          "column": "away_player_Y1",
+          "type": "BIGINT",
+          "position": 45
+        },
+        "away_player_y2": {
+          "table": "Match",
+          "column": "away_player_Y2",
+          "type": "BIGINT",
+          "position": 46
+        },
+        "away_player_y3": {
+          "table": "Match",
+          "column": "away_player_Y3",
+          "type": "BIGINT",
+          "position": 47
+        },
+        "away_player_y4": {
+          "table": "Match",
+          "column": "away_player_Y4",
+          "type": "BIGINT",
+          "position": 48
+        },
+        "away_player_y5": {
+          "table": "Match",
+          "column": "away_player_Y5",
+          "type": "BIGINT",
+          "position": 49
+        },
+        "away_player_y6": {
+          "table": "Match",
+          "column": "away_player_Y6",
+          "type": "BIGINT",
+          "position": 50
+        },
+        "away_player_y7": {
+          "table": "Match",
+          "column": "away_player_Y7",
+          "type": "BIGINT",
+          "position": 51
+        },
+        "away_player_y8": {
+          "table": "Match",
+          "column": "away_player_Y8",
+          "type": "BIGINT",
+          "position": 52
+        },
+        "away_player_y9": {
+          "table": "Match",
+          "column": "away_player_Y9",
+          "type": "BIGINT",
+          "position": 53
+        },
+        "away_player_y10": {
+          "table": "Match",
+          "column": "away_player_Y10",
+          "type": "BIGINT",
+          "position": 54
+        },
+        "away_player_y11": {
+          "table": "Match",
+          "column": "away_player_Y11",
+          "type": "BIGINT",
+          "position": 55
+        },
+        "home_player_1": {
+          "table": "Match",
+          "column": "home_player_1",
+          "type": "BIGINT",
+          "position": 56
+        },
+        "home_player_2": {
+          "table": "Match",
+          "column": "home_player_2",
+          "type": "BIGINT",
+          "position": 57
+        },
+        "home_player_3": {
+          "table": "Match",
+          "column": "home_player_3",
+          "type": "BIGINT",
+          "position": 58
+        },
+        "home_player_4": {
+          "table": "Match",
+          "column": "home_player_4",
+          "type": "BIGINT",
+          "position": 59
+        },
+        "home_player_5": {
+          "table": "Match",
+          "column": "home_player_5",
+          "type": "BIGINT",
+          "position": 60
+        },
+        "home_player_6": {
+          "table": "Match",
+          "column": "home_player_6",
+          "type": "BIGINT",
+          "position": 61
+        },
+        "home_player_7": {
+          "table": "Match",
+          "column": "home_player_7",
+          "type": "BIGINT",
+          "position": 62
+        },
+        "home_player_8": {
+          "table": "Match",
+          "column": "home_player_8",
+          "type": "BIGINT",
+          "position": 63
+        },
+        "home_player_9": {
+          "table": "Match",
+          "column": "home_player_9",
+          "type": "BIGINT",
+          "position": 64
+        },
+        "home_player_10": {
+          "table": "Match",
+          "column": "home_player_10",
+          "type": "BIGINT",
+          "position": 65
+        },
+        "home_player_11": {
+          "table": "Match",
+          "column": "home_player_11",
+          "type": "BIGINT",
+          "position": 66
+        },
+        "away_player_1": {
+          "table": "Match",
+          "column": "away_player_1",
+          "type": "BIGINT",
+          "position": 67
+        },
+        "away_player_2": {
+          "table": "Match",
+          "column": "away_player_2",
+          "type": "BIGINT",
+          "position": 68
+        },
+        "away_player_3": {
+          "table": "Match",
+          "column": "away_player_3",
+          "type": "BIGINT",
+          "position": 69
+        },
+        "away_player_4": {
+          "table": "Match",
+          "column": "away_player_4",
+          "type": "BIGINT",
+          "position": 70
+        },
+        "away_player_5": {
+          "table": "Match",
+          "column": "away_player_5",
+          "type": "BIGINT",
+          "position": 71
+        },
+        "away_player_6": {
+          "table": "Match",
+          "column": "away_player_6",
+          "type": "BIGINT",
+          "position": 72
+        },
+        "away_player_7": {
+          "table": "Match",
+          "column": "away_player_7",
+          "type": "BIGINT",
+          "position": 73
+        },
+        "away_player_8": {
+          "table": "Match",
+          "column": "away_player_8",
+          "type": "BIGINT",
+          "position": 74
+        },
+        "away_player_9": {
+          "table": "Match",
+          "column": "away_player_9",
+          "type": "BIGINT",
+          "position": 75
+        },
+        "away_player_10": {
+          "table": "Match",
+          "column": "away_player_10",
+          "type": "BIGINT",
+          "position": 76
+        },
+        "away_player_11": {
+          "table": "Match",
+          "column": "away_player_11",
+          "type": "BIGINT",
+          "position": 77
+        },
+        "goal": {
+          "table": "Match",
+          "column": "goal",
+          "type": "VARCHAR",
+          "position": 78
+        },
+        "shoton": {
+          "table": "Match",
+          "column": "shoton",
+          "type": "VARCHAR",
+          "position": 79
+        },
+        "shotoff": {
+          "table": "Match",
+          "column": "shotoff",
+          "type": "VARCHAR",
+          "position": 80
+        },
+        "foulcommit": {
+          "table": "Match",
+          "column": "foulcommit",
+          "type": "VARCHAR",
+          "position": 81
+        },
+        "card": {
+          "table": "Match",
+          "column": "card",
+          "type": "VARCHAR",
+          "position": 82
+        },
+        "cross": {
+          "table": "Match",
+          "column": "cross",
+          "type": "VARCHAR",
+          "position": 83
+        },
+        "corner": {
+          "table": "Match",
+          "column": "corner",
+          "type": "VARCHAR",
+          "position": 84
+        },
+        "possession": {
+          "table": "Match",
+          "column": "possession",
+          "type": "VARCHAR",
+          "position": 85
+        },
+        "b365h": {
+          "table": "Match",
+          "column": "B365H",
+          "type": "DOUBLE",
+          "position": 86
+        },
+        "b365d": {
+          "table": "Match",
+          "column": "B365D",
+          "type": "DOUBLE",
+          "position": 87
+        },
+        "b365a": {
+          "table": "Match",
+          "column": "B365A",
+          "type": "DOUBLE",
+          "position": 88
+        },
+        "bwh": {
+          "table": "Match",
+          "column": "BWH",
+          "type": "DOUBLE",
+          "position": 89
+        },
+        "bwd": {
+          "table": "Match",
+          "column": "BWD",
+          "type": "DOUBLE",
+          "position": 90
+        },
+        "bwa": {
+          "table": "Match",
+          "column": "BWA",
+          "type": "DOUBLE",
+          "position": 91
+        },
+        "iwh": {
+          "table": "Match",
+          "column": "IWH",
+          "type": "DOUBLE",
+          "position": 92
+        },
+        "iwd": {
+          "table": "Match",
+          "column": "IWD",
+          "type": "DOUBLE",
+          "position": 93
+        },
+        "iwa": {
+          "table": "Match",
+          "column": "IWA",
+          "type": "DOUBLE",
+          "position": 94
+        },
+        "lbh": {
+          "table": "Match",
+          "column": "LBH",
+          "type": "DOUBLE",
+          "position": 95
+        },
+        "lbd": {
+          "table": "Match",
+          "column": "LBD",
+          "type": "DOUBLE",
+          "position": 96
+        },
+        "lba": {
+          "table": "Match",
+          "column": "LBA",
+          "type": "DOUBLE",
+          "position": 97
+        },
+        "psh": {
+          "table": "Match",
+          "column": "PSH",
+          "type": "DOUBLE",
+          "position": 98
+        },
+        "psd": {
+          "table": "Match",
+          "column": "PSD",
+          "type": "DOUBLE",
+          "position": 99
+        },
+        "psa": {
+          "table": "Match",
+          "column": "PSA",
+          "type": "DOUBLE",
+          "position": 100
+        },
+        "whh": {
+          "table": "Match",
+          "column": "WHH",
+          "type": "DOUBLE",
+          "position": 101
+        },
+        "whd": {
+          "table": "Match",
+          "column": "WHD",
+          "type": "DOUBLE",
+          "position": 102
+        },
+        "wha": {
+          "table": "Match",
+          "column": "WHA",
+          "type": "DOUBLE",
+          "position": 103
+        },
+        "sjh": {
+          "table": "Match",
+          "column": "SJH",
+          "type": "DOUBLE",
+          "position": 104
+        },
+        "sjd": {
+          "table": "Match",
+          "column": "SJD",
+          "type": "DOUBLE",
+          "position": 105
+        },
+        "sja": {
+          "table": "Match",
+          "column": "SJA",
+          "type": "DOUBLE",
+          "position": 106
+        },
+        "vch": {
+          "table": "Match",
+          "column": "VCH",
+          "type": "DOUBLE",
+          "position": 107
+        },
+        "vcd": {
+          "table": "Match",
+          "column": "VCD",
+          "type": "DOUBLE",
+          "position": 108
+        },
+        "vca": {
+          "table": "Match",
+          "column": "VCA",
+          "type": "DOUBLE",
+          "position": 109
+        },
+        "gbh": {
+          "table": "Match",
+          "column": "GBH",
+          "type": "DOUBLE",
+          "position": 110
+        },
+        "gbd": {
+          "table": "Match",
+          "column": "GBD",
+          "type": "DOUBLE",
+          "position": 111
+        },
+        "gba": {
+          "table": "Match",
+          "column": "GBA",
+          "type": "DOUBLE",
+          "position": 112
+        },
+        "bsh": {
+          "table": "Match",
+          "column": "BSH",
+          "type": "DOUBLE",
+          "position": 113
+        },
+        "bsd": {
+          "table": "Match",
+          "column": "BSD",
+          "type": "DOUBLE",
+          "position": 114
+        },
+        "bsa": {
+          "table": "Match",
+          "column": "BSA",
+          "type": "DOUBLE",
+          "position": 115
+        }
+      },
+      "player": {
+        "id": {
+          "table": "Player",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "player_api_id": {
+          "table": "Player",
+          "column": "player_api_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "player_name": {
+          "table": "Player",
+          "column": "player_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "player_fifa_api_id": {
+          "table": "Player",
+          "column": "player_fifa_api_id",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "birthday": {
+          "table": "Player",
+          "column": "birthday",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "height": {
+          "table": "Player",
+          "column": "height",
+          "type": "DOUBLE",
+          "position": 6
+        },
+        "weight": {
+          "table": "Player",
+          "column": "weight",
+          "type": "BIGINT",
+          "position": 7
+        }
+      },
+      "player_attributes": {
+        "id": {
+          "table": "Player_Attributes",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "player_fifa_api_id": {
+          "table": "Player_Attributes",
+          "column": "player_fifa_api_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "player_api_id": {
+          "table": "Player_Attributes",
+          "column": "player_api_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "date": {
+          "table": "Player_Attributes",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "overall_rating": {
+          "table": "Player_Attributes",
+          "column": "overall_rating",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "potential": {
+          "table": "Player_Attributes",
+          "column": "potential",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "preferred_foot": {
+          "table": "Player_Attributes",
+          "column": "preferred_foot",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "attacking_work_rate": {
+          "table": "Player_Attributes",
+          "column": "attacking_work_rate",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "defensive_work_rate": {
+          "table": "Player_Attributes",
+          "column": "defensive_work_rate",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "crossing": {
+          "table": "Player_Attributes",
+          "column": "crossing",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "finishing": {
+          "table": "Player_Attributes",
+          "column": "finishing",
+          "type": "BIGINT",
+          "position": 11
+        },
+        "heading_accuracy": {
+          "table": "Player_Attributes",
+          "column": "heading_accuracy",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "short_passing": {
+          "table": "Player_Attributes",
+          "column": "short_passing",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "volleys": {
+          "table": "Player_Attributes",
+          "column": "volleys",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "dribbling": {
+          "table": "Player_Attributes",
+          "column": "dribbling",
+          "type": "BIGINT",
+          "position": 15
+        },
+        "curve": {
+          "table": "Player_Attributes",
+          "column": "curve",
+          "type": "BIGINT",
+          "position": 16
+        },
+        "free_kick_accuracy": {
+          "table": "Player_Attributes",
+          "column": "free_kick_accuracy",
+          "type": "BIGINT",
+          "position": 17
+        },
+        "long_passing": {
+          "table": "Player_Attributes",
+          "column": "long_passing",
+          "type": "BIGINT",
+          "position": 18
+        },
+        "ball_control": {
+          "table": "Player_Attributes",
+          "column": "ball_control",
+          "type": "BIGINT",
+          "position": 19
+        },
+        "acceleration": {
+          "table": "Player_Attributes",
+          "column": "acceleration",
+          "type": "BIGINT",
+          "position": 20
+        },
+        "sprint_speed": {
+          "table": "Player_Attributes",
+          "column": "sprint_speed",
+          "type": "BIGINT",
+          "position": 21
+        },
+        "agility": {
+          "table": "Player_Attributes",
+          "column": "agility",
+          "type": "BIGINT",
+          "position": 22
+        },
+        "reactions": {
+          "table": "Player_Attributes",
+          "column": "reactions",
+          "type": "BIGINT",
+          "position": 23
+        },
+        "balance": {
+          "table": "Player_Attributes",
+          "column": "balance",
+          "type": "BIGINT",
+          "position": 24
+        },
+        "shot_power": {
+          "table": "Player_Attributes",
+          "column": "shot_power",
+          "type": "BIGINT",
+          "position": 25
+        },
+        "jumping": {
+          "table": "Player_Attributes",
+          "column": "jumping",
+          "type": "BIGINT",
+          "position": 26
+        },
+        "stamina": {
+          "table": "Player_Attributes",
+          "column": "stamina",
+          "type": "BIGINT",
+          "position": 27
+        },
+        "strength": {
+          "table": "Player_Attributes",
+          "column": "strength",
+          "type": "BIGINT",
+          "position": 28
+        },
+        "long_shots": {
+          "table": "Player_Attributes",
+          "column": "long_shots",
+          "type": "BIGINT",
+          "position": 29
+        },
+        "aggression": {
+          "table": "Player_Attributes",
+          "column": "aggression",
+          "type": "BIGINT",
+          "position": 30
+        },
+        "interceptions": {
+          "table": "Player_Attributes",
+          "column": "interceptions",
+          "type": "BIGINT",
+          "position": 31
+        },
+        "positioning": {
+          "table": "Player_Attributes",
+          "column": "positioning",
+          "type": "BIGINT",
+          "position": 32
+        },
+        "vision": {
+          "table": "Player_Attributes",
+          "column": "vision",
+          "type": "BIGINT",
+          "position": 33
+        },
+        "penalties": {
+          "table": "Player_Attributes",
+          "column": "penalties",
+          "type": "BIGINT",
+          "position": 34
+        },
+        "marking": {
+          "table": "Player_Attributes",
+          "column": "marking",
+          "type": "BIGINT",
+          "position": 35
+        },
+        "standing_tackle": {
+          "table": "Player_Attributes",
+          "column": "standing_tackle",
+          "type": "BIGINT",
+          "position": 36
+        },
+        "sliding_tackle": {
+          "table": "Player_Attributes",
+          "column": "sliding_tackle",
+          "type": "BIGINT",
+          "position": 37
+        },
+        "gk_diving": {
+          "table": "Player_Attributes",
+          "column": "gk_diving",
+          "type": "BIGINT",
+          "position": 38
+        },
+        "gk_handling": {
+          "table": "Player_Attributes",
+          "column": "gk_handling",
+          "type": "BIGINT",
+          "position": 39
+        },
+        "gk_kicking": {
+          "table": "Player_Attributes",
+          "column": "gk_kicking",
+          "type": "BIGINT",
+          "position": 40
+        },
+        "gk_positioning": {
+          "table": "Player_Attributes",
+          "column": "gk_positioning",
+          "type": "BIGINT",
+          "position": 41
+        },
+        "gk_reflexes": {
+          "table": "Player_Attributes",
+          "column": "gk_reflexes",
+          "type": "BIGINT",
+          "position": 42
+        }
+      },
+      "team": {
+        "id": {
+          "table": "Team",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "team_api_id": {
+          "table": "Team",
+          "column": "team_api_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "team_fifa_api_id": {
+          "table": "Team",
+          "column": "team_fifa_api_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "team_long_name": {
+          "table": "Team",
+          "column": "team_long_name",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "team_short_name": {
+          "table": "Team",
+          "column": "team_short_name",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "team_attributes": {
+        "id": {
+          "table": "Team_Attributes",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "team_fifa_api_id": {
+          "table": "Team_Attributes",
+          "column": "team_fifa_api_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "team_api_id": {
+          "table": "Team_Attributes",
+          "column": "team_api_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "date": {
+          "table": "Team_Attributes",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "buildupplayspeed": {
+          "table": "Team_Attributes",
+          "column": "buildUpPlaySpeed",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "buildupplayspeedclass": {
+          "table": "Team_Attributes",
+          "column": "buildUpPlaySpeedClass",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "buildupplaydribbling": {
+          "table": "Team_Attributes",
+          "column": "buildUpPlayDribbling",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "buildupplaydribblingclass": {
+          "table": "Team_Attributes",
+          "column": "buildUpPlayDribblingClass",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "buildupplaypassing": {
+          "table": "Team_Attributes",
+          "column": "buildUpPlayPassing",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "buildupplaypassingclass": {
+          "table": "Team_Attributes",
+          "column": "buildUpPlayPassingClass",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "buildupplaypositioningclass": {
+          "table": "Team_Attributes",
+          "column": "buildUpPlayPositioningClass",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "chancecreationpassing": {
+          "table": "Team_Attributes",
+          "column": "chanceCreationPassing",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "chancecreationpassingclass": {
+          "table": "Team_Attributes",
+          "column": "chanceCreationPassingClass",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "chancecreationcrossing": {
+          "table": "Team_Attributes",
+          "column": "chanceCreationCrossing",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "chancecreationcrossingclass": {
+          "table": "Team_Attributes",
+          "column": "chanceCreationCrossingClass",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "chancecreationshooting": {
+          "table": "Team_Attributes",
+          "column": "chanceCreationShooting",
+          "type": "BIGINT",
+          "position": 16
+        },
+        "chancecreationshootingclass": {
+          "table": "Team_Attributes",
+          "column": "chanceCreationShootingClass",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "chancecreationpositioningclass": {
+          "table": "Team_Attributes",
+          "column": "chanceCreationPositioningClass",
+          "type": "VARCHAR",
+          "position": 18
+        },
+        "defencepressure": {
+          "table": "Team_Attributes",
+          "column": "defencePressure",
+          "type": "BIGINT",
+          "position": 19
+        },
+        "defencepressureclass": {
+          "table": "Team_Attributes",
+          "column": "defencePressureClass",
+          "type": "VARCHAR",
+          "position": 20
+        },
+        "defenceaggression": {
+          "table": "Team_Attributes",
+          "column": "defenceAggression",
+          "type": "BIGINT",
+          "position": 21
+        },
+        "defenceaggressionclass": {
+          "table": "Team_Attributes",
+          "column": "defenceAggressionClass",
+          "type": "VARCHAR",
+          "position": 22
+        },
+        "defenceteamwidth": {
+          "table": "Team_Attributes",
+          "column": "defenceTeamWidth",
+          "type": "BIGINT",
+          "position": 23
+        },
+        "defenceteamwidthclass": {
+          "table": "Team_Attributes",
+          "column": "defenceTeamWidthClass",
+          "type": "VARCHAR",
+          "position": 24
+        },
+        "defencedefenderlineclass": {
+          "table": "Team_Attributes",
+          "column": "defenceDefenderLineClass",
+          "type": "VARCHAR",
+          "position": 25
+        }
+      }
+    },
+    "financial": {
+      "account": {
+        "account_id": {
+          "table": "account",
+          "column": "account_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "district_id": {
+          "table": "account",
+          "column": "district_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "frequency": {
+          "table": "account",
+          "column": "frequency",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "date": {
+          "table": "account",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "card": {
+        "card_id": {
+          "table": "card",
+          "column": "card_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "disp_id": {
+          "table": "card",
+          "column": "disp_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "type": {
+          "table": "card",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "issued": {
+          "table": "card",
+          "column": "issued",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "client": {
+        "client_id": {
+          "table": "client",
+          "column": "client_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "gender": {
+          "table": "client",
+          "column": "gender",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "birth_date": {
+          "table": "client",
+          "column": "birth_date",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "district_id": {
+          "table": "client",
+          "column": "district_id",
+          "type": "BIGINT",
+          "position": 4
+        }
+      },
+      "disp": {
+        "disp_id": {
+          "table": "disp",
+          "column": "disp_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "client_id": {
+          "table": "disp",
+          "column": "client_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "account_id": {
+          "table": "disp",
+          "column": "account_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "type": {
+          "table": "disp",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "district": {
+        "district_id": {
+          "table": "district",
+          "column": "district_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "a2": {
+          "table": "district",
+          "column": "A2",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "a3": {
+          "table": "district",
+          "column": "A3",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "a4": {
+          "table": "district",
+          "column": "A4",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "a5": {
+          "table": "district",
+          "column": "A5",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "a6": {
+          "table": "district",
+          "column": "A6",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "a7": {
+          "table": "district",
+          "column": "A7",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "a8": {
+          "table": "district",
+          "column": "A8",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "a9": {
+          "table": "district",
+          "column": "A9",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "a10": {
+          "table": "district",
+          "column": "A10",
+          "type": "DOUBLE",
+          "position": 10
+        },
+        "a11": {
+          "table": "district",
+          "column": "A11",
+          "type": "BIGINT",
+          "position": 11
+        },
+        "a12": {
+          "table": "district",
+          "column": "A12",
+          "type": "DOUBLE",
+          "position": 12
+        },
+        "a13": {
+          "table": "district",
+          "column": "A13",
+          "type": "DOUBLE",
+          "position": 13
+        },
+        "a14": {
+          "table": "district",
+          "column": "A14",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "a15": {
+          "table": "district",
+          "column": "A15",
+          "type": "BIGINT",
+          "position": 15
+        },
+        "a16": {
+          "table": "district",
+          "column": "A16",
+          "type": "BIGINT",
+          "position": 16
+        }
+      },
+      "loan": {
+        "loan_id": {
+          "table": "loan",
+          "column": "loan_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "account_id": {
+          "table": "loan",
+          "column": "account_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "date": {
+          "table": "loan",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "amount": {
+          "table": "loan",
+          "column": "amount",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "duration": {
+          "table": "loan",
+          "column": "duration",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "payments": {
+          "table": "loan",
+          "column": "payments",
+          "type": "DOUBLE",
+          "position": 6
+        },
+        "status": {
+          "table": "loan",
+          "column": "status",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "order": {
+        "order_id": {
+          "table": "order",
+          "column": "order_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "account_id": {
+          "table": "order",
+          "column": "account_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "bank_to": {
+          "table": "order",
+          "column": "bank_to",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "account_to": {
+          "table": "order",
+          "column": "account_to",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "amount": {
+          "table": "order",
+          "column": "amount",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "k_symbol": {
+          "table": "order",
+          "column": "k_symbol",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      },
+      "trans": {
+        "trans_id": {
+          "table": "trans",
+          "column": "trans_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "account_id": {
+          "table": "trans",
+          "column": "account_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "date": {
+          "table": "trans",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "type": {
+          "table": "trans",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "operation": {
+          "table": "trans",
+          "column": "operation",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "amount": {
+          "table": "trans",
+          "column": "amount",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "balance": {
+          "table": "trans",
+          "column": "balance",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "k_symbol": {
+          "table": "trans",
+          "column": "k_symbol",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "bank": {
+          "table": "trans",
+          "column": "bank",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "account": {
+          "table": "trans",
+          "column": "account",
+          "type": "BIGINT",
+          "position": 10
+        }
+      }
+    },
+    "formula_1": {
+      "circuits": {
+        "circuitid": {
+          "table": "circuits",
+          "column": "circuitId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "circuitref": {
+          "table": "circuits",
+          "column": "circuitRef",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "name": {
+          "table": "circuits",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "location": {
+          "table": "circuits",
+          "column": "location",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "country": {
+          "table": "circuits",
+          "column": "country",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "lat": {
+          "table": "circuits",
+          "column": "lat",
+          "type": "DOUBLE",
+          "position": 6
+        },
+        "lng": {
+          "table": "circuits",
+          "column": "lng",
+          "type": "DOUBLE",
+          "position": 7
+        },
+        "alt": {
+          "table": "circuits",
+          "column": "alt",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "url": {
+          "table": "circuits",
+          "column": "url",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "constructorresults": {
+        "constructorresultsid": {
+          "table": "constructorResults",
+          "column": "constructorResultsId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "raceid": {
+          "table": "constructorResults",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "constructorid": {
+          "table": "constructorResults",
+          "column": "constructorId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "points": {
+          "table": "constructorResults",
+          "column": "points",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "status": {
+          "table": "constructorResults",
+          "column": "status",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "constructorstandings": {
+        "constructorstandingsid": {
+          "table": "constructorStandings",
+          "column": "constructorStandingsId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "raceid": {
+          "table": "constructorStandings",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "constructorid": {
+          "table": "constructorStandings",
+          "column": "constructorId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "points": {
+          "table": "constructorStandings",
+          "column": "points",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "position": {
+          "table": "constructorStandings",
+          "column": "position",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "positiontext": {
+          "table": "constructorStandings",
+          "column": "positionText",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "wins": {
+          "table": "constructorStandings",
+          "column": "wins",
+          "type": "BIGINT",
+          "position": 7
+        }
+      },
+      "constructors": {
+        "constructorid": {
+          "table": "constructors",
+          "column": "constructorId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "constructorref": {
+          "table": "constructors",
+          "column": "constructorRef",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "name": {
+          "table": "constructors",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "nationality": {
+          "table": "constructors",
+          "column": "nationality",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "url": {
+          "table": "constructors",
+          "column": "url",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "driverstandings": {
+        "driverstandingsid": {
+          "table": "driverStandings",
+          "column": "driverStandingsId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "raceid": {
+          "table": "driverStandings",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "driverid": {
+          "table": "driverStandings",
+          "column": "driverId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "points": {
+          "table": "driverStandings",
+          "column": "points",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "position": {
+          "table": "driverStandings",
+          "column": "position",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "positiontext": {
+          "table": "driverStandings",
+          "column": "positionText",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "wins": {
+          "table": "driverStandings",
+          "column": "wins",
+          "type": "BIGINT",
+          "position": 7
+        }
+      },
+      "drivers": {
+        "driverid": {
+          "table": "drivers",
+          "column": "driverId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "driverref": {
+          "table": "drivers",
+          "column": "driverRef",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "number": {
+          "table": "drivers",
+          "column": "number",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "code": {
+          "table": "drivers",
+          "column": "code",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "forename": {
+          "table": "drivers",
+          "column": "forename",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "surname": {
+          "table": "drivers",
+          "column": "surname",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "dob": {
+          "table": "drivers",
+          "column": "dob",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "nationality": {
+          "table": "drivers",
+          "column": "nationality",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "url": {
+          "table": "drivers",
+          "column": "url",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "laptimes": {
+        "raceid": {
+          "table": "lapTimes",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "driverid": {
+          "table": "lapTimes",
+          "column": "driverId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "lap": {
+          "table": "lapTimes",
+          "column": "lap",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "position": {
+          "table": "lapTimes",
+          "column": "position",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "time": {
+          "table": "lapTimes",
+          "column": "time",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "milliseconds": {
+          "table": "lapTimes",
+          "column": "milliseconds",
+          "type": "BIGINT",
+          "position": 6
+        }
+      },
+      "pitstops": {
+        "raceid": {
+          "table": "pitStops",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "driverid": {
+          "table": "pitStops",
+          "column": "driverId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "stop": {
+          "table": "pitStops",
+          "column": "stop",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "lap": {
+          "table": "pitStops",
+          "column": "lap",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "time": {
+          "table": "pitStops",
+          "column": "time",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "duration": {
+          "table": "pitStops",
+          "column": "duration",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "milliseconds": {
+          "table": "pitStops",
+          "column": "milliseconds",
+          "type": "BIGINT",
+          "position": 7
+        }
+      },
+      "qualifying": {
+        "qualifyid": {
+          "table": "qualifying",
+          "column": "qualifyId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "raceid": {
+          "table": "qualifying",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "driverid": {
+          "table": "qualifying",
+          "column": "driverId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "constructorid": {
+          "table": "qualifying",
+          "column": "constructorId",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "number": {
+          "table": "qualifying",
+          "column": "number",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "position": {
+          "table": "qualifying",
+          "column": "position",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "q1": {
+          "table": "qualifying",
+          "column": "q1",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "q2": {
+          "table": "qualifying",
+          "column": "q2",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "q3": {
+          "table": "qualifying",
+          "column": "q3",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "races": {
+        "raceid": {
+          "table": "races",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "year": {
+          "table": "races",
+          "column": "year",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "round": {
+          "table": "races",
+          "column": "round",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "circuitid": {
+          "table": "races",
+          "column": "circuitId",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "name": {
+          "table": "races",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "date": {
+          "table": "races",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "time": {
+          "table": "races",
+          "column": "time",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "url": {
+          "table": "races",
+          "column": "url",
+          "type": "VARCHAR",
+          "position": 8
+        }
+      },
+      "results": {
+        "resultid": {
+          "table": "results",
+          "column": "resultId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "raceid": {
+          "table": "results",
+          "column": "raceId",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "driverid": {
+          "table": "results",
+          "column": "driverId",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "constructorid": {
+          "table": "results",
+          "column": "constructorId",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "number": {
+          "table": "results",
+          "column": "number",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "grid": {
+          "table": "results",
+          "column": "grid",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "position": {
+          "table": "results",
+          "column": "position",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "positiontext": {
+          "table": "results",
+          "column": "positionText",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "positionorder": {
+          "table": "results",
+          "column": "positionOrder",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "points": {
+          "table": "results",
+          "column": "points",
+          "type": "DOUBLE",
+          "position": 10
+        },
+        "laps": {
+          "table": "results",
+          "column": "laps",
+          "type": "BIGINT",
+          "position": 11
+        },
+        "time": {
+          "table": "results",
+          "column": "time",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "milliseconds": {
+          "table": "results",
+          "column": "milliseconds",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "fastestlap": {
+          "table": "results",
+          "column": "fastestLap",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "rank": {
+          "table": "results",
+          "column": "rank",
+          "type": "BIGINT",
+          "position": 15
+        },
+        "fastestlaptime": {
+          "table": "results",
+          "column": "fastestLapTime",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "fastestlapspeed": {
+          "table": "results",
+          "column": "fastestLapSpeed",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "statusid": {
+          "table": "results",
+          "column": "statusId",
+          "type": "BIGINT",
+          "position": 18
+        }
+      },
+      "seasons": {
+        "year": {
+          "table": "seasons",
+          "column": "year",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "url": {
+          "table": "seasons",
+          "column": "url",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "status": {
+        "statusid": {
+          "table": "status",
+          "column": "statusId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "status": {
+          "table": "status",
+          "column": "status",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      }
+    },
+    "student_club": {
+      "attendance": {
+        "link_to_event": {
+          "table": "attendance",
+          "column": "link_to_event",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "link_to_member": {
+          "table": "attendance",
+          "column": "link_to_member",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "budget": {
+        "budget_id": {
+          "table": "budget",
+          "column": "budget_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "category": {
+          "table": "budget",
+          "column": "category",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "spent": {
+          "table": "budget",
+          "column": "spent",
+          "type": "DOUBLE",
+          "position": 3
+        },
+        "remaining": {
+          "table": "budget",
+          "column": "remaining",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "amount": {
+          "table": "budget",
+          "column": "amount",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "event_status": {
+          "table": "budget",
+          "column": "event_status",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "link_to_event": {
+          "table": "budget",
+          "column": "link_to_event",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "event": {
+        "event_id": {
+          "table": "event",
+          "column": "event_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "event_name": {
+          "table": "event",
+          "column": "event_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "event_date": {
+          "table": "event",
+          "column": "event_date",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "type": {
+          "table": "event",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "notes": {
+          "table": "event",
+          "column": "notes",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "location": {
+          "table": "event",
+          "column": "location",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "status": {
+          "table": "event",
+          "column": "status",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "expense": {
+        "expense_id": {
+          "table": "expense",
+          "column": "expense_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "expense_description": {
+          "table": "expense",
+          "column": "expense_description",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "expense_date": {
+          "table": "expense",
+          "column": "expense_date",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "cost": {
+          "table": "expense",
+          "column": "cost",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "approved": {
+          "table": "expense",
+          "column": "approved",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "link_to_member": {
+          "table": "expense",
+          "column": "link_to_member",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "link_to_budget": {
+          "table": "expense",
+          "column": "link_to_budget",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "income": {
+        "income_id": {
+          "table": "income",
+          "column": "income_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "date_received": {
+          "table": "income",
+          "column": "date_received",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "amount": {
+          "table": "income",
+          "column": "amount",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "source": {
+          "table": "income",
+          "column": "source",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "notes": {
+          "table": "income",
+          "column": "notes",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "link_to_member": {
+          "table": "income",
+          "column": "link_to_member",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      },
+      "major": {
+        "major_id": {
+          "table": "major",
+          "column": "major_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "major_name": {
+          "table": "major",
+          "column": "major_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "department": {
+          "table": "major",
+          "column": "department",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "college": {
+          "table": "major",
+          "column": "college",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "member": {
+        "member_id": {
+          "table": "member",
+          "column": "member_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "first_name": {
+          "table": "member",
+          "column": "first_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "last_name": {
+          "table": "member",
+          "column": "last_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "email": {
+          "table": "member",
+          "column": "email",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "position": {
+          "table": "member",
+          "column": "position",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "t_shirt_size": {
+          "table": "member",
+          "column": "t_shirt_size",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "phone": {
+          "table": "member",
+          "column": "phone",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "zip": {
+          "table": "member",
+          "column": "zip",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "link_to_major": {
+          "table": "member",
+          "column": "link_to_major",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "zip_code": {
+        "zip_code": {
+          "table": "zip_code",
+          "column": "zip_code",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "type": {
+          "table": "zip_code",
+          "column": "type",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "city": {
+          "table": "zip_code",
+          "column": "city",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "county": {
+          "table": "zip_code",
+          "column": "county",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "state": {
+          "table": "zip_code",
+          "column": "state",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "short_state": {
+          "table": "zip_code",
+          "column": "short_state",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      }
+    },
+    "superhero": {
+      "alignment": {
+        "id": {
+          "table": "alignment",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "alignment": {
+          "table": "alignment",
+          "column": "alignment",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "attribute": {
+        "id": {
+          "table": "attribute",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "attribute_name": {
+          "table": "attribute",
+          "column": "attribute_name",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "colour": {
+        "id": {
+          "table": "colour",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "colour": {
+          "table": "colour",
+          "column": "colour",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "gender": {
+        "id": {
+          "table": "gender",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "gender": {
+          "table": "gender",
+          "column": "gender",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "hero_attribute": {
+        "hero_id": {
+          "table": "hero_attribute",
+          "column": "hero_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "attribute_id": {
+          "table": "hero_attribute",
+          "column": "attribute_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "attribute_value": {
+          "table": "hero_attribute",
+          "column": "attribute_value",
+          "type": "BIGINT",
+          "position": 3
+        }
+      },
+      "hero_power": {
+        "hero_id": {
+          "table": "hero_power",
+          "column": "hero_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "power_id": {
+          "table": "hero_power",
+          "column": "power_id",
+          "type": "BIGINT",
+          "position": 2
+        }
+      },
+      "publisher": {
+        "id": {
+          "table": "publisher",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "publisher_name": {
+          "table": "publisher",
+          "column": "publisher_name",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "race": {
+        "id": {
+          "table": "race",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "race": {
+          "table": "race",
+          "column": "race",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "superhero": {
+        "id": {
+          "table": "superhero",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "superhero_name": {
+          "table": "superhero",
+          "column": "superhero_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "full_name": {
+          "table": "superhero",
+          "column": "full_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "gender_id": {
+          "table": "superhero",
+          "column": "gender_id",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "eye_colour_id": {
+          "table": "superhero",
+          "column": "eye_colour_id",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "hair_colour_id": {
+          "table": "superhero",
+          "column": "hair_colour_id",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "skin_colour_id": {
+          "table": "superhero",
+          "column": "skin_colour_id",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "race_id": {
+          "table": "superhero",
+          "column": "race_id",
+          "type": "BIGINT",
+          "position": 8
+        },
+        "publisher_id": {
+          "table": "superhero",
+          "column": "publisher_id",
+          "type": "BIGINT",
+          "position": 9
+        },
+        "alignment_id": {
+          "table": "superhero",
+          "column": "alignment_id",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "height_cm": {
+          "table": "superhero",
+          "column": "height_cm",
+          "type": "BIGINT",
+          "position": 11
+        },
+        "weight_kg": {
+          "table": "superhero",
+          "column": "weight_kg",
+          "type": "BIGINT",
+          "position": 12
+        }
+      },
+      "superpower": {
+        "id": {
+          "table": "superpower",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "power_name": {
+          "table": "superpower",
+          "column": "power_name",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      }
+    },
+    "thrombosis_prediction": {
+      "examination": {
+        "id": {
+          "table": "Examination",
+          "column": "ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "examination date": {
+          "table": "Examination",
+          "column": "Examination Date",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "acl igg": {
+          "table": "Examination",
+          "column": "aCL IgG",
+          "type": "DOUBLE",
+          "position": 3
+        },
+        "acl igm": {
+          "table": "Examination",
+          "column": "aCL IgM",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "ana": {
+          "table": "Examination",
+          "column": "ANA",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "ana pattern": {
+          "table": "Examination",
+          "column": "ANA Pattern",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "acl iga": {
+          "table": "Examination",
+          "column": "aCL IgA",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "diagnosis": {
+          "table": "Examination",
+          "column": "Diagnosis",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "kct": {
+          "table": "Examination",
+          "column": "KCT",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "rvvt": {
+          "table": "Examination",
+          "column": "RVVT",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "lac": {
+          "table": "Examination",
+          "column": "LAC",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "symptoms": {
+          "table": "Examination",
+          "column": "Symptoms",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "thrombosis": {
+          "table": "Examination",
+          "column": "Thrombosis",
+          "type": "BIGINT",
+          "position": 13
+        }
+      },
+      "laboratory": {
+        "id": {
+          "table": "Laboratory",
+          "column": "ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "date": {
+          "table": "Laboratory",
+          "column": "Date",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "got": {
+          "table": "Laboratory",
+          "column": "GOT",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "gpt": {
+          "table": "Laboratory",
+          "column": "GPT",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "ldh": {
+          "table": "Laboratory",
+          "column": "LDH",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "alp": {
+          "table": "Laboratory",
+          "column": "ALP",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "tp": {
+          "table": "Laboratory",
+          "column": "TP",
+          "type": "DOUBLE",
+          "position": 7
+        },
+        "alb": {
+          "table": "Laboratory",
+          "column": "ALB",
+          "type": "DOUBLE",
+          "position": 8
+        },
+        "ua": {
+          "table": "Laboratory",
+          "column": "UA",
+          "type": "DOUBLE",
+          "position": 9
+        },
+        "un": {
+          "table": "Laboratory",
+          "column": "UN",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "cre": {
+          "table": "Laboratory",
+          "column": "CRE",
+          "type": "DOUBLE",
+          "position": 11
+        },
+        "t-bil": {
+          "table": "Laboratory",
+          "column": "T-BIL",
+          "type": "DOUBLE",
+          "position": 12
+        },
+        "t-cho": {
+          "table": "Laboratory",
+          "column": "T-CHO",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "tg": {
+          "table": "Laboratory",
+          "column": "TG",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "cpk": {
+          "table": "Laboratory",
+          "column": "CPK",
+          "type": "BIGINT",
+          "position": 15
+        },
+        "glu": {
+          "table": "Laboratory",
+          "column": "GLU",
+          "type": "BIGINT",
+          "position": 16
+        },
+        "wbc": {
+          "table": "Laboratory",
+          "column": "WBC",
+          "type": "DOUBLE",
+          "position": 17
+        },
+        "rbc": {
+          "table": "Laboratory",
+          "column": "RBC",
+          "type": "DOUBLE",
+          "position": 18
+        },
+        "hgb": {
+          "table": "Laboratory",
+          "column": "HGB",
+          "type": "DOUBLE",
+          "position": 19
+        },
+        "hct": {
+          "table": "Laboratory",
+          "column": "HCT",
+          "type": "DOUBLE",
+          "position": 20
+        },
+        "plt": {
+          "table": "Laboratory",
+          "column": "PLT",
+          "type": "BIGINT",
+          "position": 21
+        },
+        "pt": {
+          "table": "Laboratory",
+          "column": "PT",
+          "type": "DOUBLE",
+          "position": 22
+        },
+        "aptt": {
+          "table": "Laboratory",
+          "column": "APTT",
+          "type": "BIGINT",
+          "position": 23
+        },
+        "fg": {
+          "table": "Laboratory",
+          "column": "FG",
+          "type": "DOUBLE",
+          "position": 24
+        },
+        "pic": {
+          "table": "Laboratory",
+          "column": "PIC",
+          "type": "BIGINT",
+          "position": 25
+        },
+        "tat": {
+          "table": "Laboratory",
+          "column": "TAT",
+          "type": "BIGINT",
+          "position": 26
+        },
+        "tat2": {
+          "table": "Laboratory",
+          "column": "TAT2",
+          "type": "BIGINT",
+          "position": 27
+        },
+        "u-pro": {
+          "table": "Laboratory",
+          "column": "U-PRO",
+          "type": "VARCHAR",
+          "position": 28
+        },
+        "igg": {
+          "table": "Laboratory",
+          "column": "IGG",
+          "type": "BIGINT",
+          "position": 29
+        },
+        "iga": {
+          "table": "Laboratory",
+          "column": "IGA",
+          "type": "BIGINT",
+          "position": 30
+        },
+        "igm": {
+          "table": "Laboratory",
+          "column": "IGM",
+          "type": "BIGINT",
+          "position": 31
+        },
+        "crp": {
+          "table": "Laboratory",
+          "column": "CRP",
+          "type": "VARCHAR",
+          "position": 32
+        },
+        "ra": {
+          "table": "Laboratory",
+          "column": "RA",
+          "type": "VARCHAR",
+          "position": 33
+        },
+        "rf": {
+          "table": "Laboratory",
+          "column": "RF",
+          "type": "VARCHAR",
+          "position": 34
+        },
+        "c3": {
+          "table": "Laboratory",
+          "column": "C3",
+          "type": "BIGINT",
+          "position": 35
+        },
+        "c4": {
+          "table": "Laboratory",
+          "column": "C4",
+          "type": "BIGINT",
+          "position": 36
+        },
+        "rnp": {
+          "table": "Laboratory",
+          "column": "RNP",
+          "type": "VARCHAR",
+          "position": 37
+        },
+        "sm": {
+          "table": "Laboratory",
+          "column": "SM",
+          "type": "VARCHAR",
+          "position": 38
+        },
+        "sc170": {
+          "table": "Laboratory",
+          "column": "SC170",
+          "type": "VARCHAR",
+          "position": 39
+        },
+        "ssa": {
+          "table": "Laboratory",
+          "column": "SSA",
+          "type": "VARCHAR",
+          "position": 40
+        },
+        "ssb": {
+          "table": "Laboratory",
+          "column": "SSB",
+          "type": "VARCHAR",
+          "position": 41
+        },
+        "centromea": {
+          "table": "Laboratory",
+          "column": "CENTROMEA",
+          "type": "VARCHAR",
+          "position": 42
+        },
+        "dna": {
+          "table": "Laboratory",
+          "column": "DNA",
+          "type": "VARCHAR",
+          "position": 43
+        },
+        "dna-ii": {
+          "table": "Laboratory",
+          "column": "DNA-II",
+          "type": "VARCHAR",
+          "position": 44
+        }
+      },
+      "patient": {
+        "id": {
+          "table": "Patient",
+          "column": "ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "sex": {
+          "table": "Patient",
+          "column": "SEX",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "birthday": {
+          "table": "Patient",
+          "column": "Birthday",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "description": {
+          "table": "Patient",
+          "column": "Description",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "first date": {
+          "table": "Patient",
+          "column": "First Date",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "admission": {
+          "table": "Patient",
+          "column": "Admission",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "diagnosis": {
+          "table": "Patient",
+          "column": "Diagnosis",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      }
+    },
+    "toxicology": {
+      "atom": {
+        "atom_id": {
+          "table": "atom",
+          "column": "atom_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "molecule_id": {
+          "table": "atom",
+          "column": "molecule_id",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "element": {
+          "table": "atom",
+          "column": "element",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "bond": {
+        "bond_id": {
+          "table": "bond",
+          "column": "bond_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "molecule_id": {
+          "table": "bond",
+          "column": "molecule_id",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "bond_type": {
+          "table": "bond",
+          "column": "bond_type",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "connected": {
+        "atom_id": {
+          "table": "connected",
+          "column": "atom_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "atom_id2": {
+          "table": "connected",
+          "column": "atom_id2",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "bond_id": {
+          "table": "connected",
+          "column": "bond_id",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "molecule": {
+        "molecule_id": {
+          "table": "molecule",
+          "column": "molecule_id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "label": {
+          "table": "molecule",
+          "column": "label",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      }
+    }
+  },
+  "limitations": [
+    "no automatic natural-language rewrites or semantic review",
+    "join metrics apply only to fully representable equality-join labels",
+    "result fingerprints are exact multisets; ordering/tolerance need separate evaluation"
+  ],
+  "questions.jsonl_sha256": "24092fd838c5e574983115e61e6c43e866d015ec881077d18c5689f090217d76"
+}

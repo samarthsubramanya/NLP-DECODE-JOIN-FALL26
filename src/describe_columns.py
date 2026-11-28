@@ -540,9 +540,12 @@ class Voyager:
                 return data["choices"][0]["message"].get("content"), data.get("usage")
             except urllib.error.HTTPError as e:
                 detail = e.read().decode(errors="replace")[:300]
-                if e.code not in (429, 502, 503, 504) or not waits:
+                if e.code not in (429, 500, 502, 503, 504, 524) or not waits:
                     raise RuntimeError(f"Voyager {e.code}: {detail}") from None
-                time.sleep(60 if e.code == 429 else waits.pop(0))
+                wait = waits.pop(0)
+                wait = 60 if e.code == 429 else wait
+                print(f"  Voyager HTTP {e.code}; retrying in {wait}s ({len(waits)} further retries available)", flush=True)
+                time.sleep(wait)
             except (urllib.error.URLError, TimeoutError):
                 if not waits:
                     raise

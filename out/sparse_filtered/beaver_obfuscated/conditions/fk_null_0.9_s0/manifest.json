@@ -1,0 +1,53 @@
+{
+  "format": "portable_sparse_nl_v1",
+  "dataset": "beaver_obfuscated",
+  "sparse_condition": {
+    "dataset": "beaver_obfuscated",
+    "mode": "fk_null",
+    "rate": 0.9,
+    "seed": 0
+  },
+  "questions": 6068,
+  "questions.jsonl_sha256": "4ff72a97df6eab7099342a737cb47f417756a6a15345508e818c850d91a0067c",
+  "conditions.jsonl_sha256": "721a621ae0cf6ef1227188b629e06be74806112d3cfc4210e65a1d3d88173b59",
+  "gold": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/beaver_obfuscated",
+  "database_sha256": {
+    "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_obfuscated/fk_null_0.9_s0/databases/decode_join_obfuscated.duckdb": "890df08e9812298e6a6b55acbe8bb0ff5fc6196b620f6051bd9e0882ffda9df2"
+  },
+  "condition_metadata": {
+    "sparse_condition": {
+      "dataset": "beaver_obfuscated",
+      "mode": "fk_null",
+      "rate": 0.9,
+      "seed": 0
+    },
+    "files": [
+      "decode_join_obfuscated.duckdb"
+    ],
+    "databases": [
+      "dw",
+      "neutron",
+      "nova"
+    ],
+    "provenance_manifest": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/provenance/beaver_obfuscated.json"
+  },
+  "timeout_seconds": 1.0,
+  "max_rows": 100000,
+  "execution_status_counts": {
+    "error": 69,
+    "ok": 5999
+  },
+  "empty_results": 3350,
+  "potentially_affected": 6049,
+  "affected_unknown": 0,
+  "reference": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/beaver_obfuscated/conditions/clean_0_s0",
+  "reference_conditions_sha256": "aca7c335bda621505eb9fd8d5e3753fd216295d2e511ae5a5f39aa94dfe8eae8",
+  "changed_from_reference": 5842,
+  "duckdb_version": "1.5.6",
+  "notes": [
+    "Every frozen question is retained, including execution failures and empty results.",
+    "zero_answer means an empty result set; a scalar COUNT(*)=0 is recorded separately.",
+    "Potential impact follows SQL column lineage; it does not assert a changed answer.",
+    "Exact multiset fingerprints preserve duplicates; floating tolerance and tie ordering are not adjudicated."
+  ]
+}

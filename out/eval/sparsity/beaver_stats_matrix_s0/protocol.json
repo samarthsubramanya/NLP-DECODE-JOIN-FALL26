@@ -1,0 +1,41 @@
+{
+  "datasets": [
+    "beaver_stripped",
+    "beaver_obfuscated"
+  ],
+  "seed": 0,
+  "pipeline_variant": "statistics_only",
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "retrieval_method": "merged",
+  "join_graph": "graphs.stats: accepted plus borderline-band edges; no LLM adjudication or descriptions",
+  "questions_per_case": 54,
+  "join_questions_per_case": 42,
+  "single_table_controls_per_case": 12,
+  "requested_points": {
+    "pk_null": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "fk_null": [
+      0.5,
+      0.9
+    ]
+  },
+  "clean_baselines_added": true,
+  "mode_definition": {
+    "pk_null": "oriented gold relationship target/key-side columns",
+    "fk_null": "oriented gold relationship source columns"
+  },
+  "orientation": "clean-data non-null uniqueness and table row counts, following the sparse-gold harness",
+  "beaver_dw_labels": "annotated SQL equality joins; DW has no declared foreign keys",
+  "mask": "max(1, round(rate * table_rows)) rows per selected nonempty column, ordered by hash(rowid, seed); existing NULLs may be selected",
+  "mask_pairing": "same values and deterministic nested masks for stripped and obfuscated; paired gold answers verified",
+  "metrics": "table recall and complete table recovery over all questions; required-join metrics exclude controls; joint success includes controls",
+  "validation": "each saved prediction set is regraded, and all selected gold SQL answers are checked against full materialized sparse databases",
+  "limitations": [
+    "one seed",
+    "controlled schema-explicit templates",
+    "schema join-edge recovery rather than generated-SQL execution accuracy"
+  ]
+}
