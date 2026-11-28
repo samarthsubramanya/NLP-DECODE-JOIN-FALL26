@@ -13,6 +13,12 @@ from sparse_conditions import q
 
 ROOT = Path(__file__).resolve().parents[1]
 BASES = ("spider", "bird", "beaver", "kaggledbqa", "fiben")
+ANSWERS_FORMAT = 'sparse_sql_answers_v1'
+
+
+def answer_context(document):
+    """Read snapshot identity, while accepting historical experiment metadata."""
+    return document.get('input_snapshot') or document.get('sparse_condition', {})
 
 
 def read(path):

@@ -64,7 +64,9 @@ def validate_sql(gold, work, context):
         # The observer has executed each fixed query. Bind these saved references
         # to this exact input, without reinterpreting arbitrary results as counts.
         manifest = read(work / 'gold_condition/manifest.json')
-        if manifest['sparse_condition'] != context:
+        if manifest['dataset'] != context['dataset']:
+            raise ValueError('Saved SQL references belong to a different dataset')
+        if 'input_snapshot' not in manifest and manifest['sparse_condition'] != context:
             raise ValueError('Saved SQL references belong to a different sparse condition')
         dbs = read(ROOT / 'out/filtered' / context['dataset'] / 'databases.json')
         needed = {r['db_id'] for r in jsonl(gold / 'questions.jsonl')}
@@ -107,7 +109,8 @@ def collect(dataset, mode, rate, seed, work, scores_path, graph_path, prediction
     if any(r.get('encoder') != 'minilm' or r.get('method') != 'merged' for r in predictions):
         raise ValueError('All conditions must use MiniLM merged retrieval')
     scores = read(scores_path)
-    checked = evaluate(gold, predictions, graph=graph, selection=context,
+    snapshot_answers = portable and 'input_snapshot' in read(work / 'gold_condition/manifest.json')
+    checked = evaluate(gold, predictions, graph=graph, selection=None if snapshot_answers else context,
                        conditions=work / 'gold_condition' if portable else None)
     if json.loads(json.dumps(checked)) != scores or scores['missing_predictions']:
         raise ValueError(f'Saved scores do not reproduce: {scores_path}')

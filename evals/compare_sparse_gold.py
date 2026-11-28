@@ -176,8 +176,9 @@ def load_case_rankings(row,new_questions,pools,model,out):
     tag=work.name
     predictions={p['question_id']:p for p in jsonl(ROOT/row['predictions_path'])}
     by_text={}
+    observations = {r['query_id']: r for r in jsonl(work/'gold_condition/conditions.jsonl')}
     for q in new_questions:
-        p=predictions[f"{q['query_id']}:{row['dataset']}:{tag}"]
+        p=predictions[observations[q['query_id']]['question_id']]
         assert p['encoder']=='minilm' and p['method']=='merged'
         if q['question'] in by_text:
             assert by_text[q['question']]==p['ranked_tables']

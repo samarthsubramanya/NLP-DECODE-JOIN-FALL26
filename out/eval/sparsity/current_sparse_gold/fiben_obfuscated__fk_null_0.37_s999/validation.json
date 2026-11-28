@@ -1,0 +1,119 @@
+{
+  "dataset": "fiben_obfuscated",
+  "sparse_dataset": "fiben_obfuscated__fk_null_0.37_s999",
+  "questions": 275,
+  "join_evaluable_questions": 128,
+  "execution_status_counts": {
+    "ok": 275
+  },
+  "sql_reference_success_fraction": 1.0,
+  "question_hash_matches_previous_run": true,
+  "actual_database_hashes_verified": true,
+  "all_per_question_scores_match_previous_run": true,
+  "controls": {
+    "perfect_schema": {
+      "questions": 275,
+      "join_questions": 275,
+      "scores": {
+        "15": {
+          "table_recall": 1.0,
+          "all_tables": 1.0,
+          "required_join_recall": 1.0,
+          "all_required_joins": 1.0,
+          "tables_and_joins": 1.0
+        }
+      },
+      "join_evaluable_questions": 128
+    },
+    "missing_required_join": {
+      "questions": 275,
+      "join_questions": 275,
+      "scores": {
+        "15": {
+          "table_recall": 1.0,
+          "all_tables": 1.0,
+          "required_join_recall": 0.0,
+          "all_required_joins": 0.0,
+          "tables_and_joins": 0.0
+        }
+      },
+      "join_evaluable_questions": 128
+    },
+    "missing_required_table": {
+      "questions": 275,
+      "join_questions": 275,
+      "scores": {
+        "15": {
+          "table_recall": 0.6862392758756405,
+          "all_tables": 0.0,
+          "required_join_recall": 0.25961681547619053,
+          "all_required_joins": 0.0,
+          "tables_and_joins": 0.0
+        }
+      },
+      "join_evaluable_questions": 128
+    }
+  },
+  "source_run": "out/sparse_runs/current_gold_evaluation/fiben_obfuscated",
+  "source_graph_sha256": "7825b2571b379070c8bb579bb352fdddf3c2fbf05c8a9f3b467eea9da8a0c4dd",
+  "source_predictions_sha256": "0469144d83589b3fc39a6b316b78cceedabca0ae37e00c56fa70ef1d0da48933",
+  "frozen_questions_sha256": "fc9aebcc1f0c718081a73b222e78cb544eeb52c701feba5bbc138af8c0f906dc",
+  "conditions_sha256": "12775f0adb10b22935e5c5e5e2e84f4eeda3e8e27467ff0cc95e45c0f3b8532e",
+  "input_snapshot": {
+    "dataset": "fiben_obfuscated",
+    "snapshot_id": "f61194def4faa38ddbcd"
+  },
+  "evaluation": "Fresh statistics-only Stage 1 through 2b and MiniLM merged retrieval on existing sparse inputs",
+  "groups": {
+    "execution/ok": {
+      "questions": 275,
+      "join_questions": 275,
+      "scores": {
+        "5": {
+          "table_recall": 0.23849586776859502,
+          "all_tables": 0.03272727272727273,
+          "required_join_recall": 0.0390625,
+          "all_required_joins": 0.0234375,
+          "tables_and_joins": 0.0234375
+        },
+        "15": {
+          "table_recall": 0.4934966548602911,
+          "all_tables": 0.26545454545454544,
+          "required_join_recall": 0.28934151785714285,
+          "all_required_joins": 0.203125,
+          "tables_and_joins": 0.203125
+        }
+      },
+      "join_evaluable_questions": 128
+    },
+    "potentially_affected/True": {
+      "questions": 275,
+      "join_questions": 275,
+      "scores": {
+        "5": {
+          "table_recall": 0.23849586776859502,
+          "all_tables": 0.03272727272727273,
+          "required_join_recall": 0.0390625,
+          "all_required_joins": 0.0234375,
+          "tables_and_joins": 0.0234375
+        },
+        "15": {
+          "table_recall": 0.4934966548602911,
+          "all_tables": 0.26545454545454544,
+          "required_join_recall": 0.28934151785714285,
+          "all_required_joins": 0.203125,
+          "tables_and_joins": 0.203125
+        }
+      },
+      "join_evaluable_questions": 128
+    }
+  },
+  "output": "out/eval/sparsity/current_sparse_gold/fiben_obfuscated__fk_null_0.37_s999",
+  "repeated_sql_reference_check": {
+    "compared_successful_queries": 275,
+    "matching_row_counts_and_multiset_hashes": 274,
+    "differences": [
+      "fiben:nl:83aca69ebe661190df66"
+    ]
+  }
+}

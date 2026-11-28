@@ -1,8 +1,9 @@
 """Create conditions.jsonl by executing frozen gold SQL on one actual sparse copy.
 
-Accepts any rate/seed with a compatible schema. Reads databases read-only, does
-not inject sparsity, never edits questions.jsonl, and keeps every question even
-when its result is empty, times out, or fails. No LLM or JoinGR is required.
+Requires frozen NL/SQL gold and compatible database files. Answers are identified
+by database fingerprints, independently of sparsification settings. Reads inputs
+read-only, never edits questions.jsonl, and retains empty results and execution
+failures. No LLM or JoinGR is required.
 """
 import argparse
 import json
@@ -12,40 +13,61 @@ from pathlib import Path
 
 import duckdb
 
-from sparse_gold_common import ROOT, read
-from portable_sparse_gold import (FORMAT, affected, execute_reference, jsonl, load_questions,
+from sparse_gold_common import ANSWERS_FORMAT, ROOT, read, stable_id
+from portable_sparse_gold import (affected, execute_reference, jsonl, load_questions,
                                   schema_columns, sha256, write_json, write_jsonl)
 
 
-def observe(gold, db_dir, out=None, mode=None, rate=None, seed=None,
-            reference=None, timeout=5, max_rows=100000, mask=None):
+def dataset_name(db_dir, name=None):
+    """Use the supplied copy's directory name, including conventional run layouts."""
+    directory = Path(db_dir)
+    if name is None:
+        name = directory.name
+        if name == 'databases':
+            name = directory.parent.name
+            dataset = directory.parent.parent.name
+            if dataset.endswith(('_stripped', '_obfuscated')):
+                name = f'{dataset}__{name}'
+    if not name or not name.strip() or name in ('.', '..') or any(c in name for c in '/\\'):
+        raise ValueError('Dataset name must be a nonempty directory name without path separators')
+    return name
+
+
+def input_paths(gold, db_dir):
     manifest, questions = load_questions(gold)
+    worklist = {d['db_id']: d for d in read(ROOT / 'out/filtered' / manifest['dataset'] / 'databases.json')}
+    paths = {db: (db_dir / worklist[db]['duckdb_file']).resolve()
+             for db in {q['db_id'] for q in questions}}
+    for path in paths.values():
+        if not path.is_file():
+            raise FileNotFoundError(f'Sparse input does not exist: {path}')
+    return manifest, questions, worklist, paths
+
+
+def observe(gold, db_dir, out=None, reference=None, timeout=5, max_rows=100000, mask=None, name=None):
+    name = dataset_name(db_dir, name)
+    out = out or gold / 'conditions' / name
+    if out.exists() and any(out.iterdir()):
+        raise FileExistsError(f'{out} already contains observations; choose another --out')
+    manifest, questions, worklist, database_paths = input_paths(gold, db_dir)
     metadata_path = db_dir / 'condition.json'
     metadata = read(metadata_path) if metadata_path.exists() else {}
     actual = metadata.get('sparse_condition', {})
-    context = {'dataset': manifest['dataset'], 'mode': mode, 'rate': rate, 'seed': seed}
-    for key, value in actual.items():
-        if key not in context:
-            continue
-        if context[key] is not None and context[key] != value:
-            raise ValueError(f'{key} differs from the actual input condition.json')
-        context[key] = value
-    if any(context[k] is None for k in ('mode', 'rate', 'seed')):
-        raise ValueError('Provide --mode, --rate, --seed when the database directory has no condition.json')
-    if context['rate'] < 0 or context['rate'] > 1:
-        raise ValueError('rate must be a fraction between 0 and 1')
-    tag = f'{context["mode"]}_{context["rate"]:g}_s{context["seed"]}'
-    out = out or gold / 'conditions' / tag
-    if out.exists() and any(out.iterdir()):
-        raise FileExistsError(f'{out} already contains observations; choose another --out')
-    worklist = {d['db_id']: d for d in read(ROOT / 'out/filtered' / context['dataset'] / 'databases.json')}
-    database_paths = {db: (db_dir / worklist[db]['duckdb_file']).resolve()
-                      for db in {q['db_id'] for q in questions}}
-    for path in database_paths.values():
-        if not path.is_file():
-            raise FileNotFoundError(f'Sparse input does not exist: {path}')
-    fingerprints = {str(p): sha256(p) for p in sorted(set(database_paths.values()))}
+    if actual.get('dataset') is not None and actual['dataset'] != manifest['dataset']:
+        raise ValueError('Dataset differs from the actual input condition.json')
+    # Optional generator provenance affects impact annotations only. It never
+    # selects questions, identifies answers, or changes the executed SQL.
+    perturbation = {key: actual[key] for key in ('mode', 'rate', 'seed')
+                    if actual.get(key) is not None and actual[key] != 'unknown'}
+    context = {'dataset': manifest['dataset']}
     before_stats = {p: (p.stat().st_size, p.stat().st_mtime_ns) for p in set(database_paths.values())}
+    fingerprints = {str(p): sha256(p) for p in sorted(set(database_paths.values()))}
+    # Use content and logical DB identity, so moving identical files does not
+    # change their ID and generator metadata never enters answer identity.
+    context['snapshot_id'] = stable_id([
+        [db, worklist[db]['duckdb_file'], worklist[db]['duckdb_schema'], fingerprints[str(path)]]
+        for db, path in sorted(database_paths.items())])
+    tag = f'snapshot_{context["snapshot_id"]}'
     clean = {}
     if reference:
         ref_manifest = read(reference / 'manifest.json')
@@ -92,8 +114,9 @@ def observe(gold, db_dir, out=None, mode=None, rate=None, seed=None,
                 def shown(rows):
                     return [(t, f"col_{original[t.lower()][c.lower()]['position']:03d}") for t,c in rows]
                 sources, targets = shown(sources), shown(targets)
-            impact = affected(question, context['mode'], sources, targets,
-                              tables=question['gold_tables'], known=db_audit is not None, rate=context['rate'])
+            impact = affected(question, perturbation.get('mode'), sources, targets,
+                              tables=question['gold_tables'], known=db_audit is not None,
+                              rate=perturbation.get('rate'))
             if explicit_mask is not None:
                 columns = [row[1:] for row in explicit_mask.get('columns', []) if row[0] == db]
                 table_names = [f'{row[0]}.{row[1]}' for row in explicit_mask.get('tables', []) if row[0] == db]
@@ -119,11 +142,13 @@ def observe(gold, db_dir, out=None, mode=None, rate=None, seed=None,
         raise ValueError('Input databases changed during observation')
     out.mkdir(parents=True, exist_ok=True)
     write_jsonl(out / 'conditions.jsonl', observations)
-    report = {'format': FORMAT, 'dataset': manifest['dataset'], 'sparse_condition': context,
+    report = {'format': ANSWERS_FORMAT, 'dataset': manifest['dataset'], 'sparse_dataset': name,
+              'input_directory': str(db_dir.resolve()), 'input_snapshot': context,
               'questions': len(questions), 'questions.jsonl_sha256': manifest['questions.jsonl_sha256'],
               'conditions.jsonl_sha256': sha256(out / 'conditions.jsonl'),
               'gold': str(gold.resolve()), 'database_sha256': fingerprints,
-              'condition_metadata': metadata, 'timeout_seconds': timeout, 'max_rows': max_rows,
+              'input_provenance': {key: metadata[key] for key in ('provenance_manifest', 'gold_manifest') if key in metadata},
+              'timeout_seconds': timeout, 'max_rows': max_rows,
               'execution_status_counts': dict(stats),
               'empty_results': sum(r['zero_answer'] is True for r in observations),
               'potentially_affected': sum(r['impact']['potentially_affected'] is True for r in observations),
@@ -133,23 +158,72 @@ def observe(gold, db_dir, out=None, mode=None, rate=None, seed=None,
               'changed_from_reference': sum(r['result_changed_from_reference'] is True for r in observations),
               'duckdb_version': duckdb.__version__,
               'notes': ['Every frozen question is retained, including execution failures and empty results.',
+                        'Answer identity uses the frozen gold and input database snapshot; generator settings are not required.',
                         'zero_answer means an empty result set; a scalar COUNT(*)=0 is recorded separately.',
                         'Potential impact follows SQL column lineage; it does not assert a changed answer.',
                         'Exact multiset fingerprints preserve duplicates; floating tolerance and tie ordering are not adjudicated.']}
+    if perturbation:
+        report['perturbation'] = perturbation
     write_json(out / 'manifest.json', report)
     print(json.dumps({'out': str(out), 'questions': len(questions), 'execution': dict(stats),
                       'empty_results': report['empty_results'], 'changed_from_reference': report['changed_from_reference']}), flush=True)
     return report
 
 
+def observe_batch(plan, timeout=5, max_rows=100000, resume=False):
+    """Execute a list of named sparse inputs, sharing their fixed gold corpora."""
+    jobs = read(plan)['jobs']
+    if not jobs:
+        raise ValueError('Batch plan contains no jobs')
+    prepared, destinations = [], set()
+    for job in jobs:
+        gold, db_dir = Path(job['gold']).resolve(), Path(job['db_dir']).resolve()
+        name = dataset_name(db_dir, job.get('name'))
+        out = Path(job['out']).resolve() if job.get('out') else gold / 'conditions' / name
+        if out in destinations:
+            raise ValueError(f'Duplicate batch output: {out}')
+        destinations.add(out)
+        # Discover all missing inputs before starting expensive SQL execution.
+        input_paths(gold, db_dir)
+        prepared.append((gold, db_dir, name, out))
+    result = {'status': 'running', 'plan': str(plan.resolve()), 'jobs': []}
+    report_path = plan.with_suffix('.results.json')
+    for gold, db_dir, name, out in prepared:
+        print(f'Observing {name} using {gold.name}', flush=True)
+        if resume and (out / 'manifest.json').is_file():
+            info = read(out / 'manifest.json')
+            manifest, questions, _, paths = input_paths(gold, db_dir)
+            fingerprints = {str(p): sha256(p) for p in sorted(set(paths.values()))}
+            if (info.get('format') != ANSWERS_FORMAT or info.get('sparse_dataset') != name
+                    or info['questions.jsonl_sha256'] != manifest['questions.jsonl_sha256']
+                    or info['conditions.jsonl_sha256'] != sha256(out / 'conditions.jsonl')
+                    or info['database_sha256'] != fingerprints
+                    or info['timeout_seconds'] != timeout or info['max_rows'] != max_rows):
+                raise ValueError(f'Cannot resume changed inputs, settings or answers: {out}')
+            rows = jsonl(out / 'conditions.jsonl')
+            if len(rows) != len(questions) or {r['query_id'] for r in rows} != {q['query_id'] for q in questions}:
+                raise ValueError(f'Existing answers do not cover the frozen gold: {out}')
+        else:
+            info = observe(gold, db_dir, out=out, timeout=timeout, max_rows=max_rows, name=name)
+        result['jobs'].append({'dataset': info['dataset'], 'sparse_dataset': name, 'gold': str(gold),
+                               'conditions': str(out), 'input_snapshot': info['input_snapshot'],
+                               'questions': info['questions'], 'execution_status_counts': info['execution_status_counts']})
+        temporary = report_path.with_suffix('.tmp')
+        write_json(temporary, result)
+        temporary.replace(report_path)
+    result['status'] = 'complete'
+    write_json(report_path, result)
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--gold', type=Path, required=True)
-    ap.add_argument('--db-dir', type=Path, required=True)
+    ap.add_argument('--gold', type=Path)
+    ap.add_argument('--db-dir', type=Path)
+    ap.add_argument('--name', help='Sparse dataset name; defaults to the input directory name')
     ap.add_argument('--out', type=Path)
-    ap.add_argument('--mode')
-    ap.add_argument('--rate', type=float)
-    ap.add_argument('--seed', type=int)
+    ap.add_argument('--batch', type=Path, help='JSON plan with jobs containing gold, db_dir, and optional name/out paths')
+    ap.add_argument('--resume', action='store_true', help='Verify and reuse completed jobs in a batch')
     ap.add_argument('--reference', type=Path, help='clean observation directory for result-change comparisons')
     ap.add_argument('--mask', type=Path, help='JSON: columns [[db,table,shown_column]], tables [[db,table]]')
     ap.add_argument('--timeout', type=float, default=5)
@@ -157,8 +231,17 @@ def main():
     args = ap.parse_args()
     if args.timeout <= 0 or args.max_rows < 1:
         ap.error('timeout and max-rows must be positive')
-    observe(args.gold.resolve(), args.db_dir.resolve(), args.out, args.mode, args.rate, args.seed,
-            args.reference, args.timeout, args.max_rows, args.mask)
+    if args.batch:
+        if any((args.gold, args.db_dir, args.name, args.out, args.reference, args.mask)):
+            ap.error('--batch cannot be combined with single-dataset arguments')
+        observe_batch(args.batch.resolve(), args.timeout, args.max_rows, args.resume)
+        return
+    if not args.gold or not args.db_dir:
+        ap.error('Provide --gold and --db-dir, or --batch')
+    if args.resume:
+        ap.error('--resume is available with --batch')
+    observe(args.gold.resolve(), args.db_dir.resolve(), out=args.out, reference=args.reference,
+            timeout=args.timeout, max_rows=args.max_rows, mask=args.mask, name=args.name)
 
 
 if __name__ == '__main__':

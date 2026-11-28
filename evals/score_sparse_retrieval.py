@@ -1,7 +1,7 @@
 """Grade ranked tables AND required join-column pairs for a sparse gold corpus.
 
 Predictions are JSONL: {question_id, ranked_tables, joins: [{source: [table,
-column], target: [table, column]}]}. A JoinGR graph with a matching sparse_condition
+column], target: [table, column]}]}. A JoinGR graph with a matching input_snapshot
 may replace per-prediction joins. Joins describe recovered schema edges, not an
 executed SQL plan. Join operators and generated-SQL execution are outside these metrics.
 """
@@ -11,6 +11,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from sparse_gold_common import answer_context
 
 def jsonl(path):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
@@ -57,7 +58,8 @@ def score_question(question, observation, prediction, ks, recovered=None):
         recovered = join_pairs(prediction['joins'], db)
     # Deduplicate before applying k, keeping the first occurrence.
     ranked = list(dict.fromkeys(table_name(t, db) for t in prediction['ranked_tables']))
-    out = {k: observation[k] for k in ('question_id','dataset','db_id','mode','rate','seed','zero_answer')}
+    out = {k: observation[k] for k in ('question_id','dataset','db_id','zero_answer')}
+    out.update({k: observation[k] for k in ('snapshot_id','mode','rate','seed') if k in observation})
     out['category'] = question['category']
     join_eligible = question.get('joins_evaluable', True)
     if 'execution_status' in observation:
@@ -101,6 +103,8 @@ def evaluate(corpus, predictions, ks=(5,15), graph=None, selection=None, conditi
         if hashlib.sha256((corpus/filename).read_bytes()).hexdigest() != manifest[filename+'_sha256']:
             raise ValueError(f"{filename} differs from its manifest; rebuild the corpus")
     questions = {r['query_id']: r for r in jsonl(corpus/'questions.jsonl')}
+    snapshot_answers = False
+    provenance = {}
     if portable:
         if conditions is None:
             raise ValueError('Portable NL gold requires a separate --conditions directory or JSONL file')
@@ -117,13 +121,22 @@ def evaluate(corpus, predictions, ks=(5,15), graph=None, selection=None, conditi
             raise ValueError('Conditions must retain every frozen question exactly once')
         if len({r['question_id'] for r in observations}) != len(observations):
             raise ValueError('Duplicate condition question IDs')
-        context = observed['sparse_condition']
-        if any(any(r[k] != context[k] for k in ('dataset','mode','rate','seed')) for r in observations):
+        snapshot_answers = 'input_snapshot' in observed
+        context = answer_context(observed)
+        provenance = observed.get('perturbation', {})
+        fields = ('dataset','snapshot_id') if snapshot_answers else ('dataset','mode','rate','seed')
+        if snapshot_answers and not context.get('snapshot_id'):
+            raise ValueError('Observation manifest must identify its input snapshot')
+        if context.get('dataset') != manifest['dataset']:
+            raise ValueError('Observation dataset differs from the frozen gold')
+        if any(any(k not in r or r[k] != context[k] for k in fields) for r in observations):
             raise ValueError('Observation conditions differ from their manifest')
+        if 'snapshot_id' in context and any(r.get('snapshot_id') != context['snapshot_id'] for r in observations):
+            raise ValueError('Observation input snapshots differ from their manifest')
     else:
         observations = jsonl(corpus/'conditions.jsonl')
     selection = selection or {}
-    observations = [r for r in observations if all(r[k]==v for k,v in selection.items())]
+    observations = [r for r in observations if all(r.get(k, provenance.get(k))==v for k,v in selection.items())]
     if not observations:
         raise ValueError("No conditions match the selection")
     expected = {r['question_id'] for r in observations}
@@ -137,17 +150,31 @@ def evaluate(corpus, predictions, ks=(5,15), graph=None, selection=None, conditi
         by_id[key] = prediction
     recovered = None
     if graph is not None:
-        context = graph.get('sparse_condition')
-        if not isinstance(context,dict) or any(k not in context for k in ('dataset','mode','rate','seed')):
+        context = answer_context(graph) if snapshot_answers else graph.get('sparse_condition')
+        if snapshot_answers:
+            if not isinstance(context, dict) or any(
+                    context.get(k) != observed['input_snapshot'][k] for k in ('dataset', 'snapshot_id')):
+                raise ValueError('Graph input snapshot does not match selected gold')
+        elif not isinstance(context,dict) or any(k not in context for k in ('dataset','mode','rate','seed')):
             raise ValueError("Graph must declare sparse_condition: {dataset, mode, rate, seed}")
-        if any(any(r[k]!=context[k] for k in ('dataset','mode','rate','seed')) for r in observations):
+        elif any(any(r[k]!=context[k] for k in ('dataset','mode','rate','seed')) for r in observations):
             raise ValueError("Graph sparsity condition does not match selected gold; select one point")
+        if any('snapshot_id' in r and r['snapshot_id'] != context.get('snapshot_id') for r in observations):
+            raise ValueError('Graph input snapshot does not match selected gold')
         recovered = graph_pairs(graph)
     rows = [score_question(questions[r['query_id']],r,by_id.get(r['question_id']),ks,recovered) for r in observations]
     groups = defaultdict(list)
     for row in rows:
+        if snapshot_answers:
+            condition = f"snapshot/{row['snapshot_id']}"
+        else:
+            rate = f"{row['rate']:g}" if row['rate'] is not None else 'unknown'
+            seed = str(row['seed']) if row['seed'] is not None else 'unknown'
+            condition = f"condition/{row['mode']}/{rate}/s{seed}"
+            if 'snapshot_id' in row:
+                condition += f"/snapshot/{row['snapshot_id']}"
         for label in (f"category/{row['category']}",
-                      f"condition/{row['mode']}/{row['rate']:g}/s{row['seed']}",
+                      condition,
                       f"zero_answer/{row['zero_answer']}",f"database/{row['db_id']}"):
             groups[label].append(row)
         if 'execution_status' in row:
@@ -164,7 +191,7 @@ def main():
     ap.add_argument('--predictions',type=Path,required=True)
     ap.add_argument('--graph',type=Path)
     ap.add_argument('--conditions',type=Path,help='Separate portable-NL observation directory or conditions.jsonl')
-    ap.add_argument('--mode',choices=['clean','pk_null','fk_null','row_sample'])
+    ap.add_argument('--mode',choices=['clean','pk_null','fk_null','row_sample','unknown'])
     ap.add_argument('--rate',type=float)
     ap.add_argument('--seed',type=int)
     ap.add_argument('--db-id')

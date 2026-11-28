@@ -179,37 +179,75 @@ Each variant has one fixed `questions.jsonl` and `manifest.json`. Rebuilding an
 identical question set is a no-op; changing it requires a new versioned `--out`.
 Do not overwrite the question set to accommodate a particular rate or seed.
 
-Generate condition observations separately, against an actual sparse copy:
+Generate sparse gold answers from the frozen NL/SQL questions and the actual
+sparse database. Sparsification mode, rate, and seed are not inputs to this step:
 
 ```bash
+conda activate nlp
 python evals/observe_sparse_nl_gold.py \
-  --gold out/sparse_filtered/beaver_obfuscated \
-  --db-dir out/sparse_runs/beaver_obfuscated/fk_null_0.9_s0/databases
+  --gold out/sparse_filtered/beaver_stripped \
+  --db-dir out/sparse_runs/beaver_stats_matrix_s0/beaver_stripped/fk_null_0.5_s0/databases
 ```
 
-The input directory follows the filenames/schemas in
-`out/filtered/<variant>/databases.json`. Its `condition.json` identifies the
-condition; `provenance_manifest` records the source data and selected perturbation
-columns. Existing `gold_manifest` metadata is also supported. For externally
-sparsified inputs without that metadata, supply
-`--mode`, `--rate`, and `--seed`; rates and seeds need not have appeared in the
-original experiments. The command reads databases read-only and does not inject
-sparsity. Use `--out` to choose an observation directory; existing observations
-are not overwritten.
+Use the matching stripped/obfuscated gold. The database filenames and schemas must
+match `out/filtered/<variant>/databases.json`. The gold directory contains the
+fixed `questions.jsonl` and its integrity/provenance manifest. Every retained SQL
+query is executed against the supplied sparse records to compute its reference
+answer; original clean answers are not copied to the sparse benchmark. Original
+NL, SQL, table labels, and join labels remain in the frozen questions file.
+
+New `conditions.jsonl` rows link to those questions with `query_id` and contain the
+actual expected SQL result, execution status, dataset, and database `snapshot_id`.
+They have no `mode`, `rate`, or `seed` fields or placeholders. The answer manifest
+uses `format: "sparse_sql_answers_v1"` and `input_snapshot: {dataset, snapshot_id}`.
+The snapshot is derived from database file hashes and logical DB/schema mappings.
+By default, the output folder takes the sparse input directory name. For the
+standard `<dataset>/<copy>/databases` layout, it becomes `<dataset>__<copy>`.
+The example writes `beaver_stripped/conditions/beaver_stripped__fk_null_0.5_s0/`.
+Use `--name` to set a different dataset label, or `--out` for an explicit path.
+Snapshot fingerprints remain the identity used for evaluation.
+
+The observer reads databases read-only. It requires neither `condition.json` nor
+sparsification metadata, and does not infer injection percentages from NULL
+counts. Known generator settings can be retained as optional manifest provenance
+and used for impact annotations. Original question selection and expected SQL
+answers never depend on those settings. Use a fresh `--out` to regenerate answers;
+existing observations are not overwritten.
 
 ```text
-out/sparse_filtered/beaver_obfuscated/
+out/sparse_filtered/beaver_stripped/
   questions.jsonl                         # fixed original NL, SQL, tables, joins
   manifest.json                           # frozen questions hash and provenance
   rejected.jsonl
   conditions/
-    clean_0_s0/
-      conditions.jsonl
-      manifest.json
-    fk_null_0.9_s0/
-      conditions.jsonl
-      manifest.json
+    beaver_stripped__fk_null_0.5_s0/
+      conditions.jsonl                    # sparse answers linked by query_id
+      manifest.json                       # gold and database fingerprints
 ```
+
+To observe multiple sparse copies using the same fixed question files, create a
+JSON plan with `jobs`, each containing `gold`, `db_dir`, and optional `name`/`out`.
+Paths are absolute or relative to the working directory. Run the saved plan
+for the two currently available local copies:
+
+```bash
+python evals/observe_sparse_nl_gold.py \
+  --batch out/sparse_filtered/observation_jobs.json --resume
+```
+
+The batch checks that all requested inputs exist before executing SQL, then writes
+one answer directory per sparse copy. Its `.results.json` index maps dataset names
+to gold and answer paths for downstream evaluation. `--resume` verifies completed
+answers against frozen gold, actual database hashes, and execution limits before
+reusing them. Five copies of each of five benchmarks require 25 answer files and
+five fixed question files per schema variant; both variants require 50 answer
+files and ten question files. The current plan uses only the two saved local
+copies explicitly selected for observation.
+
+The scorer/retriever also read historical condition files. Graphs evaluated
+against new answer files must carry the matching `input_snapshot` from the answer
+manifest; fresh pipeline runs attach it automatically. Mode/rate/seed remain
+parameters of synthetic data generation and pipeline experiments.
 
 Each condition retains **every frozen question**, including empty results and SQL
 execution failures. Successful references contain result row counts, typed sample
@@ -240,9 +278,9 @@ The existing scorer/retriever accept a separate `--conditions` directory:
 
 ```bash
 python evals/retrieve_sparse_gold.py \
-  --gold out/sparse_filtered/beaver_obfuscated \
-  --conditions out/sparse_filtered/beaver_obfuscated/conditions/fk_null_0.9_s0 \
-  --graph out/sparse_runs/beaver_obfuscated/fk_null_0.9_s0/stats_graph.json \
+  --gold out/sparse_filtered/beaver_stripped \
+  --conditions out/sparse_filtered/beaver_stripped/conditions/beaver_stripped__fk_null_0.5_s0 \
+  --graph /path/to/graph_for_this_sparse_copy.json \
   --encoder minilm --method merged --out out/eval/natural_sparse_retrieval.jsonl
 ```
 

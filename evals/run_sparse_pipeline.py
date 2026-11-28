@@ -270,6 +270,10 @@ def run(args):
         if actual != context:
             raise ValueError('Materialized data condition differs from run configuration')
         graph = combine_graphs(graph_dir, [d['db_id'] for d in dbs], actual)
+        if portable:
+            answers = read(work / 'gold_condition/manifest.json')
+            if 'input_snapshot' in answers:
+                graph['input_snapshot'] = answers['input_snapshot']
         graph['pipeline_config'] = config
         graph_path.write_text(json.dumps(graph) + '\n')
 

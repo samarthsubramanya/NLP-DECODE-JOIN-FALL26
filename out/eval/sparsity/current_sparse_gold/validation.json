@@ -1,0 +1,461 @@
+{
+  "status": "complete",
+  "cases": [
+    {
+      "dataset": "beaver_stripped",
+      "sparse_dataset": "beaver_stripped__fk_null_0.5_s0",
+      "questions": 6068,
+      "join_evaluable_questions": 1997,
+      "execution_status_counts": {
+        "error": 73,
+        "ok": 5994,
+        "row_limit_exceeded": 1
+      },
+      "sql_reference_success_fraction": 0.9878048780487805,
+      "question_hash_matches_previous_run": true,
+      "actual_database_hashes_verified": true,
+      "all_per_question_scores_match_previous_run": true,
+      "controls": {
+        "perfect_schema": {
+          "questions": 6068,
+          "join_questions": 6068,
+          "scores": {
+            "15": {
+              "table_recall": 1.0,
+              "all_tables": 1.0,
+              "required_join_recall": 1.0,
+              "all_required_joins": 1.0,
+              "tables_and_joins": 1.0
+            }
+          },
+          "join_evaluable_questions": 1997
+        },
+        "missing_required_join": {
+          "questions": 6068,
+          "join_questions": 6068,
+          "scores": {
+            "15": {
+              "table_recall": 1.0,
+              "all_tables": 1.0,
+              "required_join_recall": 0.0,
+              "all_required_joins": 0.0,
+              "tables_and_joins": 0.0
+            }
+          },
+          "join_evaluable_questions": 1997
+        },
+        "missing_required_table": {
+          "questions": 6068,
+          "join_questions": 6068,
+          "scores": {
+            "15": {
+              "table_recall": 0.6789718507706162,
+              "all_tables": 0.0,
+              "required_join_recall": 0.31290705900120075,
+              "all_required_joins": 0.0,
+              "tables_and_joins": 0.0
+            }
+          },
+          "join_evaluable_questions": 1997
+        }
+      },
+      "source_run": "out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/fk_null_0.5_s0",
+      "source_graph_sha256": "7d3c6eebcbcaef73579711cc6e66af05c19f18083a0660667e65617469e2a82f",
+      "source_predictions_sha256": "7b871f3a229c12c65e7a6f78a3b578ce545499be4ff9fc6ef0fcce721616d1ab",
+      "frozen_questions_sha256": "91465e9ae095783bcfcfe6632bb81964b5dd86b096c387e0e345ca6f17c0b9ce",
+      "conditions_sha256": "0e1c106fc27f7cd26bdaba71922187383dcda226d77486f26d3a5e2aab8744bc",
+      "input_snapshot": {
+        "dataset": "beaver_stripped",
+        "snapshot_id": "0c44a15ba825c925f41e"
+      },
+      "evaluation": "Re-scored matching existing MiniLM merged rankings",
+      "groups": {
+        "execution/error": {
+          "questions": 73,
+          "join_questions": 73,
+          "scores": {
+            "5": {
+              "table_recall": 0.24637964774951074,
+              "all_tables": 0.0410958904109589,
+              "required_join_recall": 0.11363636363636363,
+              "all_required_joins": 0.09090909090909091,
+              "tables_and_joins": 0.09090909090909091
+            },
+            "15": {
+              "table_recall": 0.6826157860404435,
+              "all_tables": 0.3835616438356164,
+              "required_join_recall": 0.475,
+              "all_required_joins": 0.45454545454545453,
+              "tables_and_joins": 0.45454545454545453
+            }
+          },
+          "join_evaluable_questions": 22
+        },
+        "execution/ok": {
+          "questions": 5994,
+          "join_questions": 5994,
+          "scores": {
+            "5": {
+              "table_recall": 0.3365899629788529,
+              "all_tables": 0.049883216549883216,
+              "required_join_recall": 0.08541410488245933,
+              "all_required_joins": 0.04911392405063291,
+              "tables_and_joins": 0.04911392405063291
+            },
+            "15": {
+              "table_recall": 0.6788085704752295,
+              "all_tables": 0.2741074407741074,
+              "required_join_recall": 0.22459312839059667,
+              "all_required_joins": 0.14835443037974683,
+              "tables_and_joins": 0.14835443037974683
+            }
+          },
+          "join_evaluable_questions": 1975
+        },
+        "execution/row_limit_exceeded": {
+          "questions": 1,
+          "join_questions": 1,
+          "scores": {
+            "5": {
+              "table_recall": 0.5,
+              "all_tables": 0.0,
+              "required_join_recall": null,
+              "all_required_joins": null,
+              "tables_and_joins": null
+            },
+            "15": {
+              "table_recall": 1.0,
+              "all_tables": 1.0,
+              "required_join_recall": null,
+              "all_required_joins": null,
+              "tables_and_joins": null
+            }
+          },
+          "join_evaluable_questions": 0
+        },
+        "potentially_affected/False": {
+          "questions": 19,
+          "join_questions": 19,
+          "scores": {
+            "5": {
+              "table_recall": 0.6210526315789474,
+              "all_tables": 0.3157894736842105,
+              "required_join_recall": 0.19444444444444445,
+              "all_required_joins": 0.0,
+              "tables_and_joins": 0.0
+            },
+            "15": {
+              "table_recall": 0.9385964912280703,
+              "all_tables": 0.8421052631578947,
+              "required_join_recall": 0.6296296296296295,
+              "all_required_joins": 0.4444444444444444,
+              "tables_and_joins": 0.4444444444444444
+            }
+          },
+          "join_evaluable_questions": 9
+        },
+        "potentially_affected/True": {
+          "questions": 6049,
+          "join_questions": 6049,
+          "scores": {
+            "5": {
+              "table_recall": 0.3346348077997948,
+              "all_tables": 0.048933708050917506,
+              "required_join_recall": 0.08523282552457605,
+              "all_required_joins": 0.049798792756539235,
+              "tables_and_joins": 0.049798792756539235
+            },
+            "15": {
+              "table_recall": 0.6780916168748793,
+              "all_tables": 0.2737642585551331,
+              "required_join_recall": 0.22553056433841137,
+              "all_required_joins": 0.15040241448692154,
+              "tables_and_joins": 0.15040241448692154
+            }
+          },
+          "join_evaluable_questions": 1988
+        }
+      },
+      "output": "out/eval/sparsity/current_sparse_gold/beaver_stripped__fk_null_0.5_s0",
+      "repeated_sql_reference_check": {
+        "compared_successful_queries": 5994,
+        "matching_row_counts_and_multiset_hashes": 5902,
+        "differences": [
+          "beaver:nl:9560db0e526dba9cebd2",
+          "beaver:nl:2a45c34e18e2883644c8",
+          "beaver:nl:d17860e99154bf865ff9",
+          "beaver:nl:d87afd931a3750bc875a",
+          "beaver:nl:b4cc6e2f48444b040e43",
+          "beaver:nl:bfff4a10797add0a2fe5",
+          "beaver:nl:aa42f32bf402dc718443",
+          "beaver:nl:ef1a2152cae5d0be59bd",
+          "beaver:nl:137cee3143ea79634272",
+          "beaver:nl:53916bb555657b7e4cd8",
+          "beaver:nl:23128ff3427076fad053",
+          "beaver:nl:47f8dc505c998969c971",
+          "beaver:nl:3e27f8f30c9388634fa4",
+          "beaver:nl:75012ec0e74085a1c1bb",
+          "beaver:nl:2d30f595f7c0caf09a39",
+          "beaver:nl:f43c6b6df0f4ab9b0230",
+          "beaver:nl:1739d1c0eb69d76d58fd",
+          "beaver:nl:2dcc9d18f3313678decf",
+          "beaver:nl:eed341b2451dacf874f7",
+          "beaver:nl:1722cf7734b9bee0d8a7",
+          "beaver:nl:465e8bb1ccf8df73bd0b",
+          "beaver:nl:8761556374f88ddad1ad",
+          "beaver:nl:6d9539f6a84d9bcbe7fa",
+          "beaver:nl:af2ca6a493ff0cfa15cc",
+          "beaver:nl:8a99058ddaab364dd092",
+          "beaver:nl:488229943960cce953b4",
+          "beaver:nl:d944e459bcdf0fecaa4c",
+          "beaver:nl:00985b543c77ff2bd3c3",
+          "beaver:nl:e03065de52db181a79f3",
+          "beaver:nl:98304265455479ebb786",
+          "beaver:nl:7c3e3bbc2b05334bd915",
+          "beaver:nl:1234179a6c226bec74f9",
+          "beaver:nl:6c5d880c1c6057d364bf",
+          "beaver:nl:75d68883d2d8657e6395",
+          "beaver:nl:98436a38406642cfa4a8",
+          "beaver:nl:bf5d3467d09ac7fff983",
+          "beaver:nl:4c1b18bd3b6c964415b9",
+          "beaver:nl:3aef34023888cd3f0776",
+          "beaver:nl:fc2cfae1e13b1fd88003",
+          "beaver:nl:a82659c01b0f4f757efd",
+          "beaver:nl:94312256f2bfdd849ad8",
+          "beaver:nl:86af45a6cb60efdd2a86",
+          "beaver:nl:ea57c25382ca1b12ae5d",
+          "beaver:nl:8d69923a9c497188b77f",
+          "beaver:nl:660aff0f0897cde9e653",
+          "beaver:nl:aae15a4cbb24fde05a61",
+          "beaver:nl:03e38f2fca0f90159521",
+          "beaver:nl:0cded0e40c11314718e9",
+          "beaver:nl:03622625bd62a77d08ec",
+          "beaver:nl:f9d77336da9c5a3ac25d",
+          "beaver:nl:a75e62eda3ec9d46b53c",
+          "beaver:nl:f3a05084667c4acafe6c",
+          "beaver:nl:5d5d4b4ffc1333a501cb",
+          "beaver:nl:de5b8ce27747f52350c6",
+          "beaver:nl:8556497a887951f1dc10",
+          "beaver:nl:d03be583d4d349bd7f90",
+          "beaver:nl:aa677debc3b62a5627bb",
+          "beaver:nl:05b3a6428bafbe2257fc",
+          "beaver:nl:7a6e646d851fe72a7b7a",
+          "beaver:nl:05443992f3cd8b6b1997",
+          "beaver:nl:c3fb41351ecc1cbe9067",
+          "beaver:nl:d91e538a6efe155909b2",
+          "beaver:nl:953ef42c9bdcc88c8cf6",
+          "beaver:nl:f74d612cbc0c1eb8c27a",
+          "beaver:nl:cea722ad6d70abe4d39e",
+          "beaver:nl:64aa15adc424d6544d67",
+          "beaver:nl:9c9db5c96264aaa8b404",
+          "beaver:nl:bf3edb771220f2ecbf4a",
+          "beaver:nl:d9fa490fc3b3e445000a",
+          "beaver:nl:9928d72c822f94dd5b55",
+          "beaver:nl:69005ddfbbb1da62fc94",
+          "beaver:nl:273e62e424682fe8d6c2",
+          "beaver:nl:5b98f0fde460011d058f",
+          "beaver:nl:2a10bbcfff547374a590",
+          "beaver:nl:df26cb5ee4a898c9e52b",
+          "beaver:nl:98d2a2c05c1408527b44",
+          "beaver:nl:785db6b162f17c5e13f9",
+          "beaver:nl:9f271b2df3cb23620769",
+          "beaver:nl:069ec03805c22bfb690f",
+          "beaver:nl:429c8ac97da6007e49c5",
+          "beaver:nl:3f1c6557b9881b07db66",
+          "beaver:nl:c0a35bd5cd07a07b7e7a",
+          "beaver:nl:935a9f73d346af0a2fbf",
+          "beaver:nl:9f85d7e67f94c989855f",
+          "beaver:nl:1cc6fa74d733e107f4d4",
+          "beaver:nl:6ef4d124948e0d5abaca",
+          "beaver:nl:c996c134bb1ac4dbf6cd",
+          "beaver:nl:f8258f7a22b2cb18dc3c",
+          "beaver:nl:341670bf5789ee5b8ab9",
+          "beaver:nl:ec6c54349c4de5abb01d",
+          "beaver:nl:00c0c8d3251816ac4ad7",
+          "beaver:nl:2c778fe7175322a378f9"
+        ]
+      }
+    },
+    {
+      "dataset": "fiben_obfuscated",
+      "sparse_dataset": "fiben_obfuscated__fk_null_0.37_s999",
+      "questions": 275,
+      "join_evaluable_questions": 128,
+      "execution_status_counts": {
+        "ok": 275
+      },
+      "sql_reference_success_fraction": 1.0,
+      "question_hash_matches_previous_run": true,
+      "actual_database_hashes_verified": true,
+      "all_per_question_scores_match_previous_run": true,
+      "controls": {
+        "perfect_schema": {
+          "questions": 275,
+          "join_questions": 275,
+          "scores": {
+            "15": {
+              "table_recall": 1.0,
+              "all_tables": 1.0,
+              "required_join_recall": 1.0,
+              "all_required_joins": 1.0,
+              "tables_and_joins": 1.0
+            }
+          },
+          "join_evaluable_questions": 128
+        },
+        "missing_required_join": {
+          "questions": 275,
+          "join_questions": 275,
+          "scores": {
+            "15": {
+              "table_recall": 1.0,
+              "all_tables": 1.0,
+              "required_join_recall": 0.0,
+              "all_required_joins": 0.0,
+              "tables_and_joins": 0.0
+            }
+          },
+          "join_evaluable_questions": 128
+        },
+        "missing_required_table": {
+          "questions": 275,
+          "join_questions": 275,
+          "scores": {
+            "15": {
+              "table_recall": 0.6862392758756405,
+              "all_tables": 0.0,
+              "required_join_recall": 0.25961681547619053,
+              "all_required_joins": 0.0,
+              "tables_and_joins": 0.0
+            }
+          },
+          "join_evaluable_questions": 128
+        }
+      },
+      "source_run": "out/sparse_runs/current_gold_evaluation/fiben_obfuscated",
+      "source_graph_sha256": "7825b2571b379070c8bb579bb352fdddf3c2fbf05c8a9f3b467eea9da8a0c4dd",
+      "source_predictions_sha256": "0469144d83589b3fc39a6b316b78cceedabca0ae37e00c56fa70ef1d0da48933",
+      "frozen_questions_sha256": "fc9aebcc1f0c718081a73b222e78cb544eeb52c701feba5bbc138af8c0f906dc",
+      "conditions_sha256": "12775f0adb10b22935e5c5e5e2e84f4eeda3e8e27467ff0cc95e45c0f3b8532e",
+      "input_snapshot": {
+        "dataset": "fiben_obfuscated",
+        "snapshot_id": "f61194def4faa38ddbcd"
+      },
+      "evaluation": "Fresh statistics-only Stage 1 through 2b and MiniLM merged retrieval on existing sparse inputs",
+      "groups": {
+        "execution/ok": {
+          "questions": 275,
+          "join_questions": 275,
+          "scores": {
+            "5": {
+              "table_recall": 0.23849586776859502,
+              "all_tables": 0.03272727272727273,
+              "required_join_recall": 0.0390625,
+              "all_required_joins": 0.0234375,
+              "tables_and_joins": 0.0234375
+            },
+            "15": {
+              "table_recall": 0.4934966548602911,
+              "all_tables": 0.26545454545454544,
+              "required_join_recall": 0.28934151785714285,
+              "all_required_joins": 0.203125,
+              "tables_and_joins": 0.203125
+            }
+          },
+          "join_evaluable_questions": 128
+        },
+        "potentially_affected/True": {
+          "questions": 275,
+          "join_questions": 275,
+          "scores": {
+            "5": {
+              "table_recall": 0.23849586776859502,
+              "all_tables": 0.03272727272727273,
+              "required_join_recall": 0.0390625,
+              "all_required_joins": 0.0234375,
+              "tables_and_joins": 0.0234375
+            },
+            "15": {
+              "table_recall": 0.4934966548602911,
+              "all_tables": 0.26545454545454544,
+              "required_join_recall": 0.28934151785714285,
+              "all_required_joins": 0.203125,
+              "tables_and_joins": 0.203125
+            }
+          },
+          "join_evaluable_questions": 128
+        }
+      },
+      "output": "out/eval/sparsity/current_sparse_gold/fiben_obfuscated__fk_null_0.37_s999",
+      "repeated_sql_reference_check": {
+        "compared_successful_queries": 275,
+        "matching_row_counts_and_multiset_hashes": 274,
+        "differences": [
+          "fiben:nl:83aca69ebe661190df66"
+        ]
+      }
+    }
+  ],
+  "scope": "Two existing sparse inputs selected by the user; missing input copies were not recreated.",
+  "metric_scope": "Table retrieval and recovered join-column pairs; these are not generated-SQL execution-accuracy scores.",
+  "control_scope": "Perfect/missing-label controls validate scorer sensitivity and are not model performance or a semantic certification of benchmark questions.",
+  "conclusions": {
+    "schema_retrieval_and_join_scoring": "passed on both available sparse inputs; BEAVER metrics reproduce the earlier FK-null 50% result.",
+    "scorer_controls": "Perfect required tables/joins score 100%; missing a required table or all required joins scores 0% joint success on eligible questions.",
+    "strict_sql_answer_fingerprints": "Not sufficient as a universal answer-equivalence judge: 92 BEAVER and 1 FIBEN successful references differed across repeated execution on identical data.",
+    "observed_causes": "Examples confirm tied top-1 rows without tie breakers and floating-point differences. Other differing queries are recorded for review.",
+    "gold_semantic_correctness": "Retrieval scores and controls do not certify that every natural-language question matches its SQL; independent semantic review remains separate."
+  },
+  "tie_examples": [
+    {
+      "dataset": "fiben_obfuscated",
+      "query_id": "fiben:nl:83aca69ebe661190df66",
+      "question": " Who owns the maximum number of accounts?",
+      "maximum_value": 7,
+      "rows_tied_at_maximum": 13,
+      "sample_tied_rows": [
+        [
+          7,
+          "Glynn Vitthal"
+        ],
+        [
+          7,
+          "Mamoun Garnier"
+        ],
+        [
+          7,
+          "Blair Frauenstein"
+        ],
+        [
+          7,
+          "Deganit Steigerwald"
+        ],
+        [
+          7,
+          "Hsianlin Nemeti"
+        ]
+      ],
+      "finding": "Gold SQL uses ORDER BY with LIMIT 1 and no secondary tie breaker; more than one returned name is valid."
+    },
+    {
+      "dataset": "beaver_stripped",
+      "query_id": "beaver:nl:2a45c34e18e2883644c8",
+      "question": "Among all degree-granting departments, which department has the highest average number of unique subject codes per course, and what is the department name, the average, and the total number of courses considered? Show only the top department. Do not return any rounded answers.",
+      "maximum_value": 2.0,
+      "rows_tied_at_maximum": 2,
+      "sample_tied_rows": [
+        [
+          "Computational Sci and Eng",
+          2.0,
+          2
+        ],
+        [
+          "Humanities",
+          2.0,
+          6
+        ]
+      ],
+      "finding": "Gold SQL uses ORDER BY with LIMIT 1 and no secondary tie breaker; more than one returned name is valid."
+    }
+  ]
+}

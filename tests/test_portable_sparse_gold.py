@@ -73,7 +73,7 @@ def test_observer_reads_source_mask_provenance_separately_from_gold(tmp_path, mo
     report = observer.observe(corpus, sparse)
     assert report['affected_unknown'] == 0
     assert report['potentially_affected'] == report['questions'] == 1
-    assert report['condition_metadata'][provenance_key] == str(provenance)
+    assert report['input_provenance'][provenance_key] == str(provenance)
 
 
 def test_cte_lineage_and_obfuscated_sql_preserve_nl_and_derived_aliases(tmp_path):
@@ -108,32 +108,191 @@ def test_non_query_and_multiple_statements_are_rejected(tmp_path, sql):
         portable.prepare_sql(sql, 'sqlite', columns, 'shop')
 
 
-def test_new_rates_and_seeds_do_not_change_frozen_questions(tmp_path, monkeypatch):
+def test_sparse_answers_do_not_change_frozen_questions(tmp_path, monkeypatch):
     corpus, clean, sparse, questions = fixture(tmp_path, monkeypatch)
     before = (corpus/'questions.jsonl').read_bytes()
-    first = observer.observe(corpus, clean, mode='clean', rate=0, seed=41)
-    ref = corpus/'conditions/clean_0_s41'
-    second = observer.observe(corpus, sparse, mode='fk_null', rate=0.37, seed=999, reference=ref)
+    first = observer.observe(corpus, clean, out=corpus/'conditions/clean')
+    ref = corpus/'conditions/clean'
+    second = observer.observe(corpus, sparse, out=corpus/'conditions/sparse', reference=ref)
     assert first['execution_status_counts'] == second['execution_status_counts'] == {'ok':1}
     assert second['changed_from_reference'] == 1
     assert second['affected_unknown'] == 1  # no invented mask for external inputs
     assert (corpus/'questions.jsonl').read_bytes() == before
     assert second['questions.jsonl_sha256'] == hashlib.sha256(before).hexdigest()
-    condition = corpus/'conditions/fk_null_0.37_s999'
+    condition = corpus/'conditions/sparse'
     observation = portable.jsonl(condition/'conditions.jsonl')[0]
     prediction = {'question_id':observation['question_id'], 'ranked_tables':questions[0]['gold_tables'],
                   'joins':questions[0]['gold_joins']}
     scores = scorer.evaluate(corpus, [prediction], conditions=condition)
     assert scores['summary']['scores'][15]['tables_and_joins'] == 1
     with pytest.raises(FileExistsError):
-        observer.observe(corpus, sparse, mode='fk_null', rate=0.37, seed=999)
+        observer.observe(corpus, sparse, out=corpus/'conditions/sparse')
+
+
+def test_snapshot_answers_execute_sql_retain_failures_and_support_scoring(tmp_path, monkeypatch):
+    corpus, clean, sparse, questions = fixture(tmp_path, monkeypatch, error_question=True)
+    frozen = (corpus/'questions.jsonl').read_bytes()
+    before = portable.sha256(sparse/'db.duckdb')
+    observer.observe(corpus, clean, out=corpus/'conditions/clean')
+    report = observer.observe(corpus, sparse, reference=corpus/'conditions/clean')
+    context = report['input_snapshot']
+    assert set(context) == {'dataset', 'snapshot_id'}
+    condition = corpus/'conditions/sparse'
+    observations = portable.jsonl(condition/'conditions.jsonl')
+    assert report['questions'] == report['affected_unknown'] == 2
+    assert report['execution_status_counts'] == {'ok': 1, 'error': 1}
+    assert observations[0]['expected_result']['row_count'] == 2
+    assert report['changed_from_reference'] == 1
+    assert all(row['snapshot_id'] == context['snapshot_id'] for row in observations)
+    assert all(not {'mode', 'rate', 'seed'} & row.keys() for row in observations)
+    predictions = [{'question_id': row['question_id'], 'ranked_tables': question['gold_tables'],
+                    'joins': question['gold_joins']} for row, question in zip(observations, questions)]
+    scores = scorer.evaluate(corpus, predictions, conditions=condition)
+    assert scores['missing_predictions'] == 0
+    assert scores['summary']['scores'][15]['tables_and_joins'] == 1
+    assert f"snapshot/{context['snapshot_id']}" in scores['groups']
+    assert (corpus/'questions.jsonl').read_bytes() == frozen
+    assert portable.sha256(sparse/'db.duckdb') == before
+
+
+def test_different_sparse_copies_get_distinct_condition_ids(tmp_path, monkeypatch):
+    corpus, clean, sparse, _ = fixture(tmp_path, monkeypatch)
+    first = observer.observe(corpus, clean)
+    second = observer.observe(corpus, sparse)
+    a = first['input_snapshot']['snapshot_id']
+    b = second['input_snapshot']['snapshot_id']
+    assert a != b
+    first_rows = portable.jsonl(corpus/'conditions/clean/conditions.jsonl')
+    second_rows = portable.jsonl(corpus/'conditions/sparse/conditions.jsonl')
+    assert first_rows[0]['question_id'] != second_rows[0]['question_id']
+    # Identity follows input contents and logical schema, rather than its directory.
+    relocated = tmp_path/'relocated'
+    relocated.mkdir()
+    (relocated/'db.duckdb').write_bytes((sparse/'db.duckdb').read_bytes())
+    again = observer.observe(corpus, relocated, out=tmp_path/'relocated_observations')
+    assert again['input_snapshot']['snapshot_id'] == b
+
+
+def test_generator_metadata_does_not_change_answer_identity_or_add_placeholders(tmp_path, monkeypatch):
+    corpus, _, sparse, _ = fixture(tmp_path, monkeypatch)
+    first = observer.observe(corpus, sparse, out=tmp_path/'without_metadata')
+    portable.write_json(sparse/'condition.json', {'sparse_condition': {
+        'dataset': 'shop_stripped', 'mode': 'unknown', 'rate': None, 'seed': None}})
+    unknown = observer.observe(corpus, sparse, out=tmp_path/'unknown_metadata')
+    assert 'perturbation' not in unknown and 'sparse_condition' not in unknown
+    portable.write_json(sparse/'condition.json', {'sparse_condition': {
+        'dataset': 'shop_stripped', 'mode': 'fk_null', 'rate': .37, 'seed': 999}})
+    known = observer.observe(corpus, sparse, out=tmp_path/'known_metadata')
+    assert first['input_snapshot'] == unknown['input_snapshot'] == known['input_snapshot']
+    assert first['conditions.jsonl_sha256'] == unknown['conditions.jsonl_sha256'] == known['conditions.jsonl_sha256']
+    assert known['perturbation'] == {'mode': 'fk_null', 'rate': .37, 'seed': 999}
+    portable.write_json(sparse/'condition.json', {'sparse_condition': {'dataset': 'different'}})
+    with pytest.raises(ValueError, match='Dataset differs'):
+        observer.observe(corpus, sparse, out=tmp_path/'wrong_dataset')
+
+
+def test_snapshot_scoring_requires_matching_input_snapshot(tmp_path, monkeypatch):
+    corpus, _, sparse, questions = fixture(tmp_path, monkeypatch)
+    report = observer.observe(corpus, sparse, out=tmp_path/'observations')
+    condition = tmp_path/'observations'
+    rows = portable.jsonl(condition/'conditions.jsonl')
+    prediction = {'question_id': rows[0]['question_id'], 'ranked_tables': questions[0]['gold_tables']}
+    graph = {'input_snapshot': report['input_snapshot'],
+             'nodes': {'a': {'db_id': 'shop', 'table_name': 'customers', 'column_name': 'id'},
+                       'b': {'db_id': 'shop', 'table_name': 'orders', 'column_name': 'customer_id'}},
+             'edges': {'j': {'edge_type': 'join', 'node1_id': 'a', 'node2_id': 'b'}}}
+    result = scorer.evaluate(corpus, [prediction], graph=graph, conditions=condition)
+    assert result['summary']['scores'][15]['tables_and_joins'] == 1
+    for wrong in (None, 'another_snapshot'):
+        mismatched = {**graph, 'input_snapshot': {**graph['input_snapshot'], 'snapshot_id': wrong}}
+        with pytest.raises(ValueError, match='Graph input snapshot does not match'):
+            scorer.evaluate(corpus, [prediction], graph=mismatched, conditions=condition)
+    rows[0]['snapshot_id'] = 'another_snapshot'
+    portable.write_jsonl(condition/'conditions.jsonl', rows)
+    portable.write_json(condition/'manifest.json', {
+        **report, 'conditions.jsonl_sha256': portable.sha256(condition/'conditions.jsonl')})
+    with pytest.raises(ValueError, match='Observation conditions differ'):
+        scorer.evaluate(corpus, [prediction], conditions=condition)
+
+
+def test_observer_command_accepts_inputs_with_no_sparsification_metadata(tmp_path, monkeypatch):
+    corpus, _, sparse, _ = fixture(tmp_path, monkeypatch)
+    output = tmp_path/'observations'
+    monkeypatch.setattr(sys, 'argv', ['observe_sparse_nl_gold.py', '--gold', str(corpus),
+                                     '--db-dir', str(sparse), '--out', str(output)])
+    observer.main()
+    rows = portable.jsonl(output/'conditions.jsonl')
+    assert not {'mode', 'rate', 'seed'} & rows[0].keys()
+    assert rows[0]['execution_status'] == 'ok'
+
+
+def test_default_output_uses_sparse_dataset_directory_name(tmp_path, monkeypatch):
+    corpus, _, sparse, _ = fixture(tmp_path, monkeypatch)
+    report = observer.observe(corpus, sparse)
+    assert report['sparse_dataset'] == 'sparse'
+    assert (corpus/'conditions/sparse/conditions.jsonl').is_file()
+    conventional = tmp_path/'beaver_stripped/fk_null_0.5_s0/databases'
+    assert observer.dataset_name(conventional) == 'beaver_stripped__fk_null_0.5_s0'
+    with pytest.raises(ValueError, match='Dataset name'):
+        observer.observe(corpus, sparse, name='../outside')
+
+
+def test_batch_shares_gold_and_verifies_completed_outputs_on_resume(tmp_path, monkeypatch):
+    corpus, clean, sparse, _ = fixture(tmp_path, monkeypatch)
+    frozen = portable.sha256(corpus/'questions.jsonl')
+    plan = tmp_path/'inputs.json'
+    portable.write_json(plan, {'jobs': [{'gold': str(corpus), 'db_dir': str(directory)}
+                                      for directory in (clean, sparse)]})
+    report = observer.observe_batch(plan)
+    assert report['status'] == 'complete' and len(report['jobs']) == 2
+    assert {job['sparse_dataset'] for job in report['jobs']} == {'clean', 'sparse'}
+    for name, count in [('clean', 3), ('sparse', 2)]:
+        rows = portable.jsonl(corpus/'conditions'/name/'conditions.jsonl')
+        assert rows[0]['expected_result']['row_count'] == count
+    observer.observe_batch(plan, resume=True)
+    assert portable.sha256(corpus/'questions.jsonl') == frozen
+    with duckdb.connect(str(sparse/'db.duckdb')) as con:
+        con.execute('UPDATE shop.orders SET customer_id=NULL')
+    with pytest.raises(ValueError, match='Cannot resume changed inputs'):
+        observer.observe_batch(plan, resume=True)
+
+
+def test_batch_checks_missing_inputs_before_writing_any_answers(tmp_path, monkeypatch):
+    corpus, clean, _, _ = fixture(tmp_path, monkeypatch)
+    plan = tmp_path/'inputs.json'
+    portable.write_json(plan, {'jobs': [{'gold': str(corpus), 'db_dir': str(directory)}
+                                      for directory in (clean, tmp_path/'missing')]})
+    with pytest.raises(FileNotFoundError, match='Sparse input does not exist'):
+        observer.observe_batch(plan)
+    assert not (corpus/'conditions').exists()
+
+
+def test_historical_experiment_observations_remain_readable(tmp_path, monkeypatch):
+    corpus, _, sparse, questions = fixture(tmp_path, monkeypatch)
+    output = tmp_path/'historical_observations'
+    manifest = observer.observe(corpus, sparse, out=output)
+    rows = portable.jsonl(output/'conditions.jsonl')
+    context = {'dataset': 'shop_stripped', 'mode': 'fk_null', 'rate': .9, 'seed': 0}
+    for row in rows:
+        del row['snapshot_id']
+        row.update(context)
+    portable.write_jsonl(output/'conditions.jsonl', rows)
+    del manifest['input_snapshot']
+    manifest.update(format=portable.FORMAT, sparse_condition=context,
+                    **{'conditions.jsonl_sha256': portable.sha256(output/'conditions.jsonl')})
+    portable.write_json(output/'manifest.json', manifest)
+    predictions = [{'question_id': rows[0]['question_id'], 'ranked_tables': questions[0]['gold_tables'],
+                    'joins': questions[0]['gold_joins']}]
+    result = scorer.evaluate(corpus, predictions, conditions=output, selection=context)
+    assert result['summary']['scores'][15]['tables_and_joins'] == 1
+    assert 'condition/fk_null/0.9/s0' in result['groups']
 
 
 def test_empty_zero_and_errors_are_distinct_and_questions_are_retained(tmp_path, monkeypatch):
     corpus, clean, sparse, _ = fixture(tmp_path, monkeypatch, error_question=True)
-    report = observer.observe(corpus, sparse, mode='fk_null', rate=0.5, seed=0)
+    report = observer.observe(corpus, sparse, out=corpus/'conditions/sparse')
     assert report['questions'] == 2 and report['execution_status_counts'] == {'ok':1,'error':1}
-    observations = portable.jsonl(corpus/'conditions/fk_null_0.5_s0/conditions.jsonl')
+    observations = portable.jsonl(corpus/'conditions/sparse/conditions.jsonl')
     assert observations[1]['zero_answer'] is None
     with duckdb.connect() as con:
         empty = portable.execute_reference(con, 'SELECT 1 WHERE FALSE')
@@ -181,8 +340,8 @@ def test_freeze_refuses_changing_existing_question_set(tmp_path):
 
 def test_condition_tampering_and_partial_coverage_are_rejected(tmp_path, monkeypatch):
     corpus, clean, _, _ = fixture(tmp_path, monkeypatch)
-    observer.observe(corpus, clean, mode='clean', rate=0, seed=0)
-    condition = corpus/'conditions/clean_0_s0'
+    observer.observe(corpus, clean, out=corpus/'conditions/clean')
+    condition = corpus/'conditions/clean'
     (condition/'conditions.jsonl').write_text('')
     with pytest.raises(ValueError, match='differs from its manifest'):
         scorer.evaluate(corpus, [], conditions=condition)

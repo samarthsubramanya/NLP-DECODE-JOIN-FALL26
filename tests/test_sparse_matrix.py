@@ -65,10 +65,10 @@ def test_collect_uses_separate_sql_references_and_detects_changed_input(tmp_path
     worklist.mkdir(parents=True)
     portable.write_json(worklist/'databases.json',[{'db_id':'shop','duckdb_schema':'shop','duckdb_file':'benchmark.duckdb'}])
     condition=work/'gold_condition'
-    observer.observe(gold,dbdir,condition,mode='fk_null',rate=.37,seed=999)
+    references=observer.observe(gold,dbdir,condition)
     obs=portable.jsonl(condition/'conditions.jsonl')[0]
-    context={k:obs[k] for k in ('dataset','mode','rate','seed')}
-    graph={'sparse_condition':context,'pipeline_config':{'llm':False},
+    context={'dataset':'shop_stripped','mode':'fk_null','rate':.37,'seed':999}
+    graph={'sparse_condition':context,'input_snapshot':references['input_snapshot'],'pipeline_config':{'llm':False},
         'nodes':{'a':{'db_id':'shop','table_name':'customers','column_name':'id'},
                  'b':{'db_id':'shop','table_name':'orders','column_name':'customer_id'}},
         'edges':{'join':{'edge_type':'join','node1_id':'a','node2_id':'b'}},
