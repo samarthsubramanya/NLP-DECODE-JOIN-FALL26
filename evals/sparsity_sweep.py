@@ -8,15 +8,24 @@ Modes (gold picks the columns, the pipeline never sees it; rows chosen by hash(r
     clean       no change
     pk_null     null max(1, rate x rows) rows of every gold FK target column
     fk_null     null max(1, rate x rows) rows of every gold FK source column
-    row_sample  keep ceil(rate x rows) rows of every table, independently
+    row_sample  keep ceil(rate x rows) rows of every table, independently (truncation: breaks referential integrity)
+    pk_dup      append a copy of max(1, rate x rows) rows of every gold FK target table (keys no longer unique:
+                denormalized or re-appended extracts)
+    pk_ph       set max(1, rate x rows) rows of every gold FK target column to a placeholder ('N/A'; 0 for numbers)
+    fk_ph       the same for every gold FK source column
+    rand_null   null rate x rows rows of every column of every table (rows drawn per column)
+    consistent  keep ceil(rate x rows) rows of every gold FK target table, then delete the source rows whose value
+                is no longer in the target (a consistent subset extract: smaller tables, joins still valid)
 
-Variants, scored on the same profile:
-    strict      quartile's rule: a key target has no nulls (dense picks dropped, empty-or-zero reject at .5)
-    tolerant    null_check's rule: a table's 5 densest key-family columns may be keys if unique among non-nulls
-
-    cap         suggestion 2a: every key-family column with null rate <= 0.2 may be a key (no top-5 race)
-    cap_adapt   2a + 2b: containment into an int target is divided by the target's id density
-                (floor .5), so a parent missing rows is not gated by G6 / the orphan penalty
+Variants, scored on the same profile. Nulls are handled by the e rule only (missing share e = (nulls +
+placeholder rows) / rows; a key-like column is key family, unique among non-missing values, e <= cap; Stage 2a
+multiplies the score by (1 - e)). The variants differ in the cap and the Stage 2b options:
+    strict      cap 0: a key target has no missing value at all (and the empty-or-zero reject at .5)
+    e20         cap 0.2
+    e50         cap 0.5, the pipeline default
+    e_none      no cap
+    e50_adapt   e50 + containment into an int target divided by the target's id density (floor .5), so a parent
+                missing rows is not gated by G6 / the orphan penalty
 
 Threshold distance: for every gold FK, the best record's decision and its score minus the accept cutoff (60).
 "missing" = no containment pair at all (the target was not key-like, or containment fell under .5).
@@ -46,10 +55,17 @@ from duckdb_driver import LOCAL_DIR             # noqa: E402
 from grade_beaver import prf                    # noqa: E402
 from grade_beaver import query_joins            # noqa: E402
 from grade_joins_all import load_gold           # noqa: E402
-from profile_columns import DEFAULTS as P_DEFAULTS, key_like, mark_dense_picks, mark_near_unique, profile_database, q  # noqa: E402
+from profile_columns import DEFAULTS as P_DEFAULTS, key_like, mark_e_eligible, mark_fallback_key, mark_near_unique, partial_overlaps, profile_database, q  # noqa: E402
 
+# combined levels (rate ignored): rows kept per table, then cells nulled. medium/hard drop rows per table independently
+# (truncation); the _c versions keep the rows that surviving children reference (consistent sampling)
+MIXES = {"medium": [("row_sample", 0.7), ("rand_null", 0.1)], "hard": [("row_sample", 0.5), ("rand_null", 0.3)],
+         "medium_c": [("consistent", 0.7), ("rand_null", 0.1)], "hard_c": [("consistent", 0.5), ("rand_null", 0.3)]}
 POINTS = [("clean", 0)] + [("pk_null", r) for r in (0.001, 0.01, 0.1)] + \
-         [("fk_null", r) for r in (0.5, 0.9)] + [("row_sample", r) for r in (0.5, 0.1)]
+         [("fk_null", r) for r in (0.5, 0.9)] + [("row_sample", r) for r in (0.5, 0.1)] + \
+         [("pk_ph", 0.1), ("fk_ph", 0.5)] + [("rand_null", r) for r in (0.1, 0.3, 0.5)] + \
+         [("consistent", r) for r in (0.7, 0.5, 0.3, 0.1)] + [("row_sample", r) for r in (0.7, 0.3)] + [(m, 0) for m in MIXES] + \
+         [("pk_dup", r) for r in (0.01, 0.05, 0.2)]
 RANK = {"accepted": 0, "band": 1, "rejected_score": 2, "rejected_gate": 3}
 OUT = ROOT / "out/eval/sparsity/sweep.jsonl"
 
@@ -108,8 +124,48 @@ def pick(table, n, seed):
     return f"SELECT rowid FROM s.{q(table)} ORDER BY hash(rowid, {int(seed)}) LIMIT {int(n)}"
 
 
-def perturb(con, mode, rate, cols, tables, seed):
-    if mode in ("pk_null", "fk_null"):
+def placeholder(con, t, c):
+    dtype = con.execute("SELECT data_type FROM information_schema.columns WHERE table_schema = 's' AND table_name = ? "
+                        "AND column_name = ?", [t, c]).fetchone()[0]
+    return "'N/A'" if dtype == "VARCHAR" else "0"     # int keys: 0 is a placeholder to e only with zero_missing
+
+
+def perturb(con, mode, rate, cols, tables, seed, pairs=()):
+    if mode in MIXES:
+        for m, r in MIXES[mode]:
+            perturb(con, m, r, cols, tables, seed, pairs)
+    elif mode in ("pk_ph", "fk_ph"):
+        for t, c in cols:
+            rows = con.execute(f"SELECT count(*) FROM s.{q(t)}").fetchone()[0]
+            if rows:
+                con.execute(f"UPDATE s.{q(t)} SET {q(c)} = {placeholder(con, t, c)} "
+                            f"WHERE rowid IN ({pick(t, max(1, round(rate * rows)), seed)})")
+    elif mode == "pk_dup":
+        for t in sorted({t for t, _ in cols}):
+            rows = con.execute(f"SELECT count(*) FROM s.{q(t)}").fetchone()[0]
+            if rows:
+                con.execute(f"INSERT INTO s.{q(t)} SELECT * FROM s.{q(t)} WHERE rowid IN ({pick(t, max(1, round(rate * rows)), seed)})")
+    elif mode == "rand_null":
+        for t in tables:
+            rows = con.execute(f"SELECT count(*) FROM s.{q(t)}").fetchone()[0]
+            names = [r[0] for r in con.execute("SELECT column_name FROM information_schema.columns WHERE "
+                                               "table_schema = 's' AND table_name = ?", [t]).fetchall()]
+            for i, c in enumerate(names):
+                if round(rate * rows):
+                    con.execute(f"UPDATE s.{q(t)} SET {q(c)} = NULL WHERE rowid IN ({pick(t, round(rate * rows), seed * 1000 + i)})")
+    elif mode == "consistent":
+        for t in sorted({t for _, (t, _) in pairs}):
+            rows = con.execute(f"SELECT count(*) FROM s.{q(t)}").fetchone()[0]
+            con.execute(f"DELETE FROM s.{q(t)} WHERE rowid NOT IN ({pick(t, max(1, math.ceil(rate * rows)), seed)})")
+        deleted = True
+        while deleted:            # to a fixpoint, so chains a -> b -> c end up consistent too
+            deleted = False
+            for (st, sc), (tt, tc) in sorted(pairs):
+                if st != tt:
+                    n = con.execute(f"DELETE FROM s.{q(st)} WHERE {q(sc)} IS NOT NULL AND CAST({q(sc)} AS VARCHAR) NOT IN "
+                                    f"(SELECT CAST({q(tc)} AS VARCHAR) FROM s.{q(tt)} WHERE {q(tc)} IS NOT NULL)").fetchone()[0]
+                    deleted = deleted or n > 0
+    elif mode in ("pk_null", "fk_null"):
         for t, c in cols:
             rows = con.execute(f"SELECT count(*) FROM s.{q(t)}").fetchone()[0]
             if rows:
@@ -120,39 +176,60 @@ def perturb(con, mode, rate, cols, tables, seed):
             con.execute(f"DELETE FROM s.{q(t)} WHERE rowid NOT IN ({pick(t, max(1, math.ceil(rate * rows)), seed)})")
 
 
-def variant_profile(prof, n=0, null_max=None, fallback=False, near_unique=None, store_min=0.5):
-    """The profile as Stage 1 would write it under one rule set. `prof` is a superset (every key-family column a
-    dense pick, near-unique columns flagged, pairs stored down to SUPER_STORE), so its pairs cover every candidate
-    target; flags are re-marked and the pairs filtered to the targets key-like under this rule set and to
-    containment >= store_min (the profiler's containment_store_min)."""
+def variant_profile(prof, cap=P_DEFAULTS["missing_cap"], near_unique=None, store_min=0.5, overlap_share=None, dup_e=False,
+                    copies=True):
+    """The profile as Stage 1 would write it under one rule set. `prof` is a superset (no missing cap, near-unique
+    columns flagged, pairs stored down to SUPER_STORE), so its pairs cover every candidate target; flags are
+    re-marked with this cap and the pairs filtered to the targets key-like under it and to containment >= store_min
+    (the profiler's containment_store_min)."""
     p = copy.deepcopy(prof)
     for t in p["tables"].values():
         for c in t["columns"].values():
-            c.pop("dense_pick", None)
-            c.pop("near_unique", None)
+            for k in ("near_unique", "e_eligible", "fallback_key") + (() if copies else ("copy_rows",)):
+                c.pop(k, None)
+            if dup_e and c["rows"]:    # e = (missing + duplicate rows) / rows, in the Stage 1 cap and Stage 2a's (1 - e)
+                missing = round(c["missing_share"] * c["rows"])
+                dup = max(0, c["rows"] - missing - c.get("distinct_real", c["distinct"]))
+                c["missing_share"] = min(1.0, (missing + dup) / c["rows"])
         mark_near_unique(t, near_unique)
-        mark_dense_picks(t, n, null_max, fallback)
+        mark_e_eligible(t, cap)
+        mark_fallback_key(t)
     ok = {(t, c) for t, v in p["tables"].items() for c, x in v["columns"].items() if key_like(x)}
-    p["containment"] = [r for r in p["containment"] if tuple(r["target"]) in ok and r["containment"] >= store_min]
+    col = lambda x: p["tables"][x[0]]["columns"][x[1]]
+    p["containment"] = [r for r in p["containment"] if tuple(r["target"]) in ok and r["containment"] >= store_min
+                        and col(r["target"])["distinct"] >= store_min * col(r["source"])["distinct"]]  # profiler's prefilter
     return p
 
 
-SUPER_STORE, SUPER_NEAR_UNIQUE = 0.1, 0.98
-CAP = {"null_max": 0.2}
-CAPF = {**CAP, "fallback": True}
+SUPER_STORE, SUPER_NEAR_UNIQUE, SUPER_OVERLAP = 0.1, 0.95, 0.05
 ADAPT = {"containment_adaptive": 0.5}
-VARIANTS = [   # name, profile rule, Stage 2a overrides, Stage 2b overrides
-    ("strict", {}, {"reject_nulls": True, "empty_or_zero_max": 0.5}, {}),
-    ("tolerant", {"n": 5}, {}, {}),
-    ("cap", CAP, {}, {}),                                                          # 2a as first run
-    ("cap_adapt", CAP, {}, ADAPT),                                                 # 2a + 2b as first run
-    ("capf", CAPF, {}, {}),                                                        # 2a + fallback
-    ("capf_adapt", CAPF, {}, ADAPT),
-    ("capf_adapt9", CAPF, {}, {**ADAPT, "adaptive_max_density": 0.9}),             # adapt gappy targets only
-    ("capf_gate", CAPF, {}, {**ADAPT, "adaptive_gate_only": True}),                # adapt G6 only
-    ("capf_low", {**CAPF, "store_min": 0.1}, {}, {"containment_adaptive": 0.1}),   # exp: lower storage floor
-    ("capf_nu", {**CAPF, "near_unique": SUPER_NEAR_UNIQUE}, {}, {}),               # exp: near-unique keys
+E50 = {"cap": 0.5}
+VARIANTS = [   # name, profile rule, Stage 2a overrides, Stage 2b overrides (Stage 2a's missing_cap follows the rule)
+    ("strict", {"cap": 0.0}, {"empty_or_zero_max": 0.5}, {}),
+    ("e20", {"cap": 0.2}, {}, {}),
+    ("e50", E50, {}, {}),                                                          # the pipeline default
+    ("e_none", {"cap": None}, {}, {}),
+    ("e50_adapt", E50, {}, ADAPT),
+    ("e50_adapt9", E50, {}, {**ADAPT, "adaptive_max_density": 0.9}),               # adapt gappy targets only
+    ("e50_gate", E50, {}, {**ADAPT, "adaptive_gate_only": True}),                  # adapt G6 only
+    ("e50_low", {**E50, "store_min": 0.1}, {}, {"containment_adaptive": 0.1}),     # exp: lower storage floor
+    ("e50_nu", {**E50, "near_unique": 0.98}, {}, {}),                              # exp: near-unique keys
+    ("e50_nu95", {**E50, "near_unique": 0.95}, {}, {}),
+    ("edup_nu95", {**E50, "near_unique": 0.95, "dup_e": True}, {}, {}),            # e counts duplicate rows too
+    ("edup_nu98", {**E50, "near_unique": 0.98, "dup_e": True}, {}, {}),
+    ("ov05_adapt", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "repair_isolated": 2}),   # truncation fix + repair
+    ("e50_copies", {**E50, "copies": False}, {}, {}),                              # exact copy rows break keys (before dedup_rows)
+    ("ov05_child", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "adaptive_by": "children", "repair_isolated": 2}),
+    ("ov05_both", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "adaptive_by": "both", "repair_isolated": 2}),
+    ("both_nu95", {**E50, "overlap_share": 0.05, "near_unique": 0.95}, {}, {**ADAPT, "adaptive_by": "both", "repair_isolated": 2}),
+    ("adapt_nu95", {**E50, "overlap_share": 0.05, "near_unique": 0.95}, {}, {**ADAPT, "repair_isolated": 2}),
+    ("e50_keep0", {**E50, "keep0": True}, {}, {}),                                 # 0 is a value (before zero_missing)
+    ("keep0_repair", {**E50, "keep0": True, "overlap_share": 0.05}, {}, {"repair_isolated": 2}),
 ]
+# duplicate x partial-overlap grid (Tursio 2026: keys at distinct >= .95 rows): repair on (2 partners per isolated
+# table), overlap_min_share x near_unique_min; ov05_nuoff is the current setting with repair on
+GRID = [(f"ov{round(o * 100):02d}_nu{'off' if n is None else round(n * 100)}", {**E50, "near_unique": n, "overlap_share": o},
+         {}, {"repair_isolated": 2}) for o in (0.05, 0.2, 0.4) for n in (None, 0.95, 0.98)]
 
 
 def near_miss(joins, gold, mapping, db, accept, delta):
@@ -182,19 +259,26 @@ def threshold_view(joins, gold, mapping, db, accept):
 
 
 def run_point(con_factory, mode, rate, args, ctx):
+    variants = [v for v in VARIANTS + GRID if v[0] in args.variants] if args.variants else VARIANTS
     con = con_factory()
-    perturb(con, mode, rate, ctx["pk_cols"] if mode == "pk_null" else ctx["fk_cols"], ctx["tables"], args.seed)
-    prof = profile_database(con, "s", ctx["tables"], {**P_DEFAULTS, "seed": args.seed, "dense_pick": 10 ** 6,
-                                                       "containment_store_min": SUPER_STORE, "near_unique_min": SUPER_NEAR_UNIQUE},
-                            ctx["db"], log=lambda *_: None)
+    perturb(con, mode, rate, ctx["pk_cols"] if mode in ("pk_null", "pk_ph", "pk_dup") else ctx["fk_cols"], ctx["tables"], args.seed,
+            ctx["pairs"])
+    sup = {**P_DEFAULTS, "seed": args.seed, "missing_cap": None, "containment_store_min": SUPER_STORE,
+           "near_unique_min": SUPER_NEAR_UNIQUE}
+    prof = profile_database(con, "s", ctx["tables"], sup, ctx["db"], log=lambda *_: None)
+    # keep0: 0 is a real value in int keys (zero_missing off) from Stage 1 on, so a second profile
+    prof0 = profile_database(con, "s", ctx["tables"], {**sup, "zero_missing": False},
+                             ctx["db"], log=lambda *_: None) if any(v[1].get("keep0") for v in variants) else None
+    overlaps = partial_overlaps(con, "s", prof["tables"], {**P_DEFAULTS, "overlap_min_share": SUPER_OVERLAP}) \
+        if any("overlap_share" in v[1] for v in variants) else []
     con.close()
     out = []
-    for variant, rule, kcfg, jcfg in VARIANTS:
-        if args.variants and variant not in args.variants:
-            continue
-        p = variant_profile(prof, **rule)
-        keys = pk.score_database(p, {**pk.DEFAULTS, "use_names": ctx["use_names"], **kcfg})
-        joins = fk.score_database(p, keys, {**fk.DEFAULTS, "keys_run": variant, **jcfg})
+    for variant, rule, kcfg, jcfg in variants:
+        p = variant_profile(prof0 if rule.get("keep0") else prof, **{k: v for k, v in rule.items() if k != "keep0"})
+        share = rule.get("overlap_share")
+        ov = [o for o in overlaps if share is not None and o["shared"] >= share * min(o["a_distinct"], o["b_distinct"])]
+        keys = pk.score_database(p, {**pk.DEFAULTS, "use_names": ctx["use_names"], "missing_cap": rule["cap"], **kcfg})
+        joins = fk.score_database(p, keys, {**fk.DEFAULTS, "keys_run": variant, **jcfg}, ov)
         row = {"dataset": ctx["dataset"], "db": ctx["db"], "mode": mode, "rate": rate, "variant": variant,
                "seed": args.seed, "gold_source": ctx["gold_source"], "counts": joins["counts"], "gold": len(ctx["gold"])}
         for g in ("direct", "stats"):
@@ -213,7 +297,8 @@ def main():
     ap.add_argument("--datasets", nargs="+", required=True)
     ap.add_argument("--databases", nargs="*", help="only these db_ids")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--variants", nargs="*", help="only these variants (default: all)")
+    ap.add_argument("--variants", nargs="*", help="only these variants, from VARIANTS or GRID (default: all of VARIANTS)")
+    ap.add_argument("--modes", nargs="*", help="only these points, as mode:rate (e.g. clean:0 row_sample:0.1)")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--gold-sql", action="store_true",
                     help="grade against the join pairs in our gold SQL (gold/<dataset>.json questions) instead of "
@@ -242,10 +327,10 @@ def main():
             oriented = [o for o in oriented if o]
             ctx = {"gold_source": "gold_sql" if args.gold_sql else "declared", "dataset": dataset, "db": db, "tables": d["tables"], "gold": gold, "mapping": mapping,
                    "use_names": not dataset.endswith("_obfuscated"),
-                   "pk_cols": sorted({t for _, t in oriented}), "fk_cols": sorted({s for s, _ in oriented})}
+                   "pk_cols": sorted({t for _, t in oriented}), "fk_cols": sorted({s for s, _ in oriented}), "pairs": oriented}
             start = time.time()
             with out.open("a") as f:
-                for mode, rate in POINTS:
+                for mode, rate in [x for x in POINTS if not args.modes or f"{x[0]}:{x[1]}" in args.modes]:
                     for row in run_point(lambda: copy_db(d["duckdb_file"], d["duckdb_schema"], d["tables"]),
                                          mode, rate, args, ctx):
                         f.write(json.dumps(row) + "\n")

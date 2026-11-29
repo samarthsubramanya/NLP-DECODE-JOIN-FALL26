@@ -1,0 +1,125 @@
+{
+ "summary": {
+  "dataset": "fiben_stripped",
+  "mode": "hard",
+  "rate": 0,
+  "gold": 30,
+  "dry": false,
+  "plain/direct": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "plain/stats": {
+   "tp": 0,
+   "predicted": 1,
+   "gold": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "plain/llm": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/direct": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/stats": {
+   "tp": 0,
+   "predicted": 3,
+   "gold": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/llm": {
+   "tp": 0,
+   "predicted": 2,
+   "gold": 30,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "verdicts": {
+   "plain": {
+    "accept": 0,
+    "reject": 1,
+    "abstain": 0
+   },
+   "repair": {
+    "accept": 2,
+    "reject": 1,
+    "abstain": 0
+   }
+  },
+  "band_gold": {
+   "plain": {
+    "gold": 0,
+    "band": 1
+   },
+   "repair": {
+    "gold": 0,
+    "band": 3
+   }
+  }
+ },
+ "per_db": [
+  {
+   "db": "FIBEN",
+   "gold": 30,
+   "plain": {
+    "band": 1,
+    "verdicts": {
+     "accept": 0,
+     "reject": 1,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 3,
+    "verdicts": {
+     "accept": 2,
+     "reject": 1,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     3
+    ],
+    "llm": [
+     0,
+     2
+    ]
+   }
+  }
+ ]
+}

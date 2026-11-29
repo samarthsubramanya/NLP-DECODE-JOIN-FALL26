@@ -131,6 +131,11 @@ DEFAULTS = {
                                       # the target's density max(density, floor), so a parent with missing rows
                                       # (gaps in its id range) is not gated by G6 or the orphan penalty
     "adaptive_max_density": 1.0,      # adapt only targets whose density is below this (gappy id ranges)
+    "adaptive_by": "density",         # how a parent's surviving share is estimated: "density" (int ids only),
+                                      # "children" (median containment of the columns pointing at it, any type),
+                                      # "both" (density where it applies, children otherwise)
+    "adaptive_min_children": 2,       # "children": a parent needs pairs from this many source tables
+    "adaptive_max_survival": 0.9,     # "children": adapt only parents whose estimated survival is below this
     "adaptive_gate_only": False,      # True: the rescaled containment only decides G6; score and orphan use the raw one
     "g1": False,                      # G1 off (null_check): targets rejected by 2a may still be targets
     "keys_run": "frozen",
@@ -383,15 +388,42 @@ def repair_records(graph, profile, keys, overlaps, cfg, use_names):
     return records
 
 
-def adapt_containment(pair, profile, cfg):
-    """Containment expected from a true FK into a parent missing rows is about the parent's density
-    (distinct / id range): rescale by it, capped at 1. Only int targets with density below
-    adaptive_max_density. adaptive_gate_only: the rescaled value only decides G6."""
+def survival(profile, cfg):
+    """{target: estimated share of the parent's rows that survived} from the columns pointing at it: a truncated
+    parent lowers every child's containment by about the same share, so the median over children estimates it.
+    Only parents with pairs from at least adaptive_min_children source tables."""
+    by = defaultdict(dict)
+    for p in profile.get("containment", []):
+        st, tt = p["source"][0], tuple(p["target"])
+        if st != tt[0]:
+            by[tt][st] = max(by[tt].get(st, 0.0), p["containment"])    # best column per source table
+    out = {}
+    for t, v in by.items():
+        if len(v) >= cfg["adaptive_min_children"]:
+            xs = sorted(v.values())
+            out[t] = (xs[(len(xs) - 1) // 2] + xs[len(xs) // 2]) / 2
+    return out
+
+
+def adapt_containment(pair, profile, cfg, surv=None):
+    """Containment expected from a true FK into a parent missing rows is about the share of the parent that
+    survived: rescale by it, capped at 1, floored at containment_adaptive. adaptive_by picks the estimate: the
+    parent's id density (int targets with density below adaptive_max_density), the median containment of its
+    children (survival(), below adaptive_max_survival), or both (density first). adaptive_gate_only: the rescaled
+    value only decides G6."""
     (tt, tc) = pair["target"]
-    dens = ((profile["tables"][tt]["columns"][tc].get("numeric") or {}).get("density"))
-    if dens is None or dens >= cfg.get("adaptive_max_density", 1.0):
+    est = None
+    if cfg.get("adaptive_by", "density") in ("density", "both"):
+        dens = ((profile["tables"][tt]["columns"][tc].get("numeric") or {}).get("density"))
+        if dens is not None and dens < cfg.get("adaptive_max_density", 1.0):
+            est = dens
+    if est is None and cfg.get("adaptive_by") in ("children", "both"):
+        s = (surv or {}).get((tt, tc))
+        if s is not None and s < cfg.get("adaptive_max_survival", 0.9):
+            est = s
+    if est is None:
         return pair
-    v = min(1.0, pair["containment"] / max(dens, cfg["containment_adaptive"]))
+    v = min(1.0, pair["containment"] / max(est, cfg["containment_adaptive"]))
     if cfg.get("adaptive_gate_only"):
         return {**pair, "containment_gate": v}
     return {**pair, "containment_raw": pair["containment"], "containment": v}
@@ -400,9 +432,10 @@ def adapt_containment(pair, profile, cfg):
 def score_database(profile, keys, cfg=DEFAULTS, overlaps=()):
     use_names = keys["use_names"]
     records, passed = [], []
+    surv = survival(profile, cfg) if cfg.get("adaptive_by") in ("children", "both") else None
     for pair in profile.get("containment", []):
         if cfg.get("containment_adaptive") is not None:
-            pair = adapt_containment(pair, profile, cfg)
+            pair = adapt_containment(pair, profile, cfg, surv)
         reason = gate(pair, profile, keys, cfg, use_names)
         rec = make_record(pair, profile, keys, use_names)
         if reason:

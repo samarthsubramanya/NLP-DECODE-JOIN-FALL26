@@ -231,7 +231,7 @@ def hard_reject(prof, cfg, use_names):
     e = missing_share(prof)
     if cfg["missing_cap"] is not None and e > cfg["missing_cap"]:
         return f"missing share e={e:.3f} over cap {cfg['missing_cap']}"
-    if cfg["empty_or_zero_max"] is not None and prof["placeholder_rate"] + prof["zero_rate"] > cfg["empty_or_zero_max"]:
+    if cfg["empty_or_zero_max"] is not None and prof["placeholder_rate"] + (0 if prof.get("zero_missing") else prof["zero_rate"]) > cfg["empty_or_zero_max"]:
         return "mostly empty or zero"
     if use_names and not key_like_name(prof["name"], cfg):
         words = set(tokens(prof["name"]))
@@ -252,7 +252,7 @@ def score_column(prof, table, other_tables, cfg, use_names, referenced_by=()):
         w = {k: v + spill * v / total for k, v in w.items()}
 
     # unique among non-missing values (not null, not a placeholder): distinct_real counts only those, so u <= 1
-    present = prof["rows"] - prof["nulls"] - round(prof["placeholder_rate"] * prof["rows"])
+    present = prof["rows"] - prof["nulls"] - round(prof["placeholder_rate"] * prof["rows"]) - prof.get("copy_rows", 0)
     u = prof.get("distinct_real", prof["distinct"]) / max(1, present)
     if u > 1 + 1e-9:
         print(f"  WARNING u={u:.4f} > 1: {table}.{prof['name']} rows={prof['rows']} nulls={prof['nulls']} "

@@ -60,7 +60,7 @@ def test_multiplier_is_one_minus_e_and_old_null_penalty_is_gone():
 
 
 def test_no_multiplier_at_e_zero():
-    s = score("CREATE TABLE t AS SELECT i AS k FROM range(10) r(i)")
+    s = score("CREATE TABLE t AS SELECT i + 1 AS k FROM range(10) r(i)")
     assert "missing" not in s["multipliers"]
 
 
@@ -122,14 +122,14 @@ def test_missing_cap_none_removes_the_cap():
 def test_u_is_one_for_a_fully_unique_column_with_placeholders_and_never_exceeds_one():
     _, keys = gated("CREATE TABLE t AS SELECT CASE WHEN i < 3 THEN 'N/A' ELSE 'v' || i END AS k FROM range(10) r(i)")
     assert keys["tables"]["t"]["columns"]["k"]["parts"]["u"] == 1.0
-    for sql in (NULLS.format(n=4), "CREATE TABLE t AS SELECT i % 4 AS k FROM range(10) r(i)",
+    for sql in (NULLS.format(n=4), "CREATE TABLE t AS SELECT i % 4 + 1 AS k FROM range(10) r(i)",
                 "CREATE TABLE t AS SELECT CASE WHEN i < 2 THEN NULL WHEN i < 5 THEN '-' ELSE 'v' || i END AS k FROM range(10) r(i)"):
         assert gated(sql)[1]["tables"]["t"]["columns"]["k"]["parts"]["u"] <= 1.0
 
 
 def test_u_equals_samarths_value_without_placeholders():
-    for sql in (NULLS.format(n=4), "CREATE TABLE t AS SELECT i % 4 AS k FROM range(10) r(i)",
-                "CREATE TABLE t AS SELECT CASE WHEN i < 3 THEN NULL ELSE i % 5 END AS k FROM range(10) r(i)"):
+    for sql in (NULLS.format(n=4), "CREATE TABLE t AS SELECT i % 4 + 1 AS k FROM range(10) r(i)",
+                "CREATE TABLE t AS SELECT CASE WHEN i < 3 THEN NULL ELSE i % 5 + 1 END AS k FROM range(10) r(i)"):
         prof, keys = gated(sql)
         p = col(prof)
         assert p["placeholder_rate"] == 0

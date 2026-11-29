@@ -1,0 +1,245 @@
+{
+ "summary": {
+  "dataset": "kaggledbqa_obfuscated",
+  "mode": "hard",
+  "rate": 0,
+  "gold": 11,
+  "dry": false,
+  "plain/direct": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 11,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "plain/stats": {
+   "tp": 0,
+   "predicted": 1,
+   "gold": 11,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "plain/llm": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 11,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/direct": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 11,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/stats": {
+   "tp": 3,
+   "predicted": 10,
+   "gold": 11,
+   "precision": 0.3,
+   "recall": 0.2727,
+   "f1": 0.2857
+  },
+  "repair/llm": {
+   "tp": 3,
+   "predicted": 7,
+   "gold": 11,
+   "precision": 0.4286,
+   "recall": 0.2727,
+   "f1": 0.3333
+  },
+  "verdicts": {
+   "plain": {
+    "accept": 0,
+    "reject": 1,
+    "abstain": 0
+   },
+   "repair": {
+    "accept": 7,
+    "reject": 3,
+    "abstain": 0
+   }
+  },
+  "band_gold": {
+   "plain": {
+    "gold": 0,
+    "band": 1
+   },
+   "repair": {
+    "gold": 3,
+    "band": 10
+   }
+  }
+ },
+ "per_db": [
+  {
+   "db": "Pesticide",
+   "gold": 1,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "StudentMathScore",
+   "gold": 2,
+   "plain": {
+    "band": 1,
+    "verdicts": {
+     "accept": 0,
+     "reject": 1,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 0,
+     "reject": 1,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "TheHistoryofBaseball",
+   "gold": 7,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 7,
+    "verdicts": {
+     "accept": 6,
+     "reject": 1,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     3,
+     7
+    ],
+    "llm": [
+     3,
+     6
+    ]
+   }
+  },
+  {
+   "db": "WhatCDHipHop",
+   "gold": 1,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 0,
+     "reject": 1,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}
