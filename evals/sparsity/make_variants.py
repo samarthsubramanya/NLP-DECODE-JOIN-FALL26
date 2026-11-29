@@ -128,6 +128,11 @@ def main():
     ap.add_argument("--force", action="store_true", help="rebuild a level folder that already has files")
     ap.add_argument("--validate-only", action="store_true")
     args = ap.parse_args()
+    import os
+    env = os.environ.get("DECODE_JOIN_DUCKDB_DIR")
+    if env and Path(env).expanduser().resolve().is_relative_to(Path(args.out).expanduser().resolve()):
+        raise SystemExit(f"DECODE_JOIN_DUCKDB_DIR={env} points at a sparse variant, so the 'originals' would be read from "
+                         "it. Run `unset DECODE_JOIN_DUCKDB_DIR` first.")
     for level in args.levels:
         spec = LEVELS[level]
         level_dir = Path(args.out) / level
