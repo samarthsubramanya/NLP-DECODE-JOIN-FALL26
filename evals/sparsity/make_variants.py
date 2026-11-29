@@ -31,7 +31,11 @@ from common import BENCHMARKS, source_file, work_list
 
 import sparsify as S
 
-LEVELS = {"medium": {"rows": 0.3, "nulls": 0.1}, "hard": {"rows": 0.5, "nulls": 0.3}}
+LEVELS = {"medium": {"rows": 0.3, "nulls": 0.1}, "hard": {"rows": 0.5, "nulls": 0.3},
+          # PK-only sparsity (team decision 2026-11-28: preserve FKs): nulls only in gold FK *target* (key) columns,
+          # no rows removed, FK columns and everything else untouched
+          "pk1": {"mode": "pk_null", "nulls": 0.01}, "pk5": {"mode": "pk_null", "nulls": 0.05},
+          "pk10": {"mode": "pk_null", "nulls": 0.1}, "pk30": {"mode": "pk_null", "nulls": 0.3}}
 SETTINGS = ("", "_stripped", "_obfuscated")
 SEED = 0
 DEFAULT_OUT = common.ROOT.parent / "sparse-variants"
@@ -99,8 +103,8 @@ def validate(level_dir, benchmarks):
 
 README = """# Sparse variant: {level}
 
-Built by `evals/sparsity/make_variants.py` (hp) on {date}. Every table of every database:
-{rows:.0%} of rows removed, {nulls:.0%} of cells nulled (seed {seed}), chosen by row content and column position,
+Built by `evals/sparsity/make_variants.py` (hp) on {date}:
+{what} (seed {seed}), chosen by row content and column position,
 so the documented, stripped and obfuscated files below hold the same data under different names.
 
 | File | Benchmarks / settings |
@@ -147,8 +151,12 @@ def main():
                 for s in SETTINGS:
                     ds = base + s
                     fname = work_list(ds)[0]["duckdb_file"]
-                    S.build(ds, level_dir, "mix", spec["rows"], SEED, null_rate=spec["nulls"],
-                            fresh=fname not in written, align="content", log=lambda *_: None)
+                    if spec.get("mode") == "pk_null":
+                        S.build(ds, level_dir, "pk_null", spec["nulls"], SEED,
+                                fresh=fname not in written, align="content", log=lambda *_: None)
+                    else:
+                        S.build(ds, level_dir, "mix", spec["rows"], SEED, null_rate=spec["nulls"],
+                                fresh=fname not in written, align="content", log=lambda *_: None)
                     written.add(fname)
                     print(f"== {level}: {ds} -> {fname} ({time.time() - t0:.0f}s)")
         print(f"== {level}: validating")
@@ -166,7 +174,10 @@ def main():
             for s in SETTINGS:
                 files.setdefault(work_list(base + s)[0]["duckdb_file"], []).append(base + (s or "_documented"))
         (level_dir / "README.md").write_text(README.format(
-            level=level, date=manifest["date"], rows=spec["rows"], nulls=spec["nulls"], seed=SEED,
+            level=level, date=manifest["date"], seed=SEED,
+            what=(f"{spec['nulls']:.0%} of cells nulled in gold FK target (key) columns only; no rows removed, "
+                  "FK and all other columns untouched") if spec.get("mode") == "pk_null"
+                 else f"{spec['rows']:.0%} of rows removed, {spec['nulls']:.0%} of cells nulled",
             files="\n".join(f"| `{f}` | {', '.join(v)} |" for f, v in sorted(files.items())),
             example=next(iter(sorted(files)))))
         print(f"   wrote {old} and README.md")
