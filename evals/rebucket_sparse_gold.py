@@ -32,6 +32,9 @@ Patterns (sqlglot AST, resolved to base columns through aliases/CTEs):
 Ambiguous items get a rule-based rewrite: the question gains a sentence stating the
 NULL handling, and the SQL gains IS NOT NULL guards for NOT IN subqueries, GROUP BY
 and ORDER BY ... LIMIT. A rewrite is kept only if it is admissible on every copy.
+Rewrites go to rewritten.jsonl and review.jsonl only; they enter benchmark.jsonl
+only with --include-rewritten (the added sentence names key columns, which makes
+retrieval easier and changes the original question).
 
 benchmark.jsonl admits an item only if every copy buckets it invariant or
 changed_valid (--partly-degenerate also admits items empty on some copies but
@@ -390,9 +393,11 @@ def evaluate(sql, db, original, copies, timeout, max_rows, by_order, reads):
 
 
 def rebucket(gold, databases, original_db, sparse_dbs, out, timeout=5, max_rows=100000,
-             review_sample=10, seed=0, partly_degenerate=False, reference_db=None, column_map=None):
+             review_sample=10, seed=0, partly_degenerate=False, reference_db=None, column_map=None,
+             include_rewritten=False):
     """reference_db: a file with the real column names the gold SQL uses (default: the original);
-    column_map: labels.py-format mapping.json path (default: real name, else col_NNN by position)."""
+    column_map: labels.py-format mapping.json path (default: real name, else col_NNN by position);
+    include_rewritten: also admit kept rewrites (reworded questions) to benchmark.jsonl."""
     out = Path(out)
     column_map_path, column_map = column_map, load_column_map(column_map)
     if out.exists() and any(out.iterdir()):
@@ -493,7 +498,7 @@ def rebucket(gold, databases, original_db, sparse_dbs, out, timeout=5, max_rows=
                            'original_result': compact(w_o),
                            'sparse_results': {c.name: compact(r) for c, r in zip(copies, w_s)}}
                     rewrites.append(row)
-                    if kept:
+                    if kept and include_rewritten:
                         benchmark.append({'query_id': rid, 'db_id': db, 'question': text, 'gold_sql': new_sql,
                                           'subset': 'rewritten', 'how_made': 'rewritten', 'rules': rules,
                                           'buckets': row['buckets'], 'expected_results': row['sparse_results'],
@@ -542,7 +547,8 @@ def rebucket(gold, databases, original_db, sparse_dbs, out, timeout=5, max_rows=
                      'rules': dict(Counter(x for r in rewrites for x in r['rules']))},
         'benchmark': {'items': len(benchmark), 'by_subset': dict(Counter(b['subset'] for b in benchmark))},
         'review_items': len(review), 'review_by_kind': dict(Counter(r['kind'] for r in review)),
-        'settings': {'partly_degenerate': partly_degenerate, 'timeout_seconds': timeout, 'max_rows': max_rows,
+        'settings': {'partly_degenerate': partly_degenerate, 'include_rewritten': include_rewritten,
+                     'timeout_seconds': timeout, 'max_rows': max_rows,
                      'review_sample_per_bucket': review_sample, 'seed': seed,
                      'duckdb_version': duckdb.__version__, 'sqlglot_version': sqlglot.__version__},
         'notes': [
@@ -550,8 +556,9 @@ def rebucket(gold, databases, original_db, sparse_dbs, out, timeout=5, max_rows=
             'R_o comes from the original; R_s from each sparse copy. Results compare as multisets, or in order only '
             'under a top-level ORDER BY that is stable on two runs of the original. NULLs compare as equal values.',
             'Score a prediction as correct only when it matches expected_results on every copy.',
-            'Report the invariant, changed_valid and rewritten subsets separately.',
-            'Rewrites are rule-based template sentences; check them by hand.',
+            'Report the invariant, changed_valid (and, with include_rewritten, rewritten) subsets separately.',
+            'Rewrites are rule-based template sentences; check them by hand. Unless include_rewritten is set '
+            'they are in rewritten.jsonl only, not in benchmark.jsonl.',
         ],
     }
     (out / 'manifest.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
@@ -580,9 +587,12 @@ def main():
     ap.add_argument('--column-map', type=Path,
                     help='mapping.json {db: {"tables": {real: shown}, "columns": {table: {real: shown}}}} for files '
                          'whose names differ (default: real name, else col_NNN by reference position)')
+    ap.add_argument('--include-rewritten', action='store_true',
+                    help='also admit reworded ambiguous items to benchmark.jsonl (default: rewritten.jsonl only)')
     args = ap.parse_args()
     rebucket(args.gold, args.databases, args.original_db, args.sparse_db, args.out, args.timeout, args.max_rows,
-             args.review_sample, args.seed, args.partly_degenerate, args.reference_db, args.column_map)
+             args.review_sample, args.seed, args.partly_degenerate, args.reference_db, args.column_map,
+             args.include_rewritten)
 
 
 if __name__ == '__main__':

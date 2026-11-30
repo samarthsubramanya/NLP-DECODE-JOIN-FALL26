@@ -63,7 +63,7 @@ def test_end_to_end_buckets_without_sparsification_settings(tmp_path):
                                                  'Exclude records with no recorded customer name.') or \
         rewrites['join']['rules']
     benchmark = rb.read_jsonl(tmp_path / 'out/benchmark.jsonl')
-    assert {b['subset'] for b in benchmark} <= {'invariant', 'changed_valid', 'rewritten'}
+    assert {b['subset'] for b in benchmark} <= {'invariant', 'changed_valid'}   # rewrites left out by default
     assert all(set(b['expected_results']) == {'a', 'b'} for b in benchmark)
     assert report['broken_reasons'] == {'dropped table or column': 2}
     damage = json.loads((tmp_path / 'out/damage.json').read_text())
@@ -93,6 +93,15 @@ def test_articles_and_admission():
     assert not rb.admitted(['invariant', 'degenerate'])
     assert rb.admitted(['invariant', 'degenerate'], partly_degenerate=True)
     assert not rb.admitted(['degenerate', 'degenerate'], partly_degenerate=True)
+
+
+def test_include_rewritten_admits_kept_rewrites(tmp_path):
+    gold, databases = setup(tmp_path)
+    rb.rebucket(gold, databases, tmp_path / 'o.duckdb', [tmp_path / 'a.duckdb', tmp_path / 'b.duckdb'],
+                tmp_path / 'out', include_rewritten=True)
+    kept = {r['query_id'] for r in rb.read_jsonl(tmp_path / 'out/rewritten.jsonl') if r['kept']}
+    rewritten = {b['query_id'] for b in rb.read_jsonl(tmp_path / 'out/benchmark.jsonl') if b['subset'] == 'rewritten'}
+    assert kept and rewritten == kept
 
 
 def test_null_tests_are_not_rewritten():

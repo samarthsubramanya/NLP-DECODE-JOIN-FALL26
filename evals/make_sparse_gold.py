@@ -15,7 +15,8 @@ Steps (each one is also its own script):
   1. gold      the original gold NL/SQL kept by out/filtered/<dataset>[_<setting>] (gold SQL reads
                2+ tables), via export_gold.py; reused from <out-root>/gold.jsonl when present
   2. rebucket  re-check every gold query on the original and on each copy, measure the damage,
-               bucket, rewrite ambiguous items, write benchmark.jsonl (rebucket_sparse_gold.py)
+               bucket, write benchmark.jsonl (rebucket_sparse_gold.py); reworded ambiguous
+               items go to rewritten.jsonl only, unless --include-rewritten
   3. sparsity  new questions about the missing data (sparsity_questions.py)
   4. validate  optional (--validate): grader validation with known-correct/wrong predictions
 
@@ -116,6 +117,8 @@ def main():
     ap.add_argument('--timeout', type=float, default=5, help='seconds per query')
     ap.add_argument('--max-rows', type=int, default=100000)
     ap.add_argument('--partly-degenerate', action='store_true')
+    ap.add_argument('--include-rewritten', action='store_true',
+                    help='also put reworded ambiguous items in benchmark.jsonl (default: left out)')
     ap.add_argument('--sparsity-questions', type=int, default=15, help='how many to generate; 0 to skip')
     ap.add_argument('--sparsity-per-db', type=int, default=2)
     ap.add_argument('--names', help='readable names for sparsity questions (default evals/sparsity_names_<dataset>.json)')
@@ -147,7 +150,8 @@ def main():
 
     rebucket_sparse_gold.rebucket(p['gold'], p['databases'], p['original'], p['copies'], p['out'],
                                   args.timeout, args.max_rows, partly_degenerate=args.partly_degenerate,
-                                  reference_db=p['reference'], column_map=args.column_map)
+                                  reference_db=p['reference'], column_map=args.column_map,
+                                  include_rewritten=args.include_rewritten)
     if args.sparsity_questions:
         print(json.dumps(sparsity_questions.generate(p['out'], args.sparsity_questions, args.sparsity_per_db,
                                                      names=p['names']), indent=1), flush=True)

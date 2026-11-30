@@ -116,8 +116,8 @@ def test_obfuscated_copies_match_real_name_copies(tmp_path):
     assert damage_a == damage_p                                     # profiled under real names
 
     va, vb = vg.validate(plain, timeout=5), vg.validate(obf, timeout=5)
-    for section in ('originals_only', 'with_rewrites'):
-        assert va[section] == vb[section]
+    assert 'with_rewrites' not in va                                # rewrites are not in the gold
+    assert va['originals_only'] == vb['originals_only']
     sa, sb = sq.generate(plain, per_db=10), sq.generate(obf, per_db=10)
     assert sa['written'] == sb['written'] > 0
     qa = rb.read_jsonl(plain / 'sparsity_questions.jsonl')

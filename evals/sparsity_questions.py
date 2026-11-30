@@ -245,6 +245,8 @@ def generate(run, n=15, per_db=2, timeout=10, seed=0, out=None, names=None, min_
     manifest = json.loads((run / 'manifest.json').read_text())
     damage = json.loads((run / 'damage.json').read_text())
     databases = {d['db_id']: d['duckdb_schema'] for d in json.loads(Path(manifest['databases']).read_text())}
+    # damage.json lowercases db ids (FIBEN -> fiben); accept either spelling
+    databases.update({k.lower(): v for k, v in list(databases.items()) if k.lower() not in databases})
     vocab = defaultdict(set)
     for q in read_jsonl(manifest['gold']):
         vocab[q['db_id']] |= set(re.findall(r'[a-z]+', (q.get('question') or '').lower()))
@@ -266,7 +268,7 @@ def generate(run, n=15, per_db=2, timeout=10, seed=0, out=None, names=None, min_
                       for k, con in cons.items()})
         for db in used:
             schema = Schema(reference, db, databases[db], vocab[db], names)
-            pairs = [(c, p) for d, c, p in joins if d == db]
+            pairs = [(c, p) for d, c, p in sorted(joins) if d == db]   # sorted: set order varies per process
             for template, target, question, sql in candidates(schema, pairs, nulled, reference):
                 report['candidates'] += 1
                 r_o = execute(original, files['original'].sql(sql, db), timeout)

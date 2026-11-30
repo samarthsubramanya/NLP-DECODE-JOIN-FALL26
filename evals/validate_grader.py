@@ -17,7 +17,8 @@ Every prediction runs on the original and on each sparse copy, then is graded by
 
   A   original questions, expected answer R_o (the original database)
   B   original questions, expected answer R_s on the first copy, no filtering
-  C1  new gold with the first copy only: admitted items + kept rewrites
+  C1  new gold with the first copy only: admitted items (+ kept rewrites if the run
+      was made with --include-rewritten)
   C3  new gold with every copy: benchmark.jsonl, must match every copy
 
 A verdict is wrong when a correct prediction is judged wrong (false negative) or a
@@ -281,7 +282,9 @@ def validate(run, out=None, timeout=2, max_rows=20000, limit=None, seed=0):
                       'bucket': i['bucket'], 'ordered_comparison': i['ordered_comparison'],
                       'original_result': i['original_result'], 'sparse_results': i['sparse_results'],
                       'buckets': i['buckets'], 'admitted_all': i['query_id'] in benchmark})
-    for r in read_jsonl(run / 'rewritten.jsonl'):
+    # Rewrites are graded only when they are part of the new gold (older runs always included them).
+    with_rewrites = manifest.get('settings', {}).get('include_rewritten', True)
+    for r in (read_jsonl(run / 'rewritten.jsonl') if with_rewrites else []):
         entry = benchmark.get(r['query_id'])
         tasks.append({'id': r['query_id'], 'kind': 'rewrite', 'db_id': r['db_id'], 'sql': r['gold_sql'],
                       'bucket': 'rewrite', 'original_result': r['original_result'],
@@ -351,7 +354,7 @@ def validate(run, out=None, timeout=2, max_rows=20000, limit=None, seed=0):
         'originals_only': {p: rates(originals, p) for p in PROTOCOLS},
         'same_items_as_C3': {p: rates(originals, p, c3_items) for p in PROTOCOLS},
         'same_items_as_C1': {p: rates(originals, p, c1_items) for p in ('A', 'B', 'C1')},
-        'with_rewrites': {p: rates(rows, p) for p in ('C1', 'C3')},
+        **({'with_rewrites': {p: rates(rows, p) for p in ('C1', 'C3')}} if with_rewrites else {}),
         'by_mutation_type': breakdown('type', subset=originals),
         'by_bucket': breakdown('bucket', ('A', 'B'), originals),
         'by_gold_size_on_copy': breakdown('gold_size_on_copy', ('A', 'B', 'C1'), originals),
@@ -386,7 +389,8 @@ def print_table(report):
     print(f'{report["predictions"]} predictions {report["predictions_by_label"]}; discarded {report["discarded"]}')
     line('All original items (C grades only admitted ones)', report['originals_only'])
     line('Same items as C3', report['same_items_as_C3'])
-    line('C including rewrites', report['with_rewrites'])
+    if 'with_rewrites' in report:
+        line('C including rewrites', report['with_rewrites'])
 
 
 def main():

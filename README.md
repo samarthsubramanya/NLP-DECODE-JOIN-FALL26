@@ -193,9 +193,12 @@ Ambiguous items get a rule-based rewrite linked to the original id: the question
 states how missing data is handled (worded by the kind of damage: "with a recorded
 district id", "whose account id matches an existing account", "that have a matching
 result record"), and NOT IN, GROUP BY and ORDER BY…LIMIT get `IS NOT NULL` guards.
+Rewrites are written to `rewritten.jsonl` and `review.jsonl` only. They are **not** in
+`benchmark.jsonl` unless `--include-rewritten` is passed: the added sentence names key
+columns, which made retrieval easier (BIRD pk_null: colR@15 +0.12 from the rewording alone).
 `benchmark.jsonl` keeps items admissible on every copy, with one expected result per
 copy; count a prediction correct only if it matches all of them, and report the
-`invariant`, `changed_valid` and `rewritten` subsets separately. `review.jsonl` lists
+`invariant` and `changed_valid` subsets separately. `review.jsonl` lists
 every ambiguous item and rewrite plus a stratified sample for manual checking;
 `damage.json` holds the full profiles. `--partly-degenerate` also admits items that
 are empty on some copies but informative on one.
