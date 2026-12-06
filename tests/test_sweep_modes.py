@@ -88,3 +88,10 @@ def test_children_survival_rescales_containment():
     assert surv == {("p", "k"): 0.6}
     assert abs(fk.adapt_containment(prof["containment"][0], prof, cfg, surv)["containment"] - 0.5 / 0.6) < 1e-9
     assert fk.adapt_containment(prof["containment"][0], prof, {**cfg, "adaptive_by": "density"}, surv)["containment"] == 0.5
+
+
+def test_paper_weights_sum_to_100_with_and_without_names():
+    import foreign_keys as fk
+    for names in (True, False):
+        w = fk.weights({**fk.DEFAULTS, "paper_weights": True}, names, False)
+        assert sum(w.values()) == 100 and w["distribution"] == 0 and (w["name"] == 20) == names

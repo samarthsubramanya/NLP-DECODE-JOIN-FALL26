@@ -66,7 +66,7 @@ POINTS = [("clean", 0)] + [("pk_null", r) for r in (0.001, 0.01, 0.1)] + \
          [("pk_ph", 0.1), ("fk_ph", 0.5)] + [("rand_null", r) for r in (0.1, 0.3, 0.5)] + \
          [("consistent", r) for r in (0.7, 0.5, 0.3, 0.1)] + [("row_sample", r) for r in (0.7, 0.3)] + [(m, 0) for m in MIXES] + \
          [("pk_dup", r) for r in (0.01, 0.05, 0.2)]
-RANK = {"accepted": 0, "band": 1, "rejected_score": 2, "rejected_gate": 3}
+RANK = {"accepted": 0, "band": 1, "llm_accept": 1, "llm_reject": 1, "llm_abstain": 1, "rejected_score": 2, "rejected_gate": 3}   # llm_*: band records after Stage 3
 OUT = ROOT / "out/eval/sparsity/sweep.jsonl"
 
 
@@ -206,6 +206,12 @@ ADAPT = {"containment_adaptive": 0.5}
 E50 = {"cap": 0.5}
 VARIANTS = [   # name, profile rule, Stage 2a overrides, Stage 2b overrides (Stage 2a's missing_cap follows the rule)
     ("strict", {"cap": 0.0}, {"empty_or_zero_max": 0.5}, {}),
+    ("initial", {"cap": 0.0, "keep0": True, "copies": False}, {"empty_or_zero_max": 0.5}, {}),
+    # DBAutoDoc as the paper states it: its PK score alone (no R rules), nulls as x0.7 and u = distinct / rows,
+    # 0 a real id, its FK score (no distribution term), G1 on, the 2-distinct prefilter, no cap, repair or rescale
+    ("dbautodoc", {"cap": None, "keep0": True, "copies": False},
+     {"rules": [], "empty_or_zero_max": 0.5, "paper_nulls": True},
+     {"paper_weights": True, "g1": True, "min_source_distinct": 2, "dist_no_accept_below": None}),   # first pipeline: all gates, no sparsity handling
     ("e20", {"cap": 0.2}, {}, {}),
     ("e50", E50, {}, {}),                                                          # the pipeline default
     ("e_none", {"cap": None}, {}, {}),
@@ -220,6 +226,8 @@ VARIANTS = [   # name, profile rule, Stage 2a overrides, Stage 2b overrides (Sta
     ("ov05_adapt", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "repair_isolated": 2}),   # truncation fix + repair
     ("e50_copies", {**E50, "copies": False}, {}, {}),                              # exact copy rows break keys (before dedup_rows)
     ("ov05_child", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "adaptive_by": "children", "repair_isolated": 2}),
+    ("ov05_child_g1b", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "adaptive_by": "children", "repair_isolated": 2, "g1": "blacklist"}),
+    ("hybrid", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "adaptive_by": "children", "repair_isolated": 2, "g1": "blacklist", "hybrid": True}),
     ("ov05_both", {**E50, "overlap_share": 0.05}, {}, {**ADAPT, "adaptive_by": "both", "repair_isolated": 2}),
     ("both_nu95", {**E50, "overlap_share": 0.05, "near_unique": 0.95}, {}, {**ADAPT, "adaptive_by": "both", "repair_isolated": 2}),
     ("adapt_nu95", {**E50, "overlap_share": 0.05, "near_unique": 0.95}, {}, {**ADAPT, "repair_isolated": 2}),
@@ -281,7 +289,25 @@ def run_point(con_factory, mode, rate, args, ctx):
         joins = fk.score_database(p, keys, {**fk.DEFAULTS, "keys_run": variant, **jcfg}, ov)
         row = {"dataset": ctx["dataset"], "db": ctx["db"], "mode": mode, "rate": rate, "variant": variant,
                "seed": args.seed, "gold_source": ctx["gold_source"], "counts": joins["counts"], "gold": len(ctx["gold"])}
-        for g in ("direct", "stats"):
+        if getattr(args, "save_stage2", None):   # inputs for src/describe_columns.py --joins-run <this>
+            for kind, obj in (("keys", keys), ("joins", joins)):
+                d = ROOT / "out" / kind / ctx["dataset"] / (variant if kind == "keys" else args.save_stage2)
+                d.mkdir(parents=True, exist_ok=True)
+                (d / f"{ctx['db']}.json").write_text(json.dumps(obj, indent=1, sort_keys=True))
+        if getattr(args, "llm_client", None):   # Stage 3 on the band, as llm_band_probe (cached calls)
+            from llm_band_probe import adjudicate_retrying
+            if any(r["decision"] == "band" for r in joins["candidates"]):
+                row["verdicts"] = adjudicate_retrying(args.llm_client, p, keys, joins, args.llm_cfg)
+            else:
+                joins["graphs"]["llm"] = joins["graphs"]["direct"]
+        if getattr(args, "export_graph", None) and "llm" in joins["graphs"]:   # JoinGR input, joins only
+            from poc import export
+            d = ROOT / "out/joingr" / ctx["dataset"] / f"{args.export_graph}_{variant}_{mode}{rate}"
+            d.mkdir(parents=True, exist_ok=True)
+            g = export.build({ctx["db"]: {"profiles": p, "keys": keys, "joins": joins}}, "llm",
+                             {"export": {"table_key": "{db}.{table}"}})
+            (d / f"{ctx['db']}.json").write_text(json.dumps(g))
+        for g in ("direct", "stats") + (("llm",) if "llm" in joins["graphs"] else ()):
             edges = {labels.norm_edge(ctx["mapping"], ctx["db"], e) for e in joins["graphs"][g]}
             row[g] = {"tp": len(edges & ctx["gold"]), "predicted": len(edges)}
         row["near_miss"] = near_miss(joins, ctx["gold"], ctx["mapping"], ctx["db"], fk.DEFAULTS["accept"],
@@ -303,9 +329,18 @@ def main():
     ap.add_argument("--gold-sql", action="store_true",
                     help="grade against the join pairs in our gold SQL (gold/<dataset>.json questions) instead of "
                          "declared FKs; recall-only label, so precision is a lower bound")
+    ap.add_argument("--llm", action="store_true", help="also run Stage 3 (LLM review of the band) and grade graphs.llm")
+    ap.add_argument("--reasoning-effort", default="low")
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--save-stage2", help="write keys to out/keys/<dataset>/<variant>/ and joins to out/joins/<dataset>/<this>/")
+    ap.add_argument("--export-graph", help="with --llm: write graphs.llm for JoinGR to out/joingr/<dataset>/<this>_<variant>_<mode><rate>/")
     args = ap.parse_args()
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    if args.llm:
+        import describe_columns as dc
+        args.llm_cfg = {**dc.DEFAULTS, "reasoning_effort": args.reasoning_effort, "workers": args.workers}
+        args.llm_client = dc.Voyager(args.llm_cfg, out.with_suffix(".calls.jsonl"))
 
     for dataset in args.datasets:
         base = labels.documented(dataset)
@@ -320,7 +355,7 @@ def main():
             if base == "fiben":   # as grade_joins_all: only FKs whose two tables have rows
                 rows = {t.lower(): v["rows"] for t, v in clean["tables"].items()}
                 gold = {f for f in gold if all(rows.get(t, 0) for t, _ in f)}
-            if not gold:
+            if not gold and not args.save_stage2:   # Stage 3 and JoinGR need every database, gold or not
                 continue
             names = shown_names(clean, mapping, db)
             oriented = [orient([names[x] for x in pair], clean) for pair in gold if all(x in names for x in pair)]

@@ -96,6 +96,8 @@ DEFAULTS = {
     "use_names": True,
     # frozen 2026-10-23 from the Spider dev ablation (docs/column_profiling.md §6); `--rules` alone = none
     "rules": ["R1", "R4", "R5"],
+    "paper_nulls": False,             # True: DBAutoDoc's own null handling, u = distinct / rows and x0.7 when any
+                                      # value is null, in place of u over present values and x(1 - e)  [Paper]
     # R1
     "ref_min_containment": 0.95,
     "ref_min_distinct": {"int": 10, "text": 2},
@@ -254,6 +256,8 @@ def score_column(prof, table, other_tables, cfg, use_names, referenced_by=()):
     # unique among non-missing values (not null, not a placeholder): distinct_real counts only those, so u <= 1
     present = prof["rows"] - prof["nulls"] - round(prof["placeholder_rate"] * prof["rows"]) - prof.get("copy_rows", 0)
     u = prof.get("distinct_real", prof["distinct"]) / max(1, present)
+    if cfg.get("paper_nulls"):
+        u = prof["distinct"] / max(1, prof["rows"])
     if u > 1 + 1e-9:
         print(f"  WARNING u={u:.4f} > 1: {table}.{prof['name']} rows={prof['rows']} nulls={prof['nulls']} "
               f"distinct_real={prof.get('distinct_real')}", file=sys.stderr)
@@ -270,7 +274,10 @@ def score_column(prof, table, other_tables, cfg, use_names, referenced_by=()):
 
     mult = {}
     e = missing_share(prof)
-    if e > 0:
+    if cfg.get("paper_nulls"):
+        if prof["nulls"]:
+            mult["nulls"] = 0.7
+    elif e > 0:
         mult["missing"] = 1 - e
     boost, boost_parts = 0, {}
     if use_names:

@@ -137,13 +137,19 @@ DEFAULTS = {
     "adaptive_min_children": 2,       # "children": a parent needs pairs from this many source tables
     "adaptive_max_survival": 0.9,     # "children": adapt only parents whose estimated survival is below this
     "adaptive_gate_only": False,      # True: the rescaled containment only decides G6; score and orphan use the raw one
-    "g1": False,                      # G1 off (null_check): targets rejected by 2a may still be targets
+    "g1": False,                      # G1 off (null_check): targets rejected by 2a may still be targets;
+                                      # "blacklist": block only name-blacklisted targets (dates, text), not sparse ones
     "keys_run": "frozen",
+    "paper_weights": False,           # True: DBAutoDoc's score, 40 v + 20 s + 15 r + 15 k + 10 nu, no distribution
+                                      # term (names off: the 20 name points go to v, 60 v)   [Paper, Report]
 }
 
 # points out of 100; overlap = containment, distribution = where the source's values sit in the target's range
 W_NAMED = {"overlap": 25, "distribution": 15, "name": 20, "cardinality": 15, "target_key": 15, "nulls": 10}
 W_NO_NAMES = {"overlap": 40, "distribution": 20, "name": 0, "cardinality": 15, "target_key": 15, "nulls": 10}
+
+W_PAPER = {"overlap": 40, "distribution": 0, "name": 20, "cardinality": 15, "target_key": 15, "nulls": 10}
+W_PAPER_NO_NAMES = {"overlap": 60, "distribution": 0, "name": 0, "cardinality": 15, "target_key": 15, "nulls": 10}
 
 ORDER = {"accepted": 0, "band": 1, "rejected_score": 2, "rejected_gate": 3}
 
@@ -188,7 +194,10 @@ def fan_out_factor(n, cfg):
 
 
 def weights(cfg, use_names, adaptive):
-    w = dict(cfg.get("weights") or (W_NAMED if use_names else W_NO_NAMES))
+    if cfg.get("paper_weights"):
+        w = dict(W_PAPER if use_names else W_PAPER_NO_NAMES)
+    else:
+        w = dict(cfg.get("weights") or (W_NAMED if use_names else W_NO_NAMES))
     if adaptive:
         w["overlap"] += w["target_key"]
         w["target_key"] = 0
@@ -221,7 +230,7 @@ def gate(pair, profile, keys, cfg, use_names):
     if keys["tables"][st]["primary_key"] == sc and not sparse_key(a, cfg):
         return "G8: the source is its table's dense primary key"
     rejected = keys["tables"][tt]["columns"][tc].get("rejected")
-    if rejected and cfg["g1"]:
+    if rejected and (cfg["g1"] is True or (cfg["g1"] == "blacklist" and rejected.startswith("blacklist"))):
         return f"G1: target not eligible ({rejected})"
     if use_names and tc.lower() == "rowguid":
         return "G3: rowguid target"
@@ -429,7 +438,44 @@ def adapt_containment(pair, profile, cfg, surv=None):
     return {**pair, "containment_raw": pair["containment"], "containment": v}
 
 
+# hybrid: the strict gates of the first pipeline (G1 on, 2-distinct prefilter, raw containment)
+STRICT = {"g1": True, "min_source_distinct": 2, "containment_adaptive": None}
+
+
+def score_hybrid(profile, keys, cfg, overlaps=()):
+    """Strict precision, sparse recall: a join is accepted only when the strict gates accept it and its target is
+    the target table's Stage 2a key; every other join that either the strict or the sparse (cfg) run keeps goes to
+    the band, so Stage 3's LLM decides it instead of the statistics."""
+    base = {**cfg, "hybrid": False}
+    strict = score_database(profile, keys, {**base, **STRICT}, overlaps)
+    sparse = score_database(profile, keys, base, overlaps)
+    pair = lambda r: (r["source"]["table"], r["source"]["column"], r["target"]["table"], r["target"]["column"])
+    merged = {pair(r): r for r in sparse["candidates"]}
+    for r in strict["candidates"]:
+        k = pair(r)
+        if r["decision"] == "accepted" and r.get("target_is_pk"):
+            merged[k] = {**r, "origin": "strict"}
+        elif r["decision"] in ("accepted", "band") or merged.get(k, {}).get("decision") in ("accepted", "band"):
+            best = max((x for x in (r, merged.get(k)) if x and "score" in x), key=lambda x: x["score"], default=r)
+            merged[k] = {**best, "decision": "band",
+                         "origin": "strict" if r["decision"] in ("accepted", "band") else "sparse"}
+        elif k not in merged:
+            merged[k] = r
+    for k, r in merged.items():   # sparse-only accepts never pass straight through
+        if r["decision"] == "accepted" and r.get("origin") != "strict":
+            merged[k] = {**r, "decision": "band", "origin": "sparse"}
+    records = sorted(merged.values(), key=lambda r: (ORDER[r["decision"]], -r.get("score", 0), *pair(r)))
+    counts = defaultdict(int)
+    for r in records:
+        counts[r["decision"]] += 1
+    return {**sparse, "config": {**sparse["config"], "hybrid": True, "strict": STRICT}, "counts": dict(counts),
+            "candidates": records,
+            "graphs": {"direct": assemble(records, {"accepted"}, cfg), "stats": assemble(records, {"accepted", "band"}, cfg)}}
+
+
 def score_database(profile, keys, cfg=DEFAULTS, overlaps=()):
+    if cfg.get("hybrid"):
+        return score_hybrid(profile, keys, cfg, overlaps)
     use_names = keys["use_names"]
     records, passed = [], []
     surv = survival(profile, cfg) if cfg.get("adaptive_by") in ("children", "both") else None
