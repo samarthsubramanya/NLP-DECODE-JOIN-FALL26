@@ -94,6 +94,7 @@ Datasets are `bird`, `spider`, `beaver`, `kaggledbqa` and `fiben`, each also wit
 
 ```bash
 python src/profile_columns.py --dataset bird --force
+python src/profile_columns.py --dataset bird --overlaps
 python src/primary_keys.py --dataset bird --run ddb
 python src/foreign_keys.py --dataset bird --keys-run ddb --run ddb
 python src/describe_columns.py --dataset bird --joins-run ddb --run ddb_low --reasoning-effort low --workers 8
@@ -102,12 +103,7 @@ python src/export_joingr.py --dataset bird --stage3-run ddb_low --run ddb_full -
 
 Add `--databases <id> ...` to any stage to run only some databases, and `--no-describe` to Stage 3 when only joins matter.
 
-**Optional repair for truncated data.** Tables left with no join get candidates from shared values. It's off unless you pass the flag. Run the first command once, then use the second in place of the normal Stage 2b:
-
-```bash
-python src/profile_columns.py --dataset beaver --overlaps
-python src/foreign_keys.py --dataset beaver --keys-run ddb --run repair2 --repair-isolated 2
-```
+**Stage 2b defaults to the hybrid rules.** They include the repair for truncated data: tables left with no join get candidates from shared values, which is why `--overlaps` must run before Stage 2b. Pass `--repair-isolated 0` to turn only the repair off, or `--preset plain` for the plain rules; neither needs the overlaps.
 
 ### 3. Grade joins
 

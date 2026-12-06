@@ -7,6 +7,8 @@
 # Reads the team's finished FULL runs (Stage 2a "ddb", Stage 3 "ddb_low", Stage 4 "ddb_full" / "ddb_joins_only");
 # everything it writes uses new "abl_*" run names and out/ablation/<dataset>/. Nothing existing is overwritten
 # (variants.py refuses an existing folder). Obfuscated datasets: Stage 2a's no-names keys are inherited.
+# The FULL runs must come from the current Stage 2b rules (hybrid); rerun older ones first, or A0 and A1 differ by more
+# than QuantileMD.
 # A1 is the only step that calls the LLM (Stage 3 + Stage 4); unchanged band records hit the reply cache.
 set -euo pipefail
 DS=${1:?usage: run_ablation.sh <dataset variant, e.g. fiben_stripped>}
@@ -16,6 +18,7 @@ LLM="--reasoning-effort low --workers 8"
 mkdir -p "$OUT"
 
 echo "== A1 -QuantileMD: Stage 2b without the distribution term, then Stage 3 and 4"
+python src/profile_columns.py --dataset "$DS" --overlaps     # Stage 2b's hybrid default needs them
 python evals/ablation/variants.py no-qmd --dataset "$DS" --keys-run "$KEYS" --run abl_noqmd
 python src/describe_columns.py --dataset "$DS" --joins-run abl_noqmd --run abl_noqmd_low $LLM
 python src/export_joingr.py --dataset "$DS" --stage3-run abl_noqmd_low --run abl_noqmd_full $LLM

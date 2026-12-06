@@ -192,3 +192,10 @@ def test_content_alignment_matches_across_renamed_and_reordered_copies(tmp_path)
     con.close()
     assert len(rows_t) == 1500 and sorted(rows_t, key=str) == sorted(rows_o, key=str)
     assert 0.25 < sum(r[1] is None for r in rows_t) / len(rows_t) < 0.35
+
+
+def test_every_arm_runs_on_the_hybrid_rules_the_sweep_uses():
+    profile, keys = shop()
+    cfg = {**fk.DEFAULTS, **fk.HYBRID}
+    for name in A.ARMS:
+        assert A.run_arm(name, {**profile, "overlaps": []}, keys, cfg, True)["config"]["hybrid"], name

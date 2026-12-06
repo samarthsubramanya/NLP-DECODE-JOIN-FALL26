@@ -40,7 +40,7 @@ def tag_of(mode, rate, seed):
 def profile_point(dataset, mode, rate, seed, point_dir, scratch, keep_copies, databases, log):
     """{db_id: profile} for one point: cached files if complete, else sparsify + profile."""
     import duckdb
-    from profile_columns import DEFAULTS as PROFILE_DEFAULTS, profile_database
+    from profile_columns import DEFAULTS as PROFILE_DEFAULTS, partial_overlaps, profile_database
     dbs = work_list(dataset, databases)
     pdir = point_dir / "profiles"
     cached = {d["db_id"]: pdir / f"{d['db_id']}.json" for d in dbs}
@@ -60,6 +60,7 @@ def profile_point(dataset, mode, rate, seed, point_dir, scratch, keep_copies, da
     for d in dbs:
         prof = profile_database(con, d["duckdb_schema"], d["tables"], PROFILE_DEFAULTS, d["db_id"], log=log)
         prof.update(dataset=dataset, duckdb_file=d["duckdb_file"], sparsity={"mode": mode, "rate": rate, "seed": seed})
+        prof["overlaps"] = partial_overlaps(con, d["duckdb_schema"], prof["tables"], PROFILE_DEFAULTS)   # for repair_isolated
         if plans:
             prof["sparsity"]["gold_edges_changed"] = plans[d["db_id"]].get("_gold_edges")
         cached[d["db_id"]].write_text(json.dumps(prof, sort_keys=True, default=str))
@@ -130,12 +131,15 @@ def main():
     ap.add_argument("--force", action="store_true", help="redo points already in points.jsonl")
     args = ap.parse_args()
     import foreign_keys as fk
-    fk_cfg = {**fk.DEFAULTS, "keys_run": "sparsity_sweep"}
+    fk_cfg = {**fk.DEFAULTS, **fk.HYBRID, "keys_run": "sparsity_sweep"}
 
     for dataset in args.datasets:
         gold = Gold(dataset)
         out_dir = OUT / dataset
         points_path = out_dir / "points.jsonl"
+        if any(p.get("preset") != "hybrid" for p in read_jsonl(points_path)):
+            raise SystemExit(f"{out_dir.relative_to(common.ROOT)} holds results from the rules before hybrid; move or "
+                             f"delete that folder first, so old and new points do not mix")
         done = {(p["mode"], p["rate"], p["seed"], p["arm"], tuple(p.get("databases") or ()))
                 for p in read_jsonl(points_path)}
         grid = [("clean", 0.0, 0)] + [(m, r, s) for m in args.modes if m != "clean"
@@ -159,7 +163,7 @@ def main():
                                   {"dataset": dataset, "tag": tag, "arm": arm})
                 if res is None:
                     continue
-                line = {"dataset": dataset, "mode": mode, "rate": rate, "seed": seed, "arm": arm, "tag": tag,
+                line = {"dataset": dataset, "preset": "hybrid", "mode": mode, "rate": rate, "seed": seed, "arm": arm, "tag": tag,
                         "databases": list(dbs_key), "profile_seconds": secs, "score_seconds": round(time.time() - t0, 1),
                         "signals": sig, **res}
                 append_jsonl(points_path, [line])

@@ -56,6 +56,11 @@ def no_qmd(argv):
     args = ap.parse_args(argv)
     cfg = fk.config_from(args)
     keys_dir = ROOT / "out" / "keys" / args.dataset / args.keys_run
+    if cfg["repair_isolated"]:      # checked before the run folder is made, so a retry is not refused
+        for db in work_list(args):
+            if not (ROOT / "out" / "overlaps" / args.dataset / f"{db['db_id']}.json").exists():
+                sys.exit(f"out/overlaps/{args.dataset}/{db['db_id']}.json is missing; run src/profile_columns.py "
+                         f"--dataset {args.dataset} --overlaps first (or --repair-isolated 0)")
     out_dir = fresh_dir(ROOT / "out" / "joins" / args.dataset / args.run)
     for db in work_list(args):
         keys_path = keys_dir / f"{db['db_id']}.json"

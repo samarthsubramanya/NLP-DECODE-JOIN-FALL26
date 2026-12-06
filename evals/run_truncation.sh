@@ -19,7 +19,7 @@ one() {
   $py src/profile_columns.py --dataset "$ds" --force && $py src/primary_keys.py --dataset "$ds" --run ddb $flag \
     && $py src/profile_columns.py --dataset "$ds" --overlaps || return 1
   for arm in base rep; do
-    run=${arm}_$tag; repair=""; [ "$arm" = rep ] && repair="--repair-isolated 2"
+    run=${arm}_$tag; repair="--repair-isolated 0"; [ "$arm" = rep ] && repair="--repair-isolated 2"
     $py src/foreign_keys.py --dataset "$ds" --keys-run ddb --run "$run" $repair
     $py src/describe_columns.py --dataset "$ds" --joins-run "$run" --run "$run" --no-describe --reasoning-effort low --workers 8
     $py evals/grade_joins_all.py --dataset "$ds" --run "$run" >> "$work/grades.jsonl"
