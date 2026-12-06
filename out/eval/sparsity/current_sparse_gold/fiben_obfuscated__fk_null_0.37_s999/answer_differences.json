@@ -1,0 +1,35 @@
+[
+  {
+    "query_id": "fiben:nl:83aca69ebe661190df66",
+    "question": " Who owns the maximum number of accounts?",
+    "sql": "SELECT COUNT(\"ofinancialserviceaccount\".\"col_004\") AS \"aggresult1\", \"operson\".\"col_006\" AS \"operson_haspersonname\" FROM \"fiben_5bcd33a420a7364d3c78\".\"FINANCIALSERVICEACCOUNT\" AS \"ofinancialserviceaccount\" INNER JOIN \"fiben_5bcd33a420a7364d3c78\".\"PERSON\" AS \"operson\" ON \"ofinancialserviceaccount\".\"col_002\" = \"operson\".\"col_001\" GROUP BY \"operson\".\"col_006\" ORDER BY \"aggresult1\" DESC NULLS FIRST LIMIT 1",
+    "old_rows": 1,
+    "new_rows": 1,
+    "old_sample": [
+      [
+        7,
+        "Glynn Vitthal"
+      ]
+    ],
+    "new_sample": [
+      [
+        7,
+        "Faruk Tartalja"
+      ]
+    ],
+    "columns": [
+      {
+        "name": "aggresult1",
+        "type": "BIGINT"
+      },
+      {
+        "name": "operson_haspersonname",
+        "type": "VARCHAR"
+      }
+    ],
+    "limit": true,
+    "order": true,
+    "old_ordered_hash": "b1851ede2f89d858bc1bdda42b406002284bcd4e2392415320e01dab32fa1f73",
+    "new_ordered_hash": "bd364d022da241cd14e8e9480b4ee568b84641cb3930cb2abdc1e62e5b5f14f2"
+  }
+]

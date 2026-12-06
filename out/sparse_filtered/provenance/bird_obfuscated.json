@@ -1,0 +1,699 @@
+{
+  "format": "sparse_input_provenance_v1",
+  "dataset": "bird_obfuscated",
+  "duckdb_version": "1.5.6",
+  "databases": [
+    {
+      "db_id": "california_schools",
+      "schema": "bird_california_schools",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "frpm",
+          "CDSCode"
+        ],
+        [
+          "satscores",
+          "cds"
+        ]
+      ],
+      "target_columns": [
+        [
+          "schools",
+          "CDSCode"
+        ]
+      ]
+    },
+    {
+      "db_id": "card_games",
+      "schema": "bird_card_games",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "foreign_data",
+          "uuid"
+        ],
+        [
+          "legalities",
+          "uuid"
+        ],
+        [
+          "rulings",
+          "uuid"
+        ],
+        [
+          "set_translations",
+          "setCode"
+        ]
+      ],
+      "target_columns": [
+        [
+          "cards",
+          "uuid"
+        ],
+        [
+          "sets",
+          "code"
+        ]
+      ]
+    },
+    {
+      "db_id": "codebase_community",
+      "schema": "bird_codebase_community",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "badges",
+          "UserId"
+        ],
+        [
+          "comments",
+          "PostId"
+        ],
+        [
+          "comments",
+          "UserId"
+        ],
+        [
+          "postHistory",
+          "PostId"
+        ],
+        [
+          "postHistory",
+          "UserId"
+        ],
+        [
+          "postLinks",
+          "PostId"
+        ],
+        [
+          "postLinks",
+          "RelatedPostId"
+        ],
+        [
+          "posts",
+          "LastEditorUserId"
+        ],
+        [
+          "posts",
+          "OwnerUserId"
+        ],
+        [
+          "tags",
+          "ExcerptPostId"
+        ],
+        [
+          "votes",
+          "PostId"
+        ],
+        [
+          "votes",
+          "UserId"
+        ]
+      ],
+      "target_columns": [
+        [
+          "posts",
+          "Id"
+        ],
+        [
+          "users",
+          "Id"
+        ]
+      ]
+    },
+    {
+      "db_id": "debit_card_specializing",
+      "schema": "bird_debit_card_specializing",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "yearmonth",
+          "CustomerID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "customers",
+          "CustomerID"
+        ]
+      ]
+    },
+    {
+      "db_id": "european_football_2",
+      "schema": "bird_european_football_2",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "Country",
+          "id"
+        ],
+        [
+          "Match",
+          "away_player_1"
+        ],
+        [
+          "Match",
+          "away_player_10"
+        ],
+        [
+          "Match",
+          "away_player_11"
+        ],
+        [
+          "Match",
+          "away_player_2"
+        ],
+        [
+          "Match",
+          "away_player_3"
+        ],
+        [
+          "Match",
+          "away_player_4"
+        ],
+        [
+          "Match",
+          "away_player_5"
+        ],
+        [
+          "Match",
+          "away_player_6"
+        ],
+        [
+          "Match",
+          "away_player_7"
+        ],
+        [
+          "Match",
+          "away_player_8"
+        ],
+        [
+          "Match",
+          "away_player_9"
+        ],
+        [
+          "Match",
+          "away_team_api_id"
+        ],
+        [
+          "Match",
+          "country_id"
+        ],
+        [
+          "Match",
+          "home_player_1"
+        ],
+        [
+          "Match",
+          "home_player_10"
+        ],
+        [
+          "Match",
+          "home_player_11"
+        ],
+        [
+          "Match",
+          "home_player_2"
+        ],
+        [
+          "Match",
+          "home_player_3"
+        ],
+        [
+          "Match",
+          "home_player_4"
+        ],
+        [
+          "Match",
+          "home_player_5"
+        ],
+        [
+          "Match",
+          "home_player_6"
+        ],
+        [
+          "Match",
+          "home_player_7"
+        ],
+        [
+          "Match",
+          "home_player_8"
+        ],
+        [
+          "Match",
+          "home_player_9"
+        ],
+        [
+          "Match",
+          "home_team_api_id"
+        ],
+        [
+          "Match",
+          "league_id"
+        ],
+        [
+          "Player_Attributes",
+          "player_api_id"
+        ],
+        [
+          "Player_Attributes",
+          "player_fifa_api_id"
+        ],
+        [
+          "Team",
+          "team_fifa_api_id"
+        ],
+        [
+          "Team_Attributes",
+          "team_api_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Country",
+          "id"
+        ],
+        [
+          "League",
+          "country_id"
+        ],
+        [
+          "League",
+          "id"
+        ],
+        [
+          "Player",
+          "player_api_id"
+        ],
+        [
+          "Player",
+          "player_fifa_api_id"
+        ],
+        [
+          "Team",
+          "team_api_id"
+        ],
+        [
+          "Team_Attributes",
+          "team_fifa_api_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "financial",
+      "schema": "bird_financial",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "account",
+          "district_id"
+        ],
+        [
+          "card",
+          "disp_id"
+        ],
+        [
+          "client",
+          "client_id"
+        ],
+        [
+          "client",
+          "district_id"
+        ],
+        [
+          "disp",
+          "account_id"
+        ],
+        [
+          "loan",
+          "account_id"
+        ],
+        [
+          "order",
+          "account_id"
+        ],
+        [
+          "trans",
+          "account_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "account",
+          "account_id"
+        ],
+        [
+          "disp",
+          "client_id"
+        ],
+        [
+          "disp",
+          "disp_id"
+        ],
+        [
+          "district",
+          "district_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "formula_1",
+      "schema": "bird_formula_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "constructorResults",
+          "constructorId"
+        ],
+        [
+          "constructorResults",
+          "raceId"
+        ],
+        [
+          "constructorStandings",
+          "constructorId"
+        ],
+        [
+          "constructorStandings",
+          "raceId"
+        ],
+        [
+          "driverStandings",
+          "driverId"
+        ],
+        [
+          "driverStandings",
+          "raceId"
+        ],
+        [
+          "lapTimes",
+          "driverId"
+        ],
+        [
+          "lapTimes",
+          "raceId"
+        ],
+        [
+          "pitStops",
+          "driverId"
+        ],
+        [
+          "pitStops",
+          "raceId"
+        ],
+        [
+          "qualifying",
+          "constructorId"
+        ],
+        [
+          "qualifying",
+          "driverId"
+        ],
+        [
+          "qualifying",
+          "raceId"
+        ],
+        [
+          "races",
+          "circuitId"
+        ],
+        [
+          "races",
+          "year"
+        ],
+        [
+          "results",
+          "constructorId"
+        ],
+        [
+          "results",
+          "driverId"
+        ],
+        [
+          "results",
+          "raceId"
+        ],
+        [
+          "results",
+          "statusId"
+        ]
+      ],
+      "target_columns": [
+        [
+          "circuits",
+          "circuitId"
+        ],
+        [
+          "constructors",
+          "constructorId"
+        ],
+        [
+          "drivers",
+          "driverId"
+        ],
+        [
+          "races",
+          "raceId"
+        ],
+        [
+          "seasons",
+          "year"
+        ],
+        [
+          "status",
+          "statusId"
+        ]
+      ]
+    },
+    {
+      "db_id": "student_club",
+      "schema": "bird_student_club",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "attendance",
+          "link_to_event"
+        ],
+        [
+          "attendance",
+          "link_to_member"
+        ],
+        [
+          "budget",
+          "link_to_event"
+        ],
+        [
+          "expense",
+          "link_to_budget"
+        ],
+        [
+          "expense",
+          "link_to_member"
+        ],
+        [
+          "income",
+          "link_to_member"
+        ],
+        [
+          "member",
+          "link_to_major"
+        ],
+        [
+          "member",
+          "zip"
+        ]
+      ],
+      "target_columns": [
+        [
+          "budget",
+          "budget_id"
+        ],
+        [
+          "event",
+          "event_id"
+        ],
+        [
+          "major",
+          "major_id"
+        ],
+        [
+          "member",
+          "member_id"
+        ],
+        [
+          "zip_code",
+          "zip_code"
+        ]
+      ]
+    },
+    {
+      "db_id": "superhero",
+      "schema": "bird_superhero",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "hero_attribute",
+          "attribute_id"
+        ],
+        [
+          "hero_attribute",
+          "hero_id"
+        ],
+        [
+          "hero_power",
+          "hero_id"
+        ],
+        [
+          "hero_power",
+          "power_id"
+        ],
+        [
+          "superhero",
+          "alignment_id"
+        ],
+        [
+          "superhero",
+          "eye_colour_id"
+        ],
+        [
+          "superhero",
+          "gender_id"
+        ],
+        [
+          "superhero",
+          "hair_colour_id"
+        ],
+        [
+          "superhero",
+          "publisher_id"
+        ],
+        [
+          "superhero",
+          "race_id"
+        ],
+        [
+          "superhero",
+          "skin_colour_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "alignment",
+          "id"
+        ],
+        [
+          "attribute",
+          "id"
+        ],
+        [
+          "colour",
+          "id"
+        ],
+        [
+          "gender",
+          "id"
+        ],
+        [
+          "publisher",
+          "id"
+        ],
+        [
+          "race",
+          "id"
+        ],
+        [
+          "superhero",
+          "id"
+        ],
+        [
+          "superpower",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "thrombosis_prediction",
+      "schema": "bird_thrombosis_prediction",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "Examination",
+          "ID"
+        ],
+        [
+          "Laboratory",
+          "ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Patient",
+          "ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "toxicology",
+      "schema": "bird_toxicology",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join_bird_dev.duckdb",
+      "source_bytes": 1015033856,
+      "source_columns": [
+        [
+          "atom",
+          "molecule_id"
+        ],
+        [
+          "bond",
+          "molecule_id"
+        ],
+        [
+          "connected",
+          "atom_id"
+        ],
+        [
+          "connected",
+          "atom_id2"
+        ],
+        [
+          "connected",
+          "bond_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "atom",
+          "atom_id"
+        ],
+        [
+          "bond",
+          "bond_id"
+        ],
+        [
+          "molecule",
+          "molecule_id"
+        ]
+      ]
+    }
+  ],
+  "perturbation": "evals.sparse_conditions; all trusted relationship columns, not only queried edges",
+  "variant_construction": "documented values; constraints removed; positional column renaming for obfuscated",
+  "original_manifest_sha256": "deca962c4a406814e5a660ab33b0f4f64ac714bc18c937b46f79eb18180bff72",
+  "retired_gold": {
+    "questions": 166,
+    "conditions": 1328,
+    "questions.jsonl_sha256": "4f8506ace41a8357a243b1a455190e7b384402128f219571780c5e3e866d2490",
+    "conditions.jsonl_sha256": "96e284cda396001c1e1bd894db07c8d21e6c7f0034d287cfacec34f9ee921c85"
+  },
+  "purpose": "Source and mask provenance only; not a question corpus. The controlled template corpus has been retired."
+}

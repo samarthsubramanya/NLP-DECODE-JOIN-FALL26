@@ -144,6 +144,10 @@ DEFAULTS = {
                                       # term (names off: the 20 name points go to v, 60 v)   [Paper, Report]
 }
 
+# the pipeline's default rule set (sweep variant "hybrid"): strict accepts into a key target, the rest to the LLM band.
+# DEFAULTS stays the plain rule set so the sweep's other variants are unchanged; the CLI applies this unless --preset plain
+HYBRID = {"hybrid": True, "containment_adaptive": 0.5, "adaptive_by": "children", "repair_isolated": 2, "g1": "blacklist"}
+
 # points out of 100; overlap = containment, distribution = where the source's values sit in the target's range
 W_NAMED = {"overlap": 25, "distribution": 15, "name": 20, "cardinality": 15, "target_key": 15, "nulls": 10}
 W_NO_NAMES = {"overlap": 40, "distribution": 20, "name": 0, "cardinality": 15, "target_key": 15, "nulls": 10}
@@ -550,17 +554,22 @@ def add_args(ap):
                     help="G9 hard gate, off by default: integer source range / target range at least this (e.g. 0.1)")
     ap.add_argument("--g4-ratio", type=float, help="G4 on: source rows < ratio x target rows ...")
     ap.add_argument("--g4-multiplier", type=float, help="... multiplies the score by this (needs --g4-ratio)")
-    ap.add_argument("--repair-isolated", type=int, default=DEFAULTS["repair_isolated"],
+    ap.add_argument("--preset", choices=("hybrid", "plain"), default="hybrid",
+                    help="hybrid (default): the HYBRID rule set on top of DEFAULTS; plain: DEFAULTS only")
+    ap.add_argument("--repair-isolated", type=int, default=None,
                     help="band records from out/overlaps for tables left without a join, up to this many partners each")
     ap.add_argument("--reprofile", action="store_true", help="recompute Stage 1 profiles")
 
 
 def config_from(args):
-    return {**DEFAULTS, "accept": args.accept, "delta": args.delta, "containment_min": args.containment_min,
+    base = {**DEFAULTS, **(HYBRID if getattr(args, "preset", "plain") == "hybrid" else {})}
+    if args.repair_isolated is not None:
+        base["repair_isolated"] = args.repair_isolated
+    return {**base, "accept": args.accept, "delta": args.delta, "containment_min": args.containment_min,
             "max_targets": args.max_targets, "self_refs": args.self_refs, "keys_run": args.keys_run,
             "pk_source_max_density": None if args.pk_source_max_density is None or args.pk_source_max_density < 0 else args.pk_source_max_density,
             "min_range_span": None if args.min_range_span is None or args.min_range_span < 0 else args.min_range_span,
-            "dist_no_accept_below": args.dist_no_accept_below, "repair_isolated": args.repair_isolated,
+            "dist_no_accept_below": args.dist_no_accept_below,
             "g4_ratio": args.g4_ratio, "g4_multiplier": args.g4_multiplier}
 
 
@@ -581,7 +590,11 @@ def main():
                      f"--run {args.keys_run} first")
         overlaps = []
         if cfg["repair_isolated"]:
-            overlaps = json.loads((ROOT / "out" / "overlaps" / args.dataset / f"{db['db_id']}.json").read_text())
+            ov_path = ROOT / "out" / "overlaps" / args.dataset / f"{db['db_id']}.json"
+            if not ov_path.exists():
+                sys.exit(f"{ov_path.relative_to(ROOT)} is missing; run src/profile_columns.py --dataset {args.dataset} "
+                         f"--overlaps first (or --repair-isolated 0)")
+            overlaps = json.loads(ov_path.read_text())
         joins = score_database(load_profile(args.dataset, db, args.reprofile), json.loads(keys_path.read_text()), cfg,
                                overlaps)
         c = joins["counts"]

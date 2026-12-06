@@ -330,3 +330,14 @@ def test_key_like_follows_the_e_rule():
               i=c("i", 6, 4, position=6))
     ok = {n for n, p in t["columns"].items() if key_like(p)}
     assert ok == {"a", "e", "h"}      # b repeats a value among non-nulls, i has e = 0.6, f is a date, g is all null
+
+
+def test_cli_default_is_the_sweeps_hybrid_variant():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "evals"))
+    import sparsity_sweep as sw
+    ap = argparse.ArgumentParser()
+    fk.add_args(ap)
+    cli = fk.config_from(ap.parse_args(["--dataset", "x"]))
+    hybrid = next(v for v in sw.VARIANTS if v[0] == "hybrid")
+    assert cli == {**fk.DEFAULTS, "keys_run": cli["keys_run"], **hybrid[3]}
+    assert fk.config_from(ap.parse_args(["--dataset", "x", "--preset", "plain"])) == {**fk.DEFAULTS, "keys_run": cli["keys_run"]}

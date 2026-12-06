@@ -1,0 +1,46 @@
+{
+  "format": "sparse_sql_answers_v1",
+  "dataset": "beaver_stripped",
+  "sparse_dataset": "beaver_stripped__fk_null_0.5_s0",
+  "input_directory": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_stats_matrix_s0/beaver_stripped/fk_null_0.5_s0/databases",
+  "input_snapshot": {
+    "dataset": "beaver_stripped",
+    "snapshot_id": "0c44a15ba825c925f41e"
+  },
+  "questions": 6068,
+  "questions.jsonl_sha256": "91465e9ae095783bcfcfe6632bb81964b5dd86b096c387e0e345ca6f17c0b9ce",
+  "conditions.jsonl_sha256": "0e1c106fc27f7cd26bdaba71922187383dcda226d77486f26d3a5e2aab8744bc",
+  "gold": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/beaver_stripped",
+  "database_sha256": {
+    "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_stats_matrix_s0/beaver_stripped/fk_null_0.5_s0/databases/decode_join_stripped.duckdb": "72740fbb41821b6817741646f3ba51c9a490145430f98131a13454a55957f192"
+  },
+  "input_provenance": {
+    "provenance_manifest": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/provenance/beaver_stripped.json"
+  },
+  "timeout_seconds": 5,
+  "max_rows": 100000,
+  "execution_status_counts": {
+    "error": 73,
+    "ok": 5994,
+    "row_limit_exceeded": 1
+  },
+  "empty_results": 1623,
+  "potentially_affected": 6049,
+  "affected_unknown": 0,
+  "reference": null,
+  "reference_conditions_sha256": null,
+  "changed_from_reference": 0,
+  "duckdb_version": "1.5.6",
+  "notes": [
+    "Every frozen question is retained, including execution failures and empty results.",
+    "Answer identity uses the frozen gold and input database snapshot; generator settings are not required.",
+    "zero_answer means an empty result set; a scalar COUNT(*)=0 is recorded separately.",
+    "Potential impact follows SQL column lineage; it does not assert a changed answer.",
+    "Exact multiset fingerprints preserve duplicates; floating tolerance and tie ordering are not adjudicated."
+  ],
+  "perturbation": {
+    "mode": "fk_null",
+    "rate": 0.5,
+    "seed": 0
+  }
+}

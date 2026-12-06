@@ -1,0 +1,50 @@
+{
+  "format": "portable_sparse_nl_v1",
+  "dataset": "fiben_obfuscated",
+  "sparse_condition": {
+    "dataset": "fiben_obfuscated",
+    "mode": "fk_null",
+    "rate": 0.37,
+    "seed": 999
+  },
+  "questions": 275,
+  "questions.jsonl_sha256": "fc9aebcc1f0c718081a73b222e78cb544eeb52c701feba5bbc138af8c0f906dc",
+  "conditions.jsonl_sha256": "b10b06b36acf97907405745099cf71e73ae7b34dca688a9cbe494e4749b50eb6",
+  "gold": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/fiben_obfuscated",
+  "database_sha256": {
+    "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/portable_validation/fiben_obfuscated/fk_null_0.37_s999/databases/fiben/obfuscated/decode_join_fiben_obfuscated.duckdb": "7d01c49308f74c6c6ff7b5a988689c640bd7b251337d55557e7207d0701be5ba"
+  },
+  "condition_metadata": {
+    "sparse_condition": {
+      "dataset": "fiben_obfuscated",
+      "mode": "fk_null",
+      "rate": 0.37,
+      "seed": 999
+    },
+    "gold_manifest": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/fiben_obfuscated/manifest.json",
+    "files": [
+      "fiben/obfuscated/decode_join_fiben_obfuscated.duckdb"
+    ],
+    "databases": [
+      "FIBEN"
+    ]
+  },
+  "timeout_seconds": 1.0,
+  "max_rows": 100000,
+  "execution_status_counts": {
+    "ok": 275
+  },
+  "empty_results": 160,
+  "potentially_affected": 275,
+  "affected_unknown": 0,
+  "reference": null,
+  "reference_conditions_sha256": null,
+  "changed_from_reference": 0,
+  "duckdb_version": "1.5.6",
+  "notes": [
+    "Every frozen question is retained, including execution failures and empty results.",
+    "zero_answer means an empty result set; a scalar COUNT(*)=0 is recorded separately.",
+    "Potential impact follows SQL column lineage; it does not assert a changed answer.",
+    "Exact multiset fingerprints preserve duplicates; floating tolerance and tie ordering are not adjudicated."
+  ]
+}
