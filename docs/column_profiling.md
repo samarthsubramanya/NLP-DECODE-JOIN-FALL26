@@ -165,15 +165,19 @@ The file-level fields are `db_id`, `dataset`, `duckdb_file`, `duckdb_schema`, `s
 
 `I(a→b) = |Va ∩ Vb| / |Va|` is the share of column `a`'s distinct values that also appear in column `b`. Stage 2a uses it for rule R1 (§4.6), and the Stage 2 foreign-key step will reuse it.
 
-**Targets `b`** are key-like columns:
-- the table has rows,
-- no nulls,
-- every value distinct (`distinct == rows`),
-- family `int` or `text`,
-- role not boolean, date, float or free text.
+**Targets `b`** are key-like columns (`e_eligible`, the e rule):
+- family `int` or `text` (role not boolean, date, float or free text),
+- at least one present value (not null, not a placeholder; in int key columns 0 counts as a placeholder),
+- missing share `e = (nulls + placeholder rows) / rows` ≤ `missing_cap` (0.5),
+- unique once exact whole-row copies are set aside: `u = distinct_real / (rows − nulls − placeholder rows − copy_rows)`.
+  - `copy_rows` (`mark_copy_rows`, on with `dedup_rows`): the column's present rows that are exact copies of another whole row. A key repeated only by copied rows still has `u = 1`.
+  - `u == 1` passes. With `key_u_min < 1` (`--key-u-min`, default **1.0** = exact), `u ≥ key_u_min` also passes in tables of at least `key_u_min_rows` (20) rows. That admits keys repeated on a few rows that differ elsewhere (bad-quality extracts such as BEAVER dw). Smaller tables stay exact, since one repeat in 20 rows is already `u = 0.95`.
+  - This is the same `u` Stage 2a scores (§4.2), so a column Stage 2a picks as a key at `u ≥ key_u_min` is also a target here.
+  - Per-table rule (`--key-best-min`, default off): in a table where no column passes, its most unique key-family column(s) (within `key_best_tie` .002 of the best `u`, e ≤ cap, table ≥ 20 rows) pass too when that `u ≥ key_best_min`, flagged `best_key`. Tables that have a passing column are unchanged.
+  - `near_unique_min` (off) is the older relaxation: raw `distinct / non-null`, with copies and placeholders counted.
 
 **Sources `a`** are any column (same table or another) with:
-- the same family as the target,
+- the same family as the target (with `mixed_int_text`, default off, an int source and a text target, or the reverse, also pair, compared as trimmed text),
 - a role outside those four,
 - at least one value.
 
@@ -453,3 +457,25 @@ Add a line per change: the date, what changed, and which results it moved.
   - `eval_primary_keys.py` reads gold keys from the documented file (`labels.documented`), not the run's file, and refuses `*_obfuscated`.
   - Stripped run: profiles, `frozen` keys and `default` joins identical to the documented run, so PK P/R/F1 is unchanged (1.000 / 0.970 / 0.985).
 - **2026-11-04** Stage 1 stores `dist` and `dist_buckets` (quantile-EMD) on every containment pair (§3.6). Existing profiles do not have them until Stage 1 is rerun with `--force`.
+- **2026-12-06** `key_u_min` (`--key-u-min`, default 1.0 = unchanged): the e rule's uniqueness becomes `u = distinct_real / (present − copy_rows) ≥ key_u_min` in tables of ≥ 20 rows (§3.6), the same `u` as Stage 2a. Default output is identical (tests in `tests/test_missing_share.py`).
+  - New sweep mode `pk_conf` (`evals/sparsity_sweep.py`): a share of every gold target key is set to another row's value, so keys repeat on rows that differ elsewhere (not whole-row copies). Variants `u99`, `u98`, `u95`, `u90`. Results in `out/eval/sparsity/key_u/`.
+  - **Spider (tuning, named and obfuscated):** clean and `pk_dup` identical for every variant. Under `pk_conf` the exact rule loses 54 of 63 gold joins at 1% (never proposed 2 → 56); `u95` keeps 10 more, and is the strictest setting that still helps at 3%. Only `u90` helps at 10%. Most remaining losses are tables under 20 rows, kept exact by design.
+  - **BIRD and FIBEN (held out, stripped and obfuscated), `u95`:**
+    - Clean: accepted recall unchanged. BIRD stripped: band recall .952 → .962, band precision .513 → .478. FIBEN: one extra accepted false positive (precision .800 → .750 stripped, .714 → .690 obfuscated). `e50_nu95` has the same cost.
+    - `pk_conf` 1% and 3%: never proposed 102 → 7 of 104 (BIRD), 44 → 3 of 48 (FIBEN). Accepted F1 BIRD stripped .017 → .736, FIBEN stripped .038 → .328 (clean .381).
+    - `pk_conf` 10%: no help (`u90`: BIRD never proposed 38, FIBEN 14).
+    - FIBEN `pk_dup` 5%: the exact rule loses 4 gold joins that `u95` keeps (never proposed 6 → 2).
+  - BEAVER (`--gold-sql`, 99 gold joins, dw; `grade_joins_all.load_gold` now reads the documented graph only when needed, so the `artifacts` checkout is not required): `e50` accepted P/R .101/.283, never proposed 48. `u95` .089/.303 (46), `u90` .087/.313 (43). Named and stripped give identical results.
+- **2026-12-07** `key_best_min` (`--key-best-min`, default off = unchanged), the per-table rule (§3.6): a table where no column passes the e rule admits its most unique key-family column(s) (ties within `key_best_tie` .002, e ≤ cap, table ≥ 20 rows) when that `u ≥ key_best_min`, flagged `best_key`. Sweep variant `best90`. Every setting run (named, stripped, obfuscated; `decode_join_stripped.duckdb` fetched from the hub). Results in `out/eval/sparsity/best90/`.
+  - Clean and `pk_dup`: identical to `e50` everywhere (Spider, BIRD, FIBEN, all settings), so it avoids the clean-data false positives that `u95` adds on FIBEN and in BIRD's band. FIBEN `pk_dup` 5%: never proposed 6 → 2, as `u95`.
+  - `pk_conf`: recovers far less than `u95`. Never proposed at 1% Spider 56 → 50 (`u95` 46), BIRD 102 → 76 (7), FIBEN 44 → 19 (3). The perturbation changes only the key, so most tables keep another exactly unique column (a name, a code) and the rule does not fire. It does not degrade with the rate (10%: BIRD 90, FIBEN 26, Spider 50; `u95` 97 / 41 / 56).
+  - BEAVER dw clean: best accepted F1 of all variants (named/stripped P/R .104/.293, F1 .153 vs `e50` .149; obfuscated .110 vs .106), never proposed 48 → 47. `u90` recovers more joins (43) at lower precision.
+  - Named = stripped in every dataset.
+- **2026-12-07** BEAVER dw: why gold joins are never proposed under `e50` (48 of 99, gold SQL; more unique end as target). 18: neither end near unique (not key-to-key joins: FAC_ROOMS ↔ FAC_FLOOR.BUILDING_KEY, FISCAL_YEAR across TIME_*). 16: target u .90–.9999, only 6 of them with containment ≥ .5 (the ceiling for any uniqueness rule). 10: exact target, containment < .5 (truncated parents). 1: target role free_text (TIP_MATERIAL_KEY). 3 others: two sources are entirely NULL in the extract (SUBJECT_OFFERED.MEET_PLACE, RESPONSIBLE_FACULTY_MIT_ID; nothing to match), one is a family mismatch (below).
+  - `mixed_int_text` (default off): containment and `partial_overlaps` also pair an int column with a text one, values compared as trimmed text (`join_family`); Stage 2b's `incompatible_types` penalty no longer applies to such pairs. Case: SPACE_DETAIL.BUILDING_KEY holds only numeric buildings (int), BUILDINGS.BUILDING_KEY mixes '33' and 'W2' (text), all 29 values match, and the pair was never computed. Each target keeps one distribution ranking per comparison family (`_dist_rank_<fam>`). Sweep variants `e50_mixed`, `ov05_adapt_mixed`.
+  - Clean-data sweep, every setting (`out/eval/sparsity/contain/`). `e50_mixed`: Spider named/stripped never proposed 2 → 1, accepted P/R .796/.683 → .800/.698; obfuscated .534/.619 → .541/.635. BIRD and FIBEN unchanged. BEAVER named 48 → 47, F1 .149 → .150; obfuscated accepted P .068 → .061.
+  - Containment variants on BEAVER: never proposed 48 → 44 (`e50_low`, `ov05_adapt_mixed`, `adapt_nu95`), 45 (`ov05_adapt`, `ov05_child`, `ov05_both`). Accepted F1 stays .137–.152; the recovered joins land in the LLM band (band recall .444 → up to .505). On clean data they cost precision: Spider accepted P .796 → .768, BIRD band P .513 → .46, FIBEN `e50_low` recall .250 → .188. `ov05_child` alone gains on BIRD (F1 .777 → .786, obfuscated .758 → .770) but loses on Spider (obfuscated P .534 → .487).
+- **2026-12-07** Combined variants (`out/eval/sparsity/combo/`, clean data, every setting): `best90_mixed` (per-table rule + `mixed_int_text`), `best90_ov05_mixed` (+ `ov05_adapt`), `u90_ov05_mixed`.
+  - The gains add up. BEAVER named/stripped never proposed 48 → 46 (`best90_mixed`), 44 (`best90_ov05_mixed`), 40 (`u90_ov05_mixed`, band recall .444 → .535). Accepted F1 .149 → .155, .155 and .139.
+  - So do the costs. `best90_mixed` matches `e50_mixed` on Spider, BIRD and FIBEN in every version (Spider +1 join, the rest unchanged). The `ov05` combinations lose precision on clean data, as before (Spider accepted P .800 → .772, BIRD obfuscated F1 .758 → .732), and `u90_ov05_mixed` loses the most (BIRD band P .513 → .424).
+  - BEAVER obfuscated: every combination is below `e50` (F1 .106; `best90_mixed` .101) and below `best90` alone (.110). The int/text pairing adds false accepted joins there.

@@ -88,3 +88,33 @@ def test_children_survival_rescales_containment():
     assert surv == {("p", "k"): 0.6}
     assert abs(fk.adapt_containment(prof["containment"][0], prof, cfg, surv)["containment"] - 0.5 / 0.6) < 1e-9
     assert fk.adapt_containment(prof["containment"][0], prof, {**cfg, "adaptive_by": "density"}, surv)["containment"] == 0.5
+
+
+def test_pk_conf_repeats_keys_on_differing_rows():
+    con = db()
+    sw.perturb(con, "pk_conf", 0.05, [("p", "id")], ["p", "c"], 0)
+    assert con.execute("SELECT count(*), count(DISTINCT id), count(DISTINCT (id, name)) FROM s.p").fetchone() == (100, 95, 100)
+
+
+def test_key_u_min_variant_admits_conflicted_keys():
+    from profile_columns import DEFAULTS, profile_database
+    con = db()
+    sw.perturb(con, "pk_conf", 0.03, [("p", "id")], ["p", "c"], 0)
+    prof = profile_database(con, "s", ["p", "c"], {**DEFAULTS, "key_u_min": sw.SUPER_KEY_U}, log=lambda *_: None)
+    keylike = lambda v: sw.variant_profile(prof, **v)["tables"]["p"]["columns"]["id"]["e_eligible"]
+    assert keylike({}) is False and keylike({"key_u_min": 0.95}) is True and keylike({"key_u_min": 0.98}) is False
+
+
+def test_best90_variant_admits_the_conflicted_key_of_a_keyless_table():
+    from profile_columns import DEFAULTS, profile_database
+    best = dict(next(v for v in sw.VARIANTS if v[0] == "best90")[1])
+    best.pop("cap")
+    for name_unique in (True, False):
+        con = db()
+        sw.perturb(con, "pk_conf", 0.05, [("p", "id")], ["p", "c"], 0)
+        if not name_unique:
+            con.execute("UPDATE s.p SET name = 'n' || (rowid % 50)")
+        prof = profile_database(con, "s", ["p", "c"], {**DEFAULTS, "key_u_min": sw.SUPER_KEY_U}, log=lambda *_: None)
+        p = sw.variant_profile(prof, **best)["tables"]["p"]["columns"]
+        # an exactly unique column (name) leaves the table as e50 has it; without one, id (u = .95) is the best
+        assert p["id"]["e_eligible"] is (not name_unique) and p["name"]["e_eligible"] is name_unique

@@ -9,7 +9,10 @@ keeps a few sample rows so later prompts can show a column next to its neighbour
 
 Missing values: e = missing_share = (nulls + placeholder rows) / rows (1.0 for an empty table). A column is key-like
 ("e_eligible") when it is key family, has at least one non-missing value, e <= missing_cap (--missing-cap C, default
-0.5, 'none' = no cap) and is unique among its non-missing values (distinct_real == rows - nulls - placeholder rows).
+0.5, 'none' = no cap) and is unique among its non-missing values once exact whole-row copies are set aside:
+u = distinct_real / (rows - nulls - placeholder rows - copy_rows) == 1, or u >= key_u_min (--key-u-min, default 1.0
+= exact) in a table of at least key_u_min_rows rows. Per-table rule (--key-best-min B, default off): a table where
+no column passes admits its most unique key-family column(s) (ties within key_best_tie) when that u >= B ("best_key").
 In int key columns 0 is a placeholder too (zero_missing, default on): it counts in e and is left out of uniqueness
 and containment. This is the only way nulls and placeholders are handled.
 
@@ -71,6 +74,17 @@ DEFAULTS = {
     "missing_cap": 0.5,             # columns whose missing share e exceeds this are not key-like; None: no cap
     "missing_fallback": True,       # mark (fallback_key) the lowest-e eligible column of a table with no strict key
     "dedup_rows": True,             # exact copies of a whole row do not break a key (copy_rows, see mark_copy_rows)
+    "key_u_min": 1.0,               # e rule uniqueness: u = distinct_real / (present - copy_rows) >= this. 1.0 = exact
+                                    # (every present value distinct); e.g. .95 also admits keys repeated on a few
+                                    # differing rows (bad-quality extracts, BEAVER dw). Same u as Stage 2a's score.
+    "key_u_min_rows": 20,           # ... the tolerance only applies to tables with at least this many rows; smaller
+                                    # tables stay exact (one repeat in 20 rows is already u = .95)
+    "key_best_min": None,           # per-table rule (off = None; e.g. .90): a table with NO column passing the e rule
+                                    # admits its most unique key-family column(s) when that u >= this (mark_e_eligible)
+    "key_best_tie": 0.002,          # ... columns within this u of the table's best count as ties and pass too
+    "mixed_int_text": False,        # containment / overlaps also pair an int column with a text one, compared as
+                                    # trimmed text (an extract whose values are all numeric next to a code key with
+                                    # letters, BEAVER dw SPACE_DETAIL.BUILDING_KEY -> BUILDINGS.BUILDING_KEY)
 }
 
 
@@ -248,6 +262,14 @@ def _plain(v):
     return v if v is None or isinstance(v, (int, float, str, bool)) else str(v)
 
 
+def join_family(fa, fb, mixed=False):
+    """The family two columns are compared in: their own when equal; "text" for int vs text when mixed is on (the int
+    side's values as text); None when they cannot be compared."""
+    if fa == fb:
+        return fa
+    return "text" if mixed and {fa, fb} == {"int", "text"} else None
+
+
 def key_family(prof):
     return prof["family"] in KEY_FAMILIES and prof["role"] not in NOT_KEY_ROLES
 
@@ -263,19 +285,41 @@ def missing_share_of(prof):
     return missing_count(prof) / prof["rows"] if prof["rows"] else 1.0
 
 
-def e_eligible(prof, cap=DEFAULTS["missing_cap"]):
+def e_eligible(prof, cap=DEFAULTS["missing_cap"], u_min=DEFAULTS["key_u_min"], min_rows=DEFAULTS["key_u_min_rows"]):
     """The one key rule: key family, at least one non-missing value, e <= cap (when set), and unique among the
-    non-missing values (distinct_real == rows - nulls - placeholder rows; near_unique, when Stage 1 set it, also
+    non-missing values once whole-row copies are set aside: u = distinct_real / (rows - nulls - placeholder rows -
+    copy_rows) == 1, or >= u_min in a table of at least min_rows rows (near_unique, when Stage 1 set it, also
     counts). Nulls and placeholders both count as missing."""
-    present = prof["rows"] - missing_count(prof)
+    present = prof["rows"] - missing_count(prof) - prof.get("copy_rows", 0)
     real = prof.get("distinct_real", prof["distinct"])
+    unique = real == present or (u_min < 1 and prof["rows"] >= min_rows and real >= u_min * present)
     return (key_family(prof) and present > 0 and (cap is None or missing_share_of(prof) <= cap)
-            and (real == present - prof.get("copy_rows", 0) or prof.get("near_unique", False)))
+            and (unique or prof.get("near_unique", False)))
 
 
-def mark_e_eligible(table, cap):
-    for p in table["columns"].values():
-        p["e_eligible"] = e_eligible(p, cap)
+def column_u(prof):
+    """u = distinct_real / (rows - missing - copy_rows): the e rule's uniqueness (0.0 when nothing is present)."""
+    present = prof["rows"] - missing_count(prof) - prof.get("copy_rows", 0)
+    return prof.get("distinct_real", prof["distinct"]) / present if present > 0 else 0.0
+
+
+def mark_e_eligible(table, cap, u_min=DEFAULTS["key_u_min"], min_rows=DEFAULTS["key_u_min_rows"],
+                    best_min=DEFAULTS["key_best_min"], best_tie=DEFAULTS["key_best_tie"]):
+    """Mark e_eligible on every column. With best_min set (per-table rule): a table where no column passes gets its
+    most unique key-family column(s) (u within best_tie of the best, e <= cap, table >= min_rows rows) marked too,
+    flagged "best_key", when the best u >= best_min. Tables with a passing column are left as they are."""
+    cols = table["columns"].values()
+    for p in cols:
+        p["e_eligible"] = e_eligible(p, cap, u_min, min_rows)
+    if best_min is None or any(p["e_eligible"] for p in cols):
+        return
+    cand = [(column_u(p), p) for p in cols if key_family(p) and p["rows"] >= min_rows
+            and (cap is None or missing_share_of(p) <= cap)]
+    best = max((u for u, _ in cand), default=0.0)
+    if best >= best_min:
+        for u, p in cand:
+            if u >= best - best_tie:
+                p["e_eligible"] = p["best_key"] = True
 
 
 def key_like(prof):
@@ -358,7 +402,8 @@ def bucket_expr(rows, n_buckets, rank="rn"):
 
 
 def containment(con, schema, tables, cfg):
-    """I(a -> b) = |Va ∩ Vb| / |Va| for every key-like target b and every same-family column a.
+    """I(a -> b) = |Va ∩ Vb| / |Va| for every key-like target b and every same-family column a (with mixed_int_text,
+    int and text columns are paired too, compared as text; see join_family).
 
     Values are compared as BIGINT for int columns (so '007' = 7) and as trimmed text otherwise;
     NULLs and placeholders are left out. Pairs whose containment cannot reach
@@ -380,16 +425,18 @@ def containment(con, schema, tables, cfg):
     def values(table, col, fam):
         c = q(col)
         e = f"TRY_CAST({c} AS BIGINT)" if fam == "int" else f"trim(CAST({c} AS VARCHAR))"
-        zero = f" AND {e} IS DISTINCT FROM 0" if fam == "int" and cfg.get("zero_missing") else ""
+        own_int = tables[table]["columns"][col]["family"] == "int"     # 0 is missing in an int column, whatever fam
+        zero = f" AND TRY_CAST({c} AS DOUBLE) IS DISTINCT FROM 0" if own_int and cfg.get("zero_missing") else ""
         return (f"SELECT DISTINCT {e} AS x FROM {q(schema)}.{q(table)} "
                 f"WHERE {c} IS NOT NULL AND NOT list_contains(?, CAST({c} AS VARCHAR)){zero}")
 
     out = []
     for tb, cb, pb in targets:
-        ranked_rows = None      # rows of the temp table _dist_rank, built on this target's first stored pair
+        ranked = {}             # fam -> rows of the temp table _dist_rank_<fam>, built on this target's first pair
+                                # compared in that family (int, or text when mixed_int_text pairs an int with a text)
         for ta, ca, pa in sources:
-            fam = pa["family"]
-            if (ta, ca) == (tb, cb) or fam != pb["family"] or pb["distinct"] < floor * pa["distinct"]:
+            fam = join_family(pa["family"], pb["family"], cfg.get("mixed_int_text", False))
+            if (ta, ca) == (tb, cb) or fam is None or pb["distinct"] < floor * pa["distinct"]:
                 continue
             na_, nb_ = pa.get("numeric") or {}, pb.get("numeric") or {}
             if fam == "int" and na_ and nb_ and (na_["min"] > nb_["max"] or na_["max"] < nb_["min"]):
@@ -403,15 +450,17 @@ def containment(con, schema, tables, cfg):
                 continue
             buckets = min(cfg["dist_max_buckets"], pb["distinct"])
             dist = counts = None
+            rank_table = f"_dist_rank_{fam}"
             if buckets >= cfg["dist_min_buckets"] and inter > 0:
-                if ranked_rows is None:
-                    con.execute(f"CREATE OR REPLACE TEMP TABLE _dist_rank AS SELECT x, row_number() OVER (ORDER BY x) AS rn "
+                if fam not in ranked:
+                    con.execute(f"CREATE OR REPLACE TEMP TABLE {rank_table} AS SELECT x, row_number() OVER (ORDER BY x) AS rn "
                                 f"FROM ({values(tb, cb, fam)}) WHERE x IS NOT NULL", [cfg["placeholders"]])
-                    ranked_rows = con.execute("SELECT count(*) FROM _dist_rank").fetchone()[0]
+                    ranked[fam] = con.execute(f"SELECT count(*) FROM {rank_table}").fetchone()[0]
+                ranked_rows = ranked[fam]
                 buckets = min(buckets, ranked_rows)       # placeholders in the target can leave fewer rows than distinct
             if buckets >= cfg["dist_min_buckets"] and inter > 0:
                 hit = dict(con.execute(
-                    f"SELECT {bucket_expr(ranked_rows, buckets)} AS b, count(*) FROM _dist_rank "
+                    f"SELECT {bucket_expr(ranked_rows, buckets)} AS b, count(*) FROM {rank_table} "
                     f"WHERE x IN (SELECT x FROM ({values(ta, ca, fam)}) WHERE x IS NOT NULL) GROUP BY 1",
                     [cfg["placeholders"]]).fetchall())
                 counts = [hit.get(i, 0) for i in range(1, buckets + 1)]
@@ -446,13 +495,17 @@ def partial_overlaps(con, schema, tables, cfg=DEFAULTS):
     cols = {(t, c): values(t, c, p["family"]) for t, tp in tables.items() for c, p in tp["columns"].items()
             if p["family"] in KEY_FAMILIES and p["role"] not in ("boolean", "date", "float")
             and p["distinct"] >= cfg["overlap_min_distinct"]}
+    mixed = cfg.get("mixed_int_text", False)
+    as_text = {k: {str(v) for v in vs} for k, vs in cols.items()} if mixed else {}
+    fam_of = lambda k: tables[k[0]]["columns"][k[1]]["family"]
     keys, out = sorted(cols), []
     for i, a in enumerate(keys):       # ponytail: all pairs in memory, fine for ~1,000 columns; bucket by value if not
-        fam = tables[a[0]]["columns"][a[1]]["family"]
         for b in keys[i + 1:]:
-            if a[0] == b[0] or tables[b[0]]["columns"][b[1]]["family"] != fam:
+            fam = join_family(fam_of(a), fam_of(b), mixed)
+            if a[0] == b[0] or fam is None:
                 continue
-            shared = len(cols[a] & cols[b])
+            va, vb = (cols[a], cols[b]) if fam_of(a) == fam_of(b) else (as_text[a], as_text[b])
+            shared = len(va & vb)
             if shared >= cfg["overlap_min_shared"] \
                     and shared >= cfg["overlap_min_share"] * min(len(cols[a]), len(cols[b])):
                 out.append({"a": list(a), "b": list(b), "a_distinct": len(cols[a]), "b_distinct": len(cols[b]),
@@ -474,7 +527,8 @@ def profile_database(con, schema, tables, cfg=DEFAULTS, db_id=None, log=print):
         if cfg.get("dedup_rows"):
             mark_copy_rows(con, schema, table, out[table], cfg)
         mark_near_unique(out[table], cfg.get("near_unique_min"))
-        mark_e_eligible(out[table], cfg.get("missing_cap"))
+        mark_e_eligible(out[table], cfg.get("missing_cap"), cfg.get("key_u_min", 1.0), cfg.get("key_u_min_rows", 20),
+                        cfg.get("key_best_min"), cfg.get("key_best_tie", DEFAULTS["key_best_tie"]))
         if cfg.get("missing_fallback", True):
             mark_fallback_key(out[table])
     pairs = containment(con, schema, out, cfg)
@@ -495,10 +549,16 @@ def main():
     ap.add_argument("--force", action="store_true", help="re-profile databases that already have a file")
     ap.add_argument("--missing-cap", type=lambda t: None if t.lower() in ("none", "off") else float(t),
                     default=DEFAULTS["missing_cap"], help="max missing share e for a key-like column (default 0.5; 'none' = no cap)")
+    ap.add_argument("--key-u-min", type=float, default=DEFAULTS["key_u_min"],
+                    help="key-like when u (distinct / present, whole-row copies set aside) >= this (default 1.0 = exact)")
+    ap.add_argument("--key-best-min", type=float, default=DEFAULTS["key_best_min"],
+                    help="per-table rule: a table with no key-like column admits its most unique column(s) when "
+                         "u >= this (default off)")
     ap.add_argument("--overlaps", action="store_true", help="write out/overlaps from the existing profiles and stop")
     args = ap.parse_args()
 
-    cfg = {**DEFAULTS, "seed": args.seed, "missing_cap": args.missing_cap}
+    cfg = {**DEFAULTS, "seed": args.seed, "missing_cap": args.missing_cap, "key_u_min": args.key_u_min,
+           "key_best_min": args.key_best_min}
     inp = ROOT / (args.inp or f"out/filtered/{args.dataset}")
     out_dir = ROOT / (args.out or f"out/profiles/{args.dataset}")
     out_dir.mkdir(parents=True, exist_ok=True)

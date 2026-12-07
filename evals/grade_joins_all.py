@@ -49,7 +49,12 @@ def load_gold(dataset):
     schemas = {d["db_id"]: d["duckdb_schema"] for d in dbs}
     con = open_db(dbs[0]["duckdb_file"])
     mapping = labels.position_mapping(con, schemas) if dataset.endswith("_obfuscated") else None
-    from_graph = graph_fks(base) if base in ("beaver", "kaggledbqa") else {}
+    graph = {}      # beaver dw / kaggledbqa: the documented graph's join edges, read on first use only
+
+    def from_graph(db):
+        if not graph:
+            graph.update(graph_fks(base) or {None: set()})
+        return graph.get(db.lower(), set())
 
     def gold(db):
         if base in ("bird", "spider"):
@@ -58,7 +63,7 @@ def load_gold(dataset):
             return sql_fks(ROOT / "data/fiben/FIBEN.sql")
         if base == "beaver" and db != "dw":
             return ddl_labels(con, db)[1]
-        return from_graph.get(db.lower(), set())
+        return from_graph(db)
 
     return schemas, mapping, gold
 

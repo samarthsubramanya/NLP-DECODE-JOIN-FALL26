@@ -168,3 +168,80 @@ def test_no_fallback_when_nothing_passes_the_e_rule_and_it_can_be_switched_off()
     con.execute("CREATE TABLE t AS SELECT CASE WHEN i < 3 THEN NULL ELSE i END AS k FROM range(10) r(i)")
     p = pc.profile_database(con, "main", ["t"], {**pc.DEFAULTS, "missing_fallback": False}, log=lambda *a: None)
     assert "fallback_key" not in col(p) and pc.key_like(col(p))
+
+
+# ------------------------------------------------------------------ key_u_min (tolerance for keys repeated on differing rows)
+def profile_u(sql, **cfg):
+    con = duckdb.connect()
+    con.execute(sql)
+    return pc.profile_database(con, "main", ["t"], {**pc.DEFAULTS, **cfg}, log=lambda *a: None)
+
+
+def test_key_u_min_default_is_exact():
+    # 100 rows, key k repeated on 2 rows that differ in v: u = 99/100
+    sql = "CREATE TABLE t AS SELECT CASE WHEN i = 99 THEN 0 ELSE i END + 1 AS k, i AS v FROM range(100) r(i)"
+    assert col(profile_u(sql))["e_eligible"] is False
+    assert col(profile_u(sql, key_u_min=0.99))["e_eligible"] is True
+    assert col(profile_u(sql, key_u_min=0.995))["e_eligible"] is False
+
+
+def test_key_u_min_sets_copies_aside_and_keeps_small_tables_exact():
+    # 100 distinct keys, 10 whole-row copies, then 3 conflicts: u = 97 / (113 - 10)
+    sql = ("CREATE TABLE t AS SELECT i + 1 AS k, i AS v FROM range(100) r(i); "
+           "INSERT INTO t SELECT * FROM t WHERE k <= 10; "
+           "INSERT INTO t SELECT k, v + 1000 FROM t WHERE k BETWEEN 50 AND 52")
+    p = col(profile_u(sql, key_u_min=0.95))
+    assert p["copy_rows"] == 10 and p["e_eligible"] is True
+    assert col(profile_u(sql, key_u_min=0.95, dedup_rows=False))["e_eligible"] is False   # 100/113 < .95
+    small = "CREATE TABLE t AS SELECT CASE WHEN i = 18 THEN 1 ELSE i + 1 END AS k, i AS v FROM range(19) r(i)"
+    assert col(profile_u(small, key_u_min=0.9))["e_eligible"] is False                    # 19 rows < key_u_min_rows
+    assert col(profile_u(small, key_u_min=0.9, key_u_min_rows=10))["e_eligible"] is True
+
+
+# ------------------------------------------------------------------ key_best_min (per-table rule)
+def test_key_best_min_admits_only_the_best_column_of_a_table_without_a_key():
+    # k: 97 distinct of 100 (u = .97); n: 94 distinct (u = .94); no exact column in the table
+    sql = ("CREATE TABLE t AS SELECT CASE WHEN i >= 97 THEN i - 3 ELSE i END + 1 AS k, "
+           "CASE WHEN i >= 94 THEN i - 6 ELSE i END + 1 AS n FROM range(100) r(i)")
+    assert col(profile_u(sql), "k")["e_eligible"] is False                      # off by default
+    p = profile_u(sql, key_best_min=0.9)
+    assert col(p, "k")["e_eligible"] is True and col(p, "k")["best_key"] is True
+    assert col(p, "n")["e_eligible"] is False                                   # not the best (and not a tie)
+    assert col(profile_u(sql, key_best_min=0.98), "k")["e_eligible"] is False   # best below the floor
+
+
+def test_key_best_min_leaves_tables_with_an_exact_key_alone():
+    sql = "CREATE TABLE t AS SELECT i + 1 AS id, CASE WHEN i >= 97 THEN i - 3 ELSE i END + 1 AS k FROM range(100) r(i)"
+    p = profile_u(sql, key_best_min=0.9)
+    assert col(p, "id")["e_eligible"] is True and col(p, "k")["e_eligible"] is False and "best_key" not in col(p, "k")
+
+
+# ------------------------------------------------------------------ mixed_int_text (int source, text code key)
+def test_mixed_int_text_pairs_an_all_numeric_extract_with_a_code_key():
+    con = duckdb.connect()
+    con.execute("CREATE TABLE b AS SELECT CASE WHEN i % 3 = 0 THEN 'W' || i ELSE CAST(i AS VARCHAR) END AS k "
+                "FROM range(1, 61) r(i)")                                    # building keys: '1', '2', 'W3', ...
+    con.execute("CREATE TABLE s AS SELECT CAST(k AS VARCHAR) AS bk FROM b WHERE k NOT LIKE 'W%'")   # numeric only
+    run = lambda **cfg: pc.profile_database(con, "main", ["b", "s"], {**pc.DEFAULTS, **cfg}, log=lambda *a: None)
+    p = run()
+    assert p["tables"]["s"]["columns"]["bk"]["family"] == "int" and p["tables"]["b"]["columns"]["k"]["family"] == "text"
+    pair = lambda prof: [r for r in prof["containment"] if r["source"] == ["s", "bk"] and r["target"] == ["b", "k"]]
+    assert pair(p) == []                                                    # off by default: families differ
+    assert pair(run(mixed_int_text=True))[0]["containment"] == 1.0
+
+
+def test_join_family():
+    assert pc.join_family("int", "int") == "int" and pc.join_family("int", "text") is None
+    assert pc.join_family("int", "text", True) == "text" and pc.join_family("float", "text", True) is None
+
+
+def test_mixed_int_text_and_same_family_sources_share_a_target():
+    # a.c (text, sorted first) and s.bk (int) both into b.k (text): each pair gets its own distribution ranking
+    con = duckdb.connect()
+    con.execute("CREATE TABLE b AS SELECT CASE WHEN i % 3 = 0 THEN 'W' || i ELSE CAST(i AS VARCHAR) END AS k "
+                "FROM range(1, 61) r(i)")
+    con.execute("CREATE TABLE a AS SELECT k AS c FROM b WHERE k LIKE 'W%' OR CAST(k AS INT) < 20")
+    con.execute("CREATE TABLE s AS SELECT CAST(k AS VARCHAR) AS bk FROM b WHERE k NOT LIKE 'W%'")
+    p = pc.profile_database(con, "main", ["a", "b", "s"], {**pc.DEFAULTS, "mixed_int_text": True}, log=lambda *a: None)
+    got = {tuple(r["source"]): r for r in p["containment"] if r["target"] == ["b", "k"]}
+    assert got[("a", "c")]["dist"] is not None and got[("s", "bk")]["dist"] is not None

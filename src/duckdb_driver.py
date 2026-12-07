@@ -10,13 +10,15 @@ from huggingface_hub import hf_hub_download
 REPO = "SuhxsReddy/decode-join-duckdb"
 LOCAL_DIR = Path(__file__).resolve().parents[2] / "data" / "decode-join-duckdb"
 
+def db_path(filename: str) -> str:
+    # a local copy wins: $DECODE_JOIN_DUCKDB_DIR, else ../data/decode-join-duckdb; else the Hub repo (or its cache)
+    local = Path(os.environ.get("DECODE_JOIN_DUCKDB_DIR") or LOCAL_DIR) / filename
+    return str(local) if local.is_file() else \
+        hf_hub_download(repo_id=REPO, filename=filename, repo_type="dataset")
+
 @lru_cache(maxsize=None)   # one connection per file, shared across calls
 def open_db(filename: str) -> duckdb.DuckDBPyConnection:
-    # a local copy wins: $DECODE_JOIN_DUCKDB_DIR, else ../data/decode-join-duckdb; else the Hub repo
-    local = Path(os.environ.get("DECODE_JOIN_DUCKDB_DIR") or LOCAL_DIR) / filename
-    path = str(local) if local.is_file() else \
-        hf_hub_download(repo_id=REPO, filename=filename, repo_type="dataset")
-    return duckdb.connect(path, read_only=True)   # read-only: safe for several processes
+    return duckdb.connect(db_path(filename), read_only=True)   # read-only: safe for several processes
 
 def schema_for(mapping_csv: str, database: str) -> str:
     # mapping_csv rows: source_path, duckdb_schema

@@ -47,7 +47,8 @@ Score of a candidate that passes (points out of 100), then the penalties:
     adaptive:               if more than 40% of the candidates that passed the gates have k = 0,
                             the 15 points of k go to overlap (25 -> 40)       [Paper; scope: one database]
     x 0.7  orphan rate 1 - v above 0.2                                                       [Paper]
-    x 0.5  incompatible types; inert here, Stage 1 pairs are always the same family          [Paper]
+    x 0.5  incompatible types; inert here, Stage 1 pairs are always the same family, or int and
+           text compared as text (mixed_int_text), which counts as compatible               [Paper]
     G4     source table far smaller than the target: the paper gives no multiplier, so it is a
            knob that is OFF (g4_ratio / g4_multiplier)                                       [Paper, answered]
     G5     each source keeps its 3 best targets, the rest are rejected                       [Paper]
@@ -101,6 +102,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from primary_keys import ROOT, load_profile, norm, work_list
+from profile_columns import join_family
 
 DEFAULTS = {
     "accept": 60,                     # cutoff on the final score
@@ -286,7 +288,7 @@ def score_candidates(records, profile, cfg, use_names):
         penalties = {}
         if 1 - r["containment"] > cfg["orphan_max"]:
             penalties["orphan"] = cfg["orphan_penalty"]
-        if a["family"] != tables[tt]["columns"][r["target"]["column"]]["family"]:
+        if join_family(a["family"], tables[tt]["columns"][r["target"]["column"]]["family"], True) is None:
             penalties["incompatible_types"] = cfg["incompatible_penalty"]
         if cfg["g4_ratio"] is not None and cfg["g4_multiplier"] is not None:
             if tables[st]["rows"] < cfg["g4_ratio"] * tables[tt]["rows"]:
