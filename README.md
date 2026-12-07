@@ -218,8 +218,6 @@ Each stage reads the previous stage's JSON files, so any stage can be rerun or i
 
 **Complete:** all four stages on five benchmarks in both undocumented settings, join grading, JoinGR retrieval, the sparsity sweep without the LLM, and the test suite.
 
-**In progress:** comparing our descriptions with [DBAutoDoc](https://www.npmjs.com/package/@memberjunction/db-auto-doc)'s on KaggleDBQA, the same comparison on the other benchmarks, and carrying the sparsity tests through to retrieval.
-
 ## License
 
 - **Our code and documentation:** [Apache License 2.0](LICENSE), with the copyright notice in [NOTICE](NOTICE). This covers `src/`, `demo/`, `baselines/`, `evals/`, `poc/`, `tests/`, `docs/` and the Python loaders in `data/`.
