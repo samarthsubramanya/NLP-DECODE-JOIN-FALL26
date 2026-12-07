@@ -1,0 +1,52 @@
+[
+  {
+    "dataset": "fiben_obfuscated",
+    "query_id": "fiben:nl:83aca69ebe661190df66",
+    "question": " Who owns the maximum number of accounts?",
+    "maximum_value": 7,
+    "rows_tied_at_maximum": 13,
+    "sample_tied_rows": [
+      [
+        7,
+        "Glynn Vitthal"
+      ],
+      [
+        7,
+        "Mamoun Garnier"
+      ],
+      [
+        7,
+        "Blair Frauenstein"
+      ],
+      [
+        7,
+        "Deganit Steigerwald"
+      ],
+      [
+        7,
+        "Hsianlin Nemeti"
+      ]
+    ],
+    "finding": "Gold SQL uses ORDER BY with LIMIT 1 and no secondary tie breaker; more than one returned name is valid."
+  },
+  {
+    "dataset": "beaver_stripped",
+    "query_id": "beaver:nl:2a45c34e18e2883644c8",
+    "question": "Among all degree-granting departments, which department has the highest average number of unique subject codes per course, and what is the department name, the average, and the total number of courses considered? Show only the top department. Do not return any rounded answers.",
+    "maximum_value": 2.0,
+    "rows_tied_at_maximum": 2,
+    "sample_tied_rows": [
+      [
+        "Computational Sci and Eng",
+        2.0,
+        2
+      ],
+      [
+        "Humanities",
+        2.0,
+        6
+      ]
+    ],
+    "finding": "Gold SQL uses ORDER BY with LIMIT 1 and no secondary tie breaker; more than one returned name is valid."
+  }
+]

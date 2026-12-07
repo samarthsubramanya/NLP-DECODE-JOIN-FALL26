@@ -30,6 +30,7 @@ for d in "$ds" "$docbase"; do cp -R "out/filtered/$d" "$copy/out/filtered/"; don
 cd "$copy"
 run=sp_$tag
 $py src/profile_columns.py --dataset "$ds" --force
+$py src/profile_columns.py --dataset "$ds" --overlaps     # Stage 2b's hybrid default needs them
 $py src/primary_keys.py --dataset "$ds" --run "$run" $names
 $py src/foreign_keys.py --dataset "$ds" --keys-run "$run" --run "$run"
 $py src/describe_columns.py --dataset "$ds" --joins-run "$run" --run "$run" --no-describe --reasoning-effort low --workers 8

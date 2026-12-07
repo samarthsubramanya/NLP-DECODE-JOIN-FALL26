@@ -1,0 +1,125 @@
+{
+ "summary": {
+  "dataset": "beaver_stripped",
+  "mode": "hard",
+  "rate": 0,
+  "gold": 99,
+  "dry": false,
+  "plain/direct": {
+   "tp": 0,
+   "predicted": 12,
+   "gold": 99,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "plain/stats": {
+   "tp": 2,
+   "predicted": 33,
+   "gold": 99,
+   "precision": 0.0606,
+   "recall": 0.0202,
+   "f1": 0.0303
+  },
+  "plain/llm": {
+   "tp": 2,
+   "predicted": 20,
+   "gold": 99,
+   "precision": 0.1,
+   "recall": 0.0202,
+   "f1": 0.0336
+  },
+  "repair/direct": {
+   "tp": 0,
+   "predicted": 12,
+   "gold": 99,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/stats": {
+   "tp": 15,
+   "predicted": 132,
+   "gold": 99,
+   "precision": 0.1136,
+   "recall": 0.1515,
+   "f1": 0.1299
+  },
+  "repair/llm": {
+   "tp": 15,
+   "predicted": 91,
+   "gold": 99,
+   "precision": 0.1648,
+   "recall": 0.1515,
+   "f1": 0.1579
+  },
+  "verdicts": {
+   "plain": {
+    "accept": 9,
+    "reject": 13,
+    "abstain": 0
+   },
+   "repair": {
+    "accept": 80,
+    "reject": 41,
+    "abstain": 1
+   }
+  },
+  "band_gold": {
+   "plain": {
+    "gold": 2,
+    "band": 22
+   },
+   "repair": {
+    "gold": 15,
+    "band": 122
+   }
+  }
+ },
+ "per_db": [
+  {
+   "db": "dw",
+   "gold": 99,
+   "plain": {
+    "band": 22,
+    "verdicts": {
+     "accept": 9,
+     "reject": 13,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     12
+    ],
+    "stats": [
+     2,
+     33
+    ],
+    "llm": [
+     2,
+     20
+    ]
+   },
+   "repair": {
+    "band": 122,
+    "verdicts": {
+     "accept": 80,
+     "reject": 41,
+     "abstain": 1
+    },
+    "direct": [
+     0,
+     12
+    ],
+    "stats": [
+     15,
+     132
+    ],
+    "llm": [
+     15,
+     91
+    ]
+   }
+  }
+ ]
+}

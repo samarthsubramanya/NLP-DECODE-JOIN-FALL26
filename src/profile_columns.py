@@ -7,6 +7,12 @@ top values, a value-inferred type family (declared SQLite-era types are loose),
 type-specific stats, value-pattern signals, and fixed-seed value samples. Each table
 keeps a few sample rows so later prompts can show a column next to its neighbours.
 
+Missing values: e = missing_share = (nulls + placeholder rows) / rows (1.0 for an empty table). A column is key-like
+("e_eligible") when it is key family, has at least one non-missing value, e <= missing_cap (--missing-cap C, default
+0.5, 'none' = no cap) and is unique among its non-missing values (distinct_real == rows - nulls - placeholder rows).
+In int key columns 0 is a placeholder too (zero_missing, default on): it counts in e and is left out of uniqueness
+and containment. This is the only way nulls and placeholders are handled.
+
 Only table names, column names, types and rows are read (information_schema.columns
 and the tables themselves). Declared constraints, schema_mapping.csv and the
 *_metadata schemas are never touched: those are evaluation labels.
@@ -59,6 +65,12 @@ DEFAULTS = {
     "overlap_min_distinct": 5,      # partial_overlaps: columns with fewer distinct values are skipped
     "overlap_min_shared": 10,       # ... and a pair needs this many shared values
     "overlap_min_share": 0.05,      # ... and this share of the smaller column's values
+    "near_unique_min": None,        # set (e.g. 0.98): key-family columns with distinct >= this share of their
+                                    # non-null values are key-like targets too (duplicate keys, BEAVER dw)
+    "zero_missing": True,           # int key columns: 0 is a placeholder (missing in e, out of uniqueness and containment)
+    "missing_cap": 0.5,             # columns whose missing share e exceeds this are not key-like; None: no cap
+    "missing_fallback": True,       # mark (fallback_key) the lowest-e eligible column of a table with no strict key
+    "dedup_rows": True,             # exact copies of a whole row do not break a key (copy_rows, see mark_copy_rows)
 }
 
 
@@ -101,11 +113,12 @@ def profile_column(con, schema, table, col, cfg):
     real = f"{c} IS NOT NULL AND NOT list_contains(?, {v})"
     ph = [cfg["placeholders"]]
 
-    n, nonnull, distinct, placeholders, zeros = one(
+    n, nonnull, distinct, placeholders, zeros, distinct_real = one(
         f"SELECT count(*), count({c}), count(DISTINCT {c}), "
         f"count(*) FILTER (WHERE {c} IS NOT NULL AND list_contains(?, {v})), "
-        f"count(*) FILTER (WHERE TRY_CAST({v} AS DOUBLE) = 0) FROM {t}",
-        ph,
+        f"count(*) FILTER (WHERE TRY_CAST({v} AS DOUBLE) = 0), "
+        f"count(DISTINCT {c}) FILTER (WHERE {real}) FROM {t}",
+        ph + ph,
     )
     out = {
         "name": col["name"],
@@ -116,6 +129,9 @@ def profile_column(con, schema, table, col, cfg):
         "null_rate": (n - nonnull) / n if n else 1.0,
         "placeholder_rate": placeholders / n if n else 0.0,
         "zero_rate": zeros / n if n else 0.0,
+        # missing = null or placeholder; e = (nulls + placeholder rows) / rows, 1.0 for an empty table
+        "missing_share": (n - nonnull + placeholders) / n if n else 1.0,
+        "distinct_real": distinct_real,   # distinct values that are neither null nor a placeholder
         "distinct": distinct,
         "uniqueness": distinct / nonnull if nonnull else 0.0,
     }
@@ -176,6 +192,14 @@ def profile_column(con, schema, table, col, cfg):
     out["family"] = family
     out["role"] = role_of(out, cfg)
     out["pattern"] = pattern_of(out)
+    if cfg.get("zero_missing") and family == "int" and key_family(out) and zeros:
+        # 0 stands in for "no value" in int keys (Spider/BIRD ids): count it as a placeholder, so e and distinct_real
+        # see it; numeric stats and role above still include it
+        z = f"TRY_CAST({v} AS DOUBLE) = 0"
+        out["distinct_real"] = one(f"SELECT count(DISTINCT {c}) FROM {t} WHERE {real} AND NOT ({z})", ph)[0]
+        out["placeholder_rate"] = (placeholders + zeros) / n
+        out["missing_share"] = (n - nonnull + placeholders + zeros) / n
+        out["zero_missing"] = True          # placeholder_rate includes zero_rate
     return out
 
 
@@ -224,10 +248,87 @@ def _plain(v):
     return v if v is None or isinstance(v, (int, float, str, bool)) else str(v)
 
 
+def key_family(prof):
+    return prof["family"] in KEY_FAMILIES and prof["role"] not in NOT_KEY_ROLES
+
+
+def missing_count(prof):
+    """Rows that are null or hold a placeholder."""
+    return prof["nulls"] + round(prof.get("placeholder_rate", 0.0) * prof["rows"])
+
+
+def missing_share_of(prof):
+    if "missing_share" in prof:
+        return prof["missing_share"]
+    return missing_count(prof) / prof["rows"] if prof["rows"] else 1.0
+
+
+def e_eligible(prof, cap=DEFAULTS["missing_cap"]):
+    """The one key rule: key family, at least one non-missing value, e <= cap (when set), and unique among the
+    non-missing values (distinct_real == rows - nulls - placeholder rows; near_unique, when Stage 1 set it, also
+    counts). Nulls and placeholders both count as missing."""
+    present = prof["rows"] - missing_count(prof)
+    real = prof.get("distinct_real", prof["distinct"])
+    return (key_family(prof) and present > 0 and (cap is None or missing_share_of(prof) <= cap)
+            and (real == present - prof.get("copy_rows", 0) or prof.get("near_unique", False)))
+
+
+def mark_e_eligible(table, cap):
+    for p in table["columns"].values():
+        p["e_eligible"] = e_eligible(p, cap)
+
+
 def key_like(prof):
-    """Could be a key: rows, no nulls, every value distinct, not a boolean/date/float/free text."""
-    return (prof["rows"] > 0 and prof["nulls"] == 0 and prof["distinct"] == prof["rows"]
-            and prof["family"] in KEY_FAMILIES and prof["role"] not in NOT_KEY_ROLES)
+    """Could be a key: the e rule (Stage 1 stores it as "e_eligible"; a profile without it is judged with the default cap)."""
+    return prof["e_eligible"] if "e_eligible" in prof else e_eligible(prof)
+
+
+def strict_key_like(prof):
+    """No nulls and every value distinct: a key by the strictest reading."""
+    return (prof["rows"] > 0 and prof["nulls"] == 0 and prof["distinct"] == prof["rows"] and key_family(prof))
+
+
+def mark_fallback_key(table):
+    """Only for a table with NO strictly key-like column: flag "fallback_key" on its lowest-e column that passes the
+    e rule (ties: earlier column). Such a column is already key-like by the e rule, so the flag is a marker and
+    changes no decision. Run after mark_e_eligible."""
+    cols = table["columns"].values()
+    if not table["rows"] or any(strict_key_like(p) for p in cols):
+        return
+    ok = [p for p in cols if p.get("e_eligible")]
+    if ok:
+        min(ok, key=lambda p: (missing_count(p), p["position"]))["fallback_key"] = True
+
+
+def mark_copy_rows(con, schema, table, prof, cfg):
+    """A table with exact duplicate rows (appended twice, denormalized extracts): for each key-family column that is
+    not unique, copy_rows = its present rows that are exact copies of another row. The e rule then counts the key as
+    unique when its duplicates are all such copies (distinct_real == present - copy_rows). Tables with one column
+    are skipped: there every repeated value is a whole-row copy, which says nothing."""
+    t = f"{q(schema)}.{q(table)}"
+    if len(prof["columns"]) < 2 or \
+            con.execute(f"SELECT count(*) FROM (SELECT DISTINCT * FROM {t})").fetchone()[0] == prof["rows"]:
+        return
+    for p in prof["columns"].values():
+        present = p["rows"] - missing_count(p)
+        if not key_family(p) or p.get("distinct_real", p["distinct"]) >= present:
+            continue
+        c = q(p["name"])
+        zero = f" AND TRY_CAST({c} AS DOUBLE) IS DISTINCT FROM 0" if p.get("zero_missing") else ""
+        kept = con.execute(f"SELECT count(*) FROM (SELECT DISTINCT * FROM {t}) WHERE {c} IS NOT NULL AND NOT "
+                           f"list_contains(?, CAST({c} AS VARCHAR)){zero}", [cfg["placeholders"]]).fetchone()[0]
+        if present > kept:
+            p["copy_rows"] = present - kept
+
+
+def mark_near_unique(table, share):
+    """Flag key-family columns whose distinct values are at least `share` of their non-null values."""
+    if share is None:
+        return
+    for p in table["columns"].values():
+        non_null = p["rows"] - p["nulls"]
+        if key_family(p) and non_null > 0 and p["distinct"] >= share * non_null:
+            p["near_unique"] = True
 
 
 def quantile_emd(counts):
@@ -279,8 +380,9 @@ def containment(con, schema, tables, cfg):
     def values(table, col, fam):
         c = q(col)
         e = f"TRY_CAST({c} AS BIGINT)" if fam == "int" else f"trim(CAST({c} AS VARCHAR))"
+        zero = f" AND {e} IS DISTINCT FROM 0" if fam == "int" and cfg.get("zero_missing") else ""
         return (f"SELECT DISTINCT {e} AS x FROM {q(schema)}.{q(table)} "
-                f"WHERE {c} IS NOT NULL AND NOT list_contains(?, CAST({c} AS VARCHAR))")
+                f"WHERE {c} IS NOT NULL AND NOT list_contains(?, CAST({c} AS VARCHAR)){zero}")
 
     out = []
     for tb, cb, pb in targets:
@@ -336,8 +438,9 @@ def partial_overlaps(con, schema, tables, cfg=DEFAULTS):
     def values(table, col, fam):
         c = q(col)
         e = f"TRY_CAST({c} AS BIGINT)" if fam == "int" else f"trim(CAST({c} AS VARCHAR))"
+        zero = f" AND {e} IS DISTINCT FROM 0" if fam == "int" and cfg.get("zero_missing") else ""
         rows = con.execute(f"SELECT DISTINCT {e} FROM {q(schema)}.{q(table)} "
-                           f"WHERE {c} IS NOT NULL AND NOT list_contains(?, CAST({c} AS VARCHAR))", [cfg["placeholders"]])
+                           f"WHERE {c} IS NOT NULL AND NOT list_contains(?, CAST({c} AS VARCHAR)){zero}", [cfg["placeholders"]])
         return {r[0] for r in rows.fetchall() if r[0] is not None}
 
     cols = {(t, c): values(t, c, p["family"]) for t, tp in tables.items() for c, p in tp["columns"].items()
@@ -368,6 +471,12 @@ def profile_database(con, schema, tables, cfg=DEFAULTS, db_id=None, log=print):
             "columns": {c["name"]: profile_column(con, schema, table, c, cfg) for c in cols},
             "sample_rows": sample_rows(con, schema, table, cfg["sample_rows"], cfg["seed"]),
         }
+        if cfg.get("dedup_rows"):
+            mark_copy_rows(con, schema, table, out[table], cfg)
+        mark_near_unique(out[table], cfg.get("near_unique_min"))
+        mark_e_eligible(out[table], cfg.get("missing_cap"))
+        if cfg.get("missing_fallback", True):
+            mark_fallback_key(out[table])
     pairs = containment(con, schema, out, cfg)
     n_cols = sum(len(t["columns"]) for t in out.values())
     log(f"  profile {db_id or schema}: {len(out)} tables, {n_cols} columns, {len(pairs)} containment pairs, "
@@ -384,10 +493,12 @@ def main():
     ap.add_argument("--databases", nargs="*", help="only these db_ids")
     ap.add_argument("--seed", type=int, default=DEFAULTS["seed"])
     ap.add_argument("--force", action="store_true", help="re-profile databases that already have a file")
+    ap.add_argument("--missing-cap", type=lambda t: None if t.lower() in ("none", "off") else float(t),
+                    default=DEFAULTS["missing_cap"], help="max missing share e for a key-like column (default 0.5; 'none' = no cap)")
     ap.add_argument("--overlaps", action="store_true", help="write out/overlaps from the existing profiles and stop")
     args = ap.parse_args()
 
-    cfg = {**DEFAULTS, "seed": args.seed}
+    cfg = {**DEFAULTS, "seed": args.seed, "missing_cap": args.missing_cap}
     inp = ROOT / (args.inp or f"out/filtered/{args.dataset}")
     out_dir = ROOT / (args.out or f"out/profiles/{args.dataset}")
     out_dir.mkdir(parents=True, exist_ok=True)

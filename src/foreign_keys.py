@@ -117,22 +117,43 @@ DEFAULTS = {
     "orphan_penalty": 0.7,
     "incompatible_penalty": 0.5,
     "fan_out": [1.0, 0.85, 0.75, 0.65],   # psi for 1, 2, 3, 4+ kept targets
-    "min_source_distinct": 2,
+    "min_source_distinct": None,      # prefilter off (null_check); 2 = the old "fewer than 2 distinct" rule
     "long_text_len": 64,
     "never_source_roles": ["boolean", "free_text", "float"],
     "self_refs": False,
-    "pk_source_max_density": 0.5,     # G8 spares primary keys this sparse (int only); None: G8 absolute
+    "pk_source_max_density": None,    # G8 absolute (null_check); 0.5 spares sparse int primary keys
     "min_range_span": None,           # G9, int pairs; None: off (the soft distribution term replaced it)
     "dist_no_accept_below": 0.3,      # d below this: final score capped at accept + delta - 1; None: no cap
     "g4_ratio": None,                 # G4 off: source rows < ratio * target rows ...
     "g4_multiplier": None,            # ... multiplies the score by this
     "repair_isolated": 0,             # partner tables per isolated table; 0: off
+    "containment_adaptive": None,     # set (a floor, e.g. 0.5): containment into an int target is divided by
+                                      # the target's density max(density, floor), so a parent with missing rows
+                                      # (gaps in its id range) is not gated by G6 or the orphan penalty
+    "adaptive_max_density": 1.0,      # adapt only targets whose density is below this (gappy id ranges)
+    "adaptive_by": "density",         # how a parent's surviving share is estimated: "density" (int ids only),
+                                      # "children" (median containment of the columns pointing at it, any type),
+                                      # "both" (density where it applies, children otherwise)
+    "adaptive_min_children": 2,       # "children": a parent needs pairs from this many source tables
+    "adaptive_max_survival": 0.9,     # "children": adapt only parents whose estimated survival is below this
+    "adaptive_gate_only": False,      # True: the rescaled containment only decides G6; score and orphan use the raw one
+    "g1": False,                      # G1 off (null_check): targets rejected by 2a may still be targets;
+                                      # "blacklist": block only name-blacklisted targets (dates, text), not sparse ones
     "keys_run": "frozen",
+    "paper_weights": False,           # True: DBAutoDoc's score, 40 v + 20 s + 15 r + 15 k + 10 nu, no distribution
+                                      # term (names off: the 20 name points go to v, 60 v)   [Paper, Report]
 }
+
+# the pipeline's default rule set (sweep variant "hybrid"): strict accepts into a key target, the rest to the LLM band.
+# DEFAULTS stays the plain rule set so the sweep's other variants are unchanged; the CLI applies this unless --preset plain
+HYBRID = {"hybrid": True, "containment_adaptive": 0.5, "adaptive_by": "children", "repair_isolated": 2, "g1": "blacklist"}
 
 # points out of 100; overlap = containment, distribution = where the source's values sit in the target's range
 W_NAMED = {"overlap": 25, "distribution": 15, "name": 20, "cardinality": 15, "target_key": 15, "nulls": 10}
 W_NO_NAMES = {"overlap": 40, "distribution": 20, "name": 0, "cardinality": 15, "target_key": 15, "nulls": 10}
+
+W_PAPER = {"overlap": 40, "distribution": 0, "name": 20, "cardinality": 15, "target_key": 15, "nulls": 10}
+W_PAPER_NO_NAMES = {"overlap": 60, "distribution": 0, "name": 0, "cardinality": 15, "target_key": 15, "nulls": 10}
 
 ORDER = {"accepted": 0, "band": 1, "rejected_score": 2, "rejected_gate": 3}
 
@@ -177,7 +198,10 @@ def fan_out_factor(n, cfg):
 
 
 def weights(cfg, use_names, adaptive):
-    w = dict(cfg.get("weights") or (W_NAMED if use_names else W_NO_NAMES))
+    if cfg.get("paper_weights"):
+        w = dict(W_PAPER if use_names else W_PAPER_NO_NAMES)
+    else:
+        w = dict(cfg.get("weights") or (W_NAMED if use_names else W_NO_NAMES))
     if adaptive:
         w["overlap"] += w["target_key"]
         w["target_key"] = 0
@@ -210,18 +234,19 @@ def gate(pair, profile, keys, cfg, use_names):
     if keys["tables"][st]["primary_key"] == sc and not sparse_key(a, cfg):
         return "G8: the source is its table's dense primary key"
     rejected = keys["tables"][tt]["columns"][tc].get("rejected")
-    if rejected:
+    if rejected and (cfg["g1"] is True or (cfg["g1"] == "blacklist" and rejected.startswith("blacklist"))):
         return f"G1: target not eligible ({rejected})"
     if use_names and tc.lower() == "rowguid":
         return "G3: rowguid target"
     if a["role"] in cfg["never_source_roles"]:
         return f"prefilter: source role {a['role']}"
-    if a["distinct"] < cfg["min_source_distinct"]:
+    if cfg["min_source_distinct"] is not None and a["distinct"] < cfg["min_source_distinct"]:
         return "prefilter: fewer than 2 distinct values"
     if (a.get("text") or {}).get("avg_len", 0) > cfg["long_text_len"]:
         return f"prefilter: average length over {cfg['long_text_len']}"
-    if pair["containment"] < cfg["containment_min"]:
-        return f"G6: containment {pair['containment']:.3f} < {cfg['containment_min']}"
+    v = pair.get("containment_gate", pair["containment"])
+    if v < cfg["containment_min"]:
+        return f"G6: containment {v:.3f} < {cfg['containment_min']}"
     span = range_span(a, b) if cfg["min_range_span"] is not None else None
     if span is not None and span < cfg["min_range_span"]:
         return f"G9: source range spans {span:.3f} of the target's < {cfg['min_range_span']}"
@@ -376,10 +401,91 @@ def repair_records(graph, profile, keys, overlaps, cfg, use_names):
     return records
 
 
+def survival(profile, cfg):
+    """{target: estimated share of the parent's rows that survived} from the columns pointing at it: a truncated
+    parent lowers every child's containment by about the same share, so the median over children estimates it.
+    Only parents with pairs from at least adaptive_min_children source tables."""
+    by = defaultdict(dict)
+    for p in profile.get("containment", []):
+        st, tt = p["source"][0], tuple(p["target"])
+        if st != tt[0]:
+            by[tt][st] = max(by[tt].get(st, 0.0), p["containment"])    # best column per source table
+    out = {}
+    for t, v in by.items():
+        if len(v) >= cfg["adaptive_min_children"]:
+            xs = sorted(v.values())
+            out[t] = (xs[(len(xs) - 1) // 2] + xs[len(xs) // 2]) / 2
+    return out
+
+
+def adapt_containment(pair, profile, cfg, surv=None):
+    """Containment expected from a true FK into a parent missing rows is about the share of the parent that
+    survived: rescale by it, capped at 1, floored at containment_adaptive. adaptive_by picks the estimate: the
+    parent's id density (int targets with density below adaptive_max_density), the median containment of its
+    children (survival(), below adaptive_max_survival), or both (density first). adaptive_gate_only: the rescaled
+    value only decides G6."""
+    (tt, tc) = pair["target"]
+    est = None
+    if cfg.get("adaptive_by", "density") in ("density", "both"):
+        dens = ((profile["tables"][tt]["columns"][tc].get("numeric") or {}).get("density"))
+        if dens is not None and dens < cfg.get("adaptive_max_density", 1.0):
+            est = dens
+    if est is None and cfg.get("adaptive_by") in ("children", "both"):
+        s = (surv or {}).get((tt, tc))
+        if s is not None and s < cfg.get("adaptive_max_survival", 0.9):
+            est = s
+    if est is None:
+        return pair
+    v = min(1.0, pair["containment"] / max(est, cfg["containment_adaptive"]))
+    if cfg.get("adaptive_gate_only"):
+        return {**pair, "containment_gate": v}
+    return {**pair, "containment_raw": pair["containment"], "containment": v}
+
+
+# hybrid: the strict gates of the first pipeline (G1 on, 2-distinct prefilter, raw containment)
+STRICT = {"g1": True, "min_source_distinct": 2, "containment_adaptive": None}
+
+
+def score_hybrid(profile, keys, cfg, overlaps=()):
+    """Strict precision, sparse recall: a join is accepted only when the strict gates accept it and its target is
+    the target table's Stage 2a key; every other join that either the strict or the sparse (cfg) run keeps goes to
+    the band, so Stage 3's LLM decides it instead of the statistics."""
+    base = {**cfg, "hybrid": False}
+    strict = score_database(profile, keys, {**base, **STRICT}, overlaps)
+    sparse = score_database(profile, keys, base, overlaps)
+    pair = lambda r: (r["source"]["table"], r["source"]["column"], r["target"]["table"], r["target"]["column"])
+    merged = {pair(r): r for r in sparse["candidates"]}
+    for r in strict["candidates"]:
+        k = pair(r)
+        if r["decision"] == "accepted" and r.get("target_is_pk"):
+            merged[k] = {**r, "origin": "strict"}
+        elif r["decision"] in ("accepted", "band") or merged.get(k, {}).get("decision") in ("accepted", "band"):
+            best = max((x for x in (r, merged.get(k)) if x and "score" in x), key=lambda x: x["score"], default=r)
+            merged[k] = {**best, "decision": "band",
+                         "origin": "strict" if r["decision"] in ("accepted", "band") else "sparse"}
+        elif k not in merged:
+            merged[k] = r
+    for k, r in merged.items():   # sparse-only accepts never pass straight through
+        if r["decision"] == "accepted" and r.get("origin") != "strict":
+            merged[k] = {**r, "decision": "band", "origin": "sparse"}
+    records = sorted(merged.values(), key=lambda r: (ORDER[r["decision"]], -r.get("score", 0), *pair(r)))
+    counts = defaultdict(int)
+    for r in records:
+        counts[r["decision"]] += 1
+    return {**sparse, "config": {**sparse["config"], "hybrid": True, "strict": STRICT}, "counts": dict(counts),
+            "candidates": records,
+            "graphs": {"direct": assemble(records, {"accepted"}, cfg), "stats": assemble(records, {"accepted", "band"}, cfg)}}
+
+
 def score_database(profile, keys, cfg=DEFAULTS, overlaps=()):
+    if cfg.get("hybrid"):
+        return score_hybrid(profile, keys, cfg, overlaps)
     use_names = keys["use_names"]
     records, passed = [], []
+    surv = survival(profile, cfg) if cfg.get("adaptive_by") in ("children", "both") else None
     for pair in profile.get("containment", []):
+        if cfg.get("containment_adaptive") is not None:
+            pair = adapt_containment(pair, profile, cfg, surv)
         reason = gate(pair, profile, keys, cfg, use_names)
         rec = make_record(pair, profile, keys, use_names)
         if reason:
@@ -448,17 +554,22 @@ def add_args(ap):
                     help="G9 hard gate, off by default: integer source range / target range at least this (e.g. 0.1)")
     ap.add_argument("--g4-ratio", type=float, help="G4 on: source rows < ratio x target rows ...")
     ap.add_argument("--g4-multiplier", type=float, help="... multiplies the score by this (needs --g4-ratio)")
-    ap.add_argument("--repair-isolated", type=int, default=DEFAULTS["repair_isolated"],
+    ap.add_argument("--preset", choices=("hybrid", "plain"), default="hybrid",
+                    help="hybrid (default): the HYBRID rule set on top of DEFAULTS; plain: DEFAULTS only")
+    ap.add_argument("--repair-isolated", type=int, default=None,
                     help="band records from out/overlaps for tables left without a join, up to this many partners each")
     ap.add_argument("--reprofile", action="store_true", help="recompute Stage 1 profiles")
 
 
 def config_from(args):
-    return {**DEFAULTS, "accept": args.accept, "delta": args.delta, "containment_min": args.containment_min,
+    base = {**DEFAULTS, **(HYBRID if getattr(args, "preset", "plain") == "hybrid" else {})}
+    if args.repair_isolated is not None:
+        base["repair_isolated"] = args.repair_isolated
+    return {**base, "accept": args.accept, "delta": args.delta, "containment_min": args.containment_min,
             "max_targets": args.max_targets, "self_refs": args.self_refs, "keys_run": args.keys_run,
-            "pk_source_max_density": None if args.pk_source_max_density < 0 else args.pk_source_max_density,
+            "pk_source_max_density": None if args.pk_source_max_density is None or args.pk_source_max_density < 0 else args.pk_source_max_density,
             "min_range_span": None if args.min_range_span is None or args.min_range_span < 0 else args.min_range_span,
-            "dist_no_accept_below": args.dist_no_accept_below, "repair_isolated": args.repair_isolated,
+            "dist_no_accept_below": args.dist_no_accept_below,
             "g4_ratio": args.g4_ratio, "g4_multiplier": args.g4_multiplier}
 
 
@@ -479,7 +590,11 @@ def main():
                      f"--run {args.keys_run} first")
         overlaps = []
         if cfg["repair_isolated"]:
-            overlaps = json.loads((ROOT / "out" / "overlaps" / args.dataset / f"{db['db_id']}.json").read_text())
+            ov_path = ROOT / "out" / "overlaps" / args.dataset / f"{db['db_id']}.json"
+            if not ov_path.exists():
+                sys.exit(f"{ov_path.relative_to(ROOT)} is missing; run src/profile_columns.py --dataset {args.dataset} "
+                         f"--overlaps first (or --repair-isolated 0)")
+            overlaps = json.loads(ov_path.read_text())
         joins = score_database(load_profile(args.dataset, db, args.reprofile), json.loads(keys_path.read_text()), cfg,
                                overlaps)
         c = joins["counts"]

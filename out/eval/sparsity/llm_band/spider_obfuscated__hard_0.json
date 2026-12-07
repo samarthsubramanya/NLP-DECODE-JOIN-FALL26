@@ -1,0 +1,845 @@
+{
+ "summary": {
+  "dataset": "spider_obfuscated",
+  "mode": "hard",
+  "rate": 0,
+  "gold": 57,
+  "dry": false,
+  "plain/direct": {
+   "tp": 3,
+   "predicted": 44,
+   "gold": 57,
+   "precision": 0.0682,
+   "recall": 0.0526,
+   "f1": 0.0594
+  },
+  "plain/stats": {
+   "tp": 4,
+   "predicted": 54,
+   "gold": 57,
+   "precision": 0.0741,
+   "recall": 0.0702,
+   "f1": 0.0721
+  },
+  "plain/llm": {
+   "tp": 4,
+   "predicted": 46,
+   "gold": 57,
+   "precision": 0.087,
+   "recall": 0.0702,
+   "f1": 0.0777
+  },
+  "repair/direct": {
+   "tp": 3,
+   "predicted": 44,
+   "gold": 57,
+   "precision": 0.0682,
+   "recall": 0.0526,
+   "f1": 0.0594
+  },
+  "repair/stats": {
+   "tp": 8,
+   "predicted": 59,
+   "gold": 57,
+   "precision": 0.1356,
+   "recall": 0.1404,
+   "f1": 0.1379
+  },
+  "repair/llm": {
+   "tp": 8,
+   "predicted": 51,
+   "gold": 57,
+   "precision": 0.1569,
+   "recall": 0.1404,
+   "f1": 0.1481
+  },
+  "verdicts": {
+   "plain": {
+    "accept": 2,
+    "reject": 3,
+    "abstain": 5
+   },
+   "repair": {
+    "accept": 7,
+    "reject": 3,
+    "abstain": 5
+   }
+  },
+  "band_gold": {
+   "plain": {
+    "gold": 1,
+    "band": 10
+   },
+   "repair": {
+    "gold": 5,
+    "band": 15
+   }
+  }
+ },
+ "per_db": [
+  {
+   "db": "battle_death",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "car_1",
+   "gold": 5,
+   "plain": {
+    "band": 3,
+    "verdicts": {
+     "accept": 0,
+     "reject": 3,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     3
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 3,
+    "verdicts": {
+     "accept": 0,
+     "reject": 3,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     3
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "concert_singer",
+   "gold": 3,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     3
+    ],
+    "stats": [
+     0,
+     3
+    ],
+    "llm": [
+     0,
+     3
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     3
+    ],
+    "stats": [
+     0,
+     3
+    ],
+    "llm": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "db": "course_teach",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "cre_Doc_Template_Mgt",
+   "gold": 3,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "dog_kennels",
+   "gold": 5,
+   "plain": {
+    "band": 3,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 2
+    },
+    "direct": [
+     0,
+     6
+    ],
+    "stats": [
+     0,
+     9
+    ],
+    "llm": [
+     0,
+     7
+    ]
+   },
+   "repair": {
+    "band": 3,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 2
+    },
+    "direct": [
+     0,
+     6
+    ],
+    "stats": [
+     0,
+     9
+    ],
+    "llm": [
+     0,
+     7
+    ]
+   }
+  },
+  {
+   "db": "employee_hire_evaluation",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "flight_2",
+   "gold": 3,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     1,
+     1
+    ],
+    "llm": [
+     1,
+     1
+    ]
+   }
+  },
+  {
+   "db": "museum_visit",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     1,
+     3
+    ],
+    "stats": [
+     1,
+     3
+    ],
+    "llm": [
+     1,
+     3
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     1,
+     3
+    ],
+    "stats": [
+     1,
+     3
+    ],
+    "llm": [
+     1,
+     3
+    ]
+   }
+  },
+  {
+   "db": "network_1",
+   "gold": 4,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "orchestra",
+   "gold": 2,
+   "plain": {
+    "band": 3,
+    "verdicts": {
+     "accept": 0,
+     "reject": 0,
+     "abstain": 3
+    },
+    "direct": [
+     0,
+     2
+    ],
+    "stats": [
+     0,
+     5
+    ],
+    "llm": [
+     0,
+     2
+    ]
+   },
+   "repair": {
+    "band": 3,
+    "verdicts": {
+     "accept": 0,
+     "reject": 0,
+     "abstain": 3
+    },
+    "direct": [
+     0,
+     2
+    ],
+    "stats": [
+     0,
+     5
+    ],
+    "llm": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "db": "pets_1",
+   "gold": 2,
+   "plain": {
+    "band": 1,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     1,
+     1
+    ],
+    "stats": [
+     2,
+     2
+    ],
+    "llm": [
+     2,
+     2
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     1,
+     1
+    ],
+    "stats": [
+     2,
+     2
+    ],
+    "llm": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "db": "poker_player",
+   "gold": 1,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "real_estate_properties",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "singer",
+   "gold": 1,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "student_transcripts_tracking",
+   "gold": 9,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     21
+    ],
+    "stats": [
+     0,
+     21
+    ],
+    "llm": [
+     0,
+     21
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     21
+    ],
+    "stats": [
+     0,
+     21
+    ],
+    "llm": [
+     0,
+     21
+    ]
+   }
+  },
+  {
+   "db": "tvshow",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     1
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "voter_1",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     1,
+     2
+    ],
+    "stats": [
+     1,
+     2
+    ],
+    "llm": [
+     1,
+     2
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     1,
+     2
+    ],
+    "stats": [
+     1,
+     2
+    ],
+    "llm": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "db": "world_1",
+   "gold": 3,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 3,
+    "verdicts": {
+     "accept": 3,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     3,
+     3
+    ],
+    "llm": [
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "db": "wta_1",
+   "gold": 2,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  }
+ ]
+}

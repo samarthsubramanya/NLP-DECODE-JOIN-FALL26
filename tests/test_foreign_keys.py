@@ -68,11 +68,12 @@ def test_g8_primary_key_is_never_a_source():
 
 
 def test_g8_spares_a_sparse_integer_key_unless_absolute():
-    """A subclass table reusing its parent's key: scattered values (density 0.01) pass G8; numbered 1..n do not."""
+    """A subclass table reusing its parent's key: scattered values (density 0.01) pass G8; numbered 1..n do not.
+    null_check makes G8 absolute by default, so the exception is tested with it switched back on."""
     for density, gated in ((0.01, False), (0.5, False), (0.9, True)):
         profile, keys = shop([pair(("orders", "order_id"), ("customers", "customer_id"), source_unique=True)])
         profile["tables"]["orders"]["columns"]["order_id"]["numeric"] = {"density": density}
-        r = one(run(profile, keys), ("orders", "order_id"), ("customers", "customer_id"))
+        r = one(run(profile, keys, pk_source_max_density=0.5), ("orders", "order_id"), ("customers", "customer_id"))
         assert (r["decision"] == "rejected_gate" and r["reason"].startswith("G8")) == gated, density
     profile["tables"]["orders"]["columns"]["order_id"]["numeric"] = {"density": 0.01}
     r = one(run(profile, keys, pk_source_max_density=None), ("orders", "order_id"), ("customers", "customer_id"))
@@ -83,8 +84,10 @@ def test_g1_target_rejected_by_2a_is_gated_out():
     profile, keys = shop([pair(("customers", "region_id"), ("orders", "customer_id"))])
     profile["tables"]["customers"]["columns"]["region_id"] = col("region_id", position=1)
     keys["tables"]["customers"]["columns"]["region_id"] = {"score": 10.0}
-    r = one(run(profile, keys), ("customers", "region_id"), ("orders", "customer_id"))
+    r = one(run(profile, keys, g1=True), ("customers", "region_id"), ("orders", "customer_id"))
     assert r["decision"] == "rejected_gate" and r["reason"].startswith("G1")
+    r = one(run(profile, keys), ("customers", "region_id"), ("orders", "customer_id"))   # null_check: G1 off
+    assert not r.get("reason", "").startswith("G1")
 
 
 def test_same_table_excluded_unless_self_refs():
@@ -108,7 +111,9 @@ def test_prefilters():
     assert "role boolean" in one(run(profile, keys), ("orders", "customer_id"), ("customers", "customer_id"))["reason"]
     profile, keys = shop()
     profile["tables"]["orders"]["columns"]["customer_id"]["distinct"] = 1
-    assert "fewer than 2" in one(run(profile, keys), ("orders", "customer_id"), ("customers", "customer_id"))["reason"]
+    assert "fewer than 2" in one(run(profile, keys, min_source_distinct=2), ("orders", "customer_id"),
+                                 ("customers", "customer_id"))["reason"]
+    assert one(run(profile, keys), ("orders", "customer_id"), ("customers", "customer_id"))["decision"] != "rejected_gate"
     profile, keys = shop()
     profile["tables"]["orders"]["columns"]["customer_id"]["text"] = {"avg_len": 80}
     assert "average length" in one(run(profile, keys), ("orders", "customer_id"), ("customers", "customer_id"))["reason"]
@@ -313,3 +318,26 @@ def test_repair_adds_band_records_for_isolated_tables_only():
     (r,) = out["candidates"]                                                            # dense ints left out
     assert r["decision"] == "band" and r["partial_overlap"] and r["source"]["table"] == "two"
     assert r["containment"] == 0.25 and len(out["graphs"]["stats"]) == 1 and not out["graphs"]["direct"]
+
+
+def test_key_like_follows_the_e_rule():
+    """One rule for nulls: key family, a non-missing value, e <= 0.5 (default cap), unique among non-missing values."""
+    from profile_columns import key_like
+    def c(name, nulls, distinct, rows=10, position=0, role="int"):
+        return col(name, position=position, nulls=nulls, distinct=distinct, rows=rows, role=role)
+    t = table(10, a=c("a", 1, 9), b=c("b", 2, 7, position=1), e=c("e", 5, 5, position=2),
+              f=c("f", 0, 3, position=3, role="date"), g=c("g", 10, 0, position=4), h=c("h", 0, 10, position=5),
+              i=c("i", 6, 4, position=6))
+    ok = {n for n, p in t["columns"].items() if key_like(p)}
+    assert ok == {"a", "e", "h"}      # b repeats a value among non-nulls, i has e = 0.6, f is a date, g is all null
+
+
+def test_cli_default_is_the_sweeps_hybrid_variant():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "evals"))
+    import sparsity_sweep as sw
+    ap = argparse.ArgumentParser()
+    fk.add_args(ap)
+    cli = fk.config_from(ap.parse_args(["--dataset", "x"]))
+    hybrid = next(v for v in sw.VARIANTS if v[0] == "hybrid")
+    assert cli == {**fk.DEFAULTS, "keys_run": cli["keys_run"], **hybrid[3]}
+    assert fk.config_from(ap.parse_args(["--dataset", "x", "--preset", "plain"])) == {**fk.DEFAULTS, "keys_run": cli["keys_run"]}

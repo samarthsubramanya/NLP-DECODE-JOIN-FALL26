@@ -1,0 +1,52 @@
+01_materialize: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/01_materialize.log)
+01_materialize: complete in 0.0s
+01b_observe_gold: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/01b_observe_gold.log)
+01b_observe_gold: complete in 87.9s
+02_profile: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/02_profile.log)
+02_profile: complete in 342.76s
+03_primary_keys: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/03_primary_keys.log)
+03_primary_keys: complete in 0.55s
+04_foreign_keys: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/04_foreign_keys.log)
+04_foreign_keys: complete in 0.69s
+06_export_stats: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/06_export_stats.log)
+06_export_stats: complete in 0.15s
+07_combine: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/07_combine.log)
+07_combine: complete in 0.1s
+08_retrieve_score: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/08_retrieve_score.log)
+Traceback (most recent call last):
+  File "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/evals/run_sparse_pipeline.py", line 164, in stage
+    with (work / 'logs' / f'{name}.log').open('a') as log:
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/nlp/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/anaconda3/envs/nlp/bin/python', 'evals/retrieve_sparse_gold.py', '--gold', '/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_filtered/beaver_stripped', '--graph', '/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/graph.json', '--conditions', '/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/gold_condition', '--encoder', 'minilm', '--method', 'merged', '--out', '/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/results/minilm_merged.jsonl']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/evals/run_sparse_pipeline.py", line 255, in <module>
+    
+  File "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/evals/run_sparse_pipeline.py", line 251, in main
+    args = ap.parse_args()
+    ^^^^^^^^^
+  File "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/evals/run_sparse_pipeline.py", line 222, in run
+    
+    
+  File "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/evals/run_sparse_pipeline.py", line 168, in stage
+    except Exception as error:
+        ^^^^^^
+object address  : 0x10bc8d940
+object refcount : 2
+object type     : 0x102f58680
+object type name: OSError
+object repr     : 
+01_materialize: already complete
+01b_observe_gold: already complete
+02_profile: already complete
+03_primary_keys: already complete
+04_foreign_keys: already complete
+06_export_stats: already complete
+07_combine: already complete
+08_retrieve_score: starting (log: /Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/logs/08_retrieve_score.log)
+08_retrieve_score: complete in 163.92s
+{"scores": "/Users/ushnesha/NextDrive/Documents/Academic/sem_3/NLP/Project/NLP-DECODE-JOIN-FALL26/out/sparse_runs/beaver_nl_matrix_s0/beaver_stripped/clean_0_s0/results/minilm_merged.scores.json", "summary": {"questions": 6068, "join_questions": 6068, "scores": {"5": {"table_recall": 0.38438059139278635, "all_tables": 0.06624917600527357, "required_join_recall": 0.13430105475673834, "all_required_joins": 0.0786179268903355, "tables_and_joins": 0.0786179268903355}, "15": {"table_recall": 0.7394140220359726, "all_tables": 0.3553065260382334, "required_join_recall": 0.44009148643600227, "all_required_joins": 0.26489734601902853, "tables_and_joins": 0.26489734601902853}}, "join_evaluable_questions": 1997}}

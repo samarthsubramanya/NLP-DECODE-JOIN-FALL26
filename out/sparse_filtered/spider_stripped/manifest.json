@@ -1,0 +1,3521 @@
+{
+  "format": "portable_sparse_nl_v1",
+  "dataset": "spider_stripped",
+  "benchmark": "spider",
+  "duckdb_version": "1.5.6",
+  "questions": 353,
+  "rejected": 681,
+  "rejection_reasons": {
+    "fewer_than_two_tables": 575,
+    "clean_bind_error": 106
+  },
+  "join_evaluable_questions": 231,
+  "semantic_review_flagged_questions": 60,
+  "selection": "original NL; at least two resolved base tables; SQL qualifies and binds on documented data; no sparse-answer filtering",
+  "semantics": "inherits original benchmark SQL; completeness flags require domain review before making stronger NL semantic claims",
+  "conditions": "generated separately from any actual corresponding sparse database; rates and seeds are unrestricted",
+  "databases": [
+    {
+      "db_id": "battle_death",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_204ec4d915250ee80bbf",
+      "source_columns": [
+        [
+          "death",
+          "caused_by_ship_id"
+        ],
+        [
+          "ship",
+          "lost_in_battle"
+        ]
+      ],
+      "target_columns": [
+        [
+          "battle",
+          "id"
+        ],
+        [
+          "ship",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "car_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_fe225aecc7c068ae5925",
+      "source_columns": [
+        [
+          "car_makers",
+          "Country"
+        ],
+        [
+          "car_names",
+          "MakeId"
+        ],
+        [
+          "car_names",
+          "Model"
+        ],
+        [
+          "countries",
+          "Continent"
+        ],
+        [
+          "model_list",
+          "Maker"
+        ]
+      ],
+      "target_columns": [
+        [
+          "car_makers",
+          "Id"
+        ],
+        [
+          "cars_data",
+          "Id"
+        ],
+        [
+          "continents",
+          "ContId"
+        ],
+        [
+          "countries",
+          "CountryId"
+        ],
+        [
+          "model_list",
+          "Model"
+        ]
+      ]
+    },
+    {
+      "db_id": "concert_singer",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_1907b3e05fb3afd4b2a4",
+      "source_columns": [
+        [
+          "concert",
+          "Stadium_ID"
+        ],
+        [
+          "singer_in_concert",
+          "Singer_ID"
+        ],
+        [
+          "singer_in_concert",
+          "concert_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "concert",
+          "concert_ID"
+        ],
+        [
+          "singer",
+          "Singer_ID"
+        ],
+        [
+          "stadium",
+          "Stadium_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "course_teach",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_6d40e53c43a0c2068eb8",
+      "source_columns": [
+        [
+          "course_arrange",
+          "Course_ID"
+        ],
+        [
+          "course_arrange",
+          "Teacher_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "course",
+          "Course_ID"
+        ],
+        [
+          "teacher",
+          "Teacher_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "cre_Doc_Template_Mgt",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_f855584fa0dc933f44bf",
+      "source_columns": [
+        [
+          "Documents",
+          "Template_ID"
+        ],
+        [
+          "Paragraphs",
+          "Document_ID"
+        ],
+        [
+          "Templates",
+          "Template_Type_Code"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Documents",
+          "Document_ID"
+        ],
+        [
+          "Ref_Template_Types",
+          "Template_Type_Code"
+        ],
+        [
+          "Templates",
+          "Template_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "dog_kennels",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_98f78f8fb1ea2b5e33df",
+      "source_columns": [
+        [
+          "Dogs",
+          "breed_code"
+        ],
+        [
+          "Dogs",
+          "owner_id"
+        ],
+        [
+          "Dogs",
+          "size_code"
+        ],
+        [
+          "Treatments",
+          "dog_id"
+        ],
+        [
+          "Treatments",
+          "professional_id"
+        ],
+        [
+          "Treatments",
+          "treatment_type_code"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Breeds",
+          "breed_code"
+        ],
+        [
+          "Dogs",
+          "dog_id"
+        ],
+        [
+          "Owners",
+          "owner_id"
+        ],
+        [
+          "Professionals",
+          "professional_id"
+        ],
+        [
+          "Sizes",
+          "size_code"
+        ],
+        [
+          "Treatment_Types",
+          "treatment_type_code"
+        ]
+      ]
+    },
+    {
+      "db_id": "employee_hire_evaluation",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_a744d0b433a7fc5de1b9",
+      "source_columns": [
+        [
+          "evaluation",
+          "Employee_ID"
+        ],
+        [
+          "hiring",
+          "Employee_ID"
+        ],
+        [
+          "hiring",
+          "Shop_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "employee",
+          "Employee_ID"
+        ],
+        [
+          "shop",
+          "Shop_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "flight_2",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_629f9fdbc2c5915fcf36",
+      "source_columns": [
+        [
+          "flights",
+          "DestAirport"
+        ],
+        [
+          "flights",
+          "SourceAirport"
+        ]
+      ],
+      "target_columns": [
+        [
+          "airports",
+          "AirportCode"
+        ]
+      ]
+    },
+    {
+      "db_id": "museum_visit",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_78fd939c664bef2525a9",
+      "source_columns": [
+        [
+          "visit",
+          "Museum_ID"
+        ],
+        [
+          "visit",
+          "visitor_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "museum",
+          "Museum_ID"
+        ],
+        [
+          "visitor",
+          "ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "network_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_a232bf775e41b9eacb5a",
+      "source_columns": [
+        [
+          "Friend",
+          "friend_id"
+        ],
+        [
+          "Friend",
+          "student_id"
+        ],
+        [
+          "Likes",
+          "liked_id"
+        ],
+        [
+          "Likes",
+          "student_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Highschooler",
+          "ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "orchestra",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_313b2fae18b167432d81",
+      "source_columns": [
+        [
+          "conductor",
+          "Conductor_ID"
+        ],
+        [
+          "performance",
+          "Orchestra_ID"
+        ],
+        [
+          "show",
+          "Performance_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "orchestra",
+          "Conductor_ID"
+        ],
+        [
+          "orchestra",
+          "Orchestra_ID"
+        ],
+        [
+          "performance",
+          "Performance_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "pets_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_5f1d255046b57c01ffab",
+      "source_columns": [
+        [
+          "Has_Pet",
+          "PetID"
+        ],
+        [
+          "Has_Pet",
+          "StuID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Pets",
+          "PetID"
+        ],
+        [
+          "Student",
+          "StuID"
+        ]
+      ]
+    },
+    {
+      "db_id": "poker_player",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_3193f478bd5c888afd7d",
+      "source_columns": [
+        [
+          "poker_player",
+          "People_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "people",
+          "People_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "real_estate_properties",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_6a0e3f7535ef75c7bb7e",
+      "source_columns": [
+        [
+          "Other_Available_Features",
+          "feature_type_code"
+        ],
+        [
+          "Other_Property_Features",
+          "feature_id"
+        ],
+        [
+          "Other_Property_Features",
+          "property_id"
+        ],
+        [
+          "Properties",
+          "property_type_code"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Other_Available_Features",
+          "feature_id"
+        ],
+        [
+          "Properties",
+          "property_id"
+        ],
+        [
+          "Ref_Feature_Types",
+          "feature_type_code"
+        ],
+        [
+          "Ref_Property_Types",
+          "property_type_code"
+        ]
+      ]
+    },
+    {
+      "db_id": "singer",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_801eb48e9ceb7493ef6e",
+      "source_columns": [
+        [
+          "song",
+          "Singer_ID"
+        ]
+      ],
+      "target_columns": [
+        [
+          "singer",
+          "Singer_ID"
+        ]
+      ]
+    },
+    {
+      "db_id": "student_transcripts_tracking",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_6ec120376f2ca138ece5",
+      "source_columns": [
+        [
+          "Degree_Programs",
+          "department_id"
+        ],
+        [
+          "Sections",
+          "course_id"
+        ],
+        [
+          "Student_Enrolment",
+          "degree_program_id"
+        ],
+        [
+          "Student_Enrolment",
+          "semester_id"
+        ],
+        [
+          "Student_Enrolment",
+          "student_id"
+        ],
+        [
+          "Student_Enrolment_Courses",
+          "course_id"
+        ],
+        [
+          "Student_Enrolment_Courses",
+          "student_enrolment_id"
+        ],
+        [
+          "Students",
+          "current_address_id"
+        ],
+        [
+          "Students",
+          "permanent_address_id"
+        ],
+        [
+          "Transcript_Contents",
+          "student_course_id"
+        ],
+        [
+          "Transcript_Contents",
+          "transcript_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "Addresses",
+          "address_id"
+        ],
+        [
+          "Courses",
+          "course_id"
+        ],
+        [
+          "Degree_Programs",
+          "degree_program_id"
+        ],
+        [
+          "Departments",
+          "department_id"
+        ],
+        [
+          "Semesters",
+          "semester_id"
+        ],
+        [
+          "Student_Enrolment",
+          "student_enrolment_id"
+        ],
+        [
+          "Student_Enrolment_Courses",
+          "student_course_id"
+        ],
+        [
+          "Students",
+          "student_id"
+        ],
+        [
+          "Transcripts",
+          "transcript_id"
+        ]
+      ]
+    },
+    {
+      "db_id": "tvshow",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_4e1a70f97b99653ccba7",
+      "source_columns": [
+        [
+          "Cartoon",
+          "Channel"
+        ],
+        [
+          "TV_series",
+          "Channel"
+        ]
+      ],
+      "target_columns": [
+        [
+          "TV_Channel",
+          "id"
+        ]
+      ]
+    },
+    {
+      "db_id": "voter_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_68bc0c1d4077f4bfd598",
+      "source_columns": [
+        [
+          "AREA_CODE_STATE",
+          "state"
+        ],
+        [
+          "VOTES",
+          "contestant_number"
+        ]
+      ],
+      "target_columns": [
+        [
+          "CONTESTANTS",
+          "contestant_number"
+        ],
+        [
+          "VOTES",
+          "state"
+        ]
+      ]
+    },
+    {
+      "db_id": "world_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_d9f27f70b36dba1ffced",
+      "source_columns": [
+        [
+          "city",
+          "CountryCode"
+        ],
+        [
+          "countrylanguage",
+          "CountryCode"
+        ]
+      ],
+      "target_columns": [
+        [
+          "country",
+          "Code"
+        ]
+      ]
+    },
+    {
+      "db_id": "wta_1",
+      "source": "/Users/ushnesha/.cache/huggingface/hub/datasets--SuhxsReddy--decode-join-duckdb/snapshots/ff3ca828e5d160ed6a4d7e5bc90cd9d3ee2ee708/decode_join.duckdb",
+      "source_bytes": 4196151296,
+      "schema": "spider_b268efe35bce00110340",
+      "source_columns": [
+        [
+          "matches",
+          "loser_id"
+        ],
+        [
+          "matches",
+          "winner_id"
+        ],
+        [
+          "rankings",
+          "player_id"
+        ]
+      ],
+      "target_columns": [
+        [
+          "players",
+          "player_id"
+        ]
+      ]
+    }
+  ],
+  "schema": {
+    "battle_death": {
+      "battle": {
+        "id": {
+          "table": "battle",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "battle",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "date": {
+          "table": "battle",
+          "column": "date",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "bulgarian_commander": {
+          "table": "battle",
+          "column": "bulgarian_commander",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "latin_commander": {
+          "table": "battle",
+          "column": "latin_commander",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "result": {
+          "table": "battle",
+          "column": "result",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      },
+      "death": {
+        "caused_by_ship_id": {
+          "table": "death",
+          "column": "caused_by_ship_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "id": {
+          "table": "death",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "note": {
+          "table": "death",
+          "column": "note",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "killed": {
+          "table": "death",
+          "column": "killed",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "injured": {
+          "table": "death",
+          "column": "injured",
+          "type": "BIGINT",
+          "position": 5
+        }
+      },
+      "ship": {
+        "lost_in_battle": {
+          "table": "ship",
+          "column": "lost_in_battle",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "id": {
+          "table": "ship",
+          "column": "id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "name": {
+          "table": "ship",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "tonnage": {
+          "table": "ship",
+          "column": "tonnage",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "ship_type": {
+          "table": "ship",
+          "column": "ship_type",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "location": {
+          "table": "ship",
+          "column": "location",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "disposition_of_ship": {
+          "table": "ship",
+          "column": "disposition_of_ship",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      }
+    },
+    "car_1": {
+      "car_makers": {
+        "id": {
+          "table": "car_makers",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "maker": {
+          "table": "car_makers",
+          "column": "Maker",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "fullname": {
+          "table": "car_makers",
+          "column": "FullName",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "country": {
+          "table": "car_makers",
+          "column": "Country",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "car_names": {
+        "makeid": {
+          "table": "car_names",
+          "column": "MakeId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "model": {
+          "table": "car_names",
+          "column": "Model",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "make": {
+          "table": "car_names",
+          "column": "Make",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "cars_data": {
+        "id": {
+          "table": "cars_data",
+          "column": "Id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "mpg": {
+          "table": "cars_data",
+          "column": "MPG",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "cylinders": {
+          "table": "cars_data",
+          "column": "Cylinders",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "edispl": {
+          "table": "cars_data",
+          "column": "Edispl",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "horsepower": {
+          "table": "cars_data",
+          "column": "Horsepower",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "weight": {
+          "table": "cars_data",
+          "column": "Weight",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "accelerate": {
+          "table": "cars_data",
+          "column": "Accelerate",
+          "type": "DOUBLE",
+          "position": 7
+        },
+        "year": {
+          "table": "cars_data",
+          "column": "Year",
+          "type": "BIGINT",
+          "position": 8
+        }
+      },
+      "continents": {
+        "contid": {
+          "table": "continents",
+          "column": "ContId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "continent": {
+          "table": "continents",
+          "column": "Continent",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "countries": {
+        "countryid": {
+          "table": "countries",
+          "column": "CountryId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "countryname": {
+          "table": "countries",
+          "column": "CountryName",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "continent": {
+          "table": "countries",
+          "column": "Continent",
+          "type": "BIGINT",
+          "position": 3
+        }
+      },
+      "model_list": {
+        "modelid": {
+          "table": "model_list",
+          "column": "ModelId",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "maker": {
+          "table": "model_list",
+          "column": "Maker",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "model": {
+          "table": "model_list",
+          "column": "Model",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      }
+    },
+    "concert_singer": {
+      "concert": {
+        "concert_id": {
+          "table": "concert",
+          "column": "concert_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "concert_name": {
+          "table": "concert",
+          "column": "concert_Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "theme": {
+          "table": "concert",
+          "column": "Theme",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "stadium_id": {
+          "table": "concert",
+          "column": "Stadium_ID",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "year": {
+          "table": "concert",
+          "column": "Year",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "singer": {
+        "singer_id": {
+          "table": "singer",
+          "column": "Singer_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "singer",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "country": {
+          "table": "singer",
+          "column": "Country",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "song_name": {
+          "table": "singer",
+          "column": "Song_Name",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "song_release_year": {
+          "table": "singer",
+          "column": "Song_release_year",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "age": {
+          "table": "singer",
+          "column": "Age",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "is_male": {
+          "table": "singer",
+          "column": "Is_male",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "singer_in_concert": {
+        "concert_id": {
+          "table": "singer_in_concert",
+          "column": "concert_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "singer_id": {
+          "table": "singer_in_concert",
+          "column": "Singer_ID",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "stadium": {
+        "stadium_id": {
+          "table": "stadium",
+          "column": "Stadium_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "location": {
+          "table": "stadium",
+          "column": "Location",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "name": {
+          "table": "stadium",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "capacity": {
+          "table": "stadium",
+          "column": "Capacity",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "highest": {
+          "table": "stadium",
+          "column": "Highest",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "lowest": {
+          "table": "stadium",
+          "column": "Lowest",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "average": {
+          "table": "stadium",
+          "column": "Average",
+          "type": "BIGINT",
+          "position": 7
+        }
+      }
+    },
+    "course_teach": {
+      "course": {
+        "course_id": {
+          "table": "course",
+          "column": "Course_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "staring_date": {
+          "table": "course",
+          "column": "Staring_Date",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "course": {
+          "table": "course",
+          "column": "Course",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "course_arrange": {
+        "course_id": {
+          "table": "course_arrange",
+          "column": "Course_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "teacher_id": {
+          "table": "course_arrange",
+          "column": "Teacher_ID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "grade": {
+          "table": "course_arrange",
+          "column": "Grade",
+          "type": "BIGINT",
+          "position": 3
+        }
+      },
+      "teacher": {
+        "teacher_id": {
+          "table": "teacher",
+          "column": "Teacher_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "teacher",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "age": {
+          "table": "teacher",
+          "column": "Age",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "hometown": {
+          "table": "teacher",
+          "column": "Hometown",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      }
+    },
+    "cre_Doc_Template_Mgt": {
+      "documents": {
+        "document_id": {
+          "table": "Documents",
+          "column": "Document_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "template_id": {
+          "table": "Documents",
+          "column": "Template_ID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "document_name": {
+          "table": "Documents",
+          "column": "Document_Name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "document_description": {
+          "table": "Documents",
+          "column": "Document_Description",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "other_details": {
+          "table": "Documents",
+          "column": "Other_Details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 5
+        }
+      },
+      "paragraphs": {
+        "paragraph_id": {
+          "table": "Paragraphs",
+          "column": "Paragraph_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "document_id": {
+          "table": "Paragraphs",
+          "column": "Document_ID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "paragraph_text": {
+          "table": "Paragraphs",
+          "column": "Paragraph_Text",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "other_details": {
+          "table": "Paragraphs",
+          "column": "Other_Details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 4
+        }
+      },
+      "ref_template_types": {
+        "template_type_code": {
+          "table": "Ref_Template_Types",
+          "column": "Template_Type_Code",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "template_type_description": {
+          "table": "Ref_Template_Types",
+          "column": "Template_Type_Description",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "templates": {
+        "template_id": {
+          "table": "Templates",
+          "column": "Template_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "version_number": {
+          "table": "Templates",
+          "column": "Version_Number",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "template_type_code": {
+          "table": "Templates",
+          "column": "Template_Type_Code",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "date_effective_from": {
+          "table": "Templates",
+          "column": "Date_Effective_From",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "date_effective_to": {
+          "table": "Templates",
+          "column": "Date_Effective_To",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "template_details": {
+          "table": "Templates",
+          "column": "Template_Details",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      }
+    },
+    "dog_kennels": {
+      "breeds": {
+        "breed_code": {
+          "table": "Breeds",
+          "column": "breed_code",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "breed_name": {
+          "table": "Breeds",
+          "column": "breed_name",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "charges": {
+        "charge_id": {
+          "table": "Charges",
+          "column": "charge_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "charge_type": {
+          "table": "Charges",
+          "column": "charge_type",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "charge_amount": {
+          "table": "Charges",
+          "column": "charge_amount",
+          "type": "BIGINT",
+          "position": 3
+        }
+      },
+      "dogs": {
+        "dog_id": {
+          "table": "Dogs",
+          "column": "dog_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "owner_id": {
+          "table": "Dogs",
+          "column": "owner_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "abandoned_yn": {
+          "table": "Dogs",
+          "column": "abandoned_yn",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "breed_code": {
+          "table": "Dogs",
+          "column": "breed_code",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "size_code": {
+          "table": "Dogs",
+          "column": "size_code",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "name": {
+          "table": "Dogs",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "age": {
+          "table": "Dogs",
+          "column": "age",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "date_of_birth": {
+          "table": "Dogs",
+          "column": "date_of_birth",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "gender": {
+          "table": "Dogs",
+          "column": "gender",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "weight": {
+          "table": "Dogs",
+          "column": "weight",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "date_arrived": {
+          "table": "Dogs",
+          "column": "date_arrived",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "date_adopted": {
+          "table": "Dogs",
+          "column": "date_adopted",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "date_departed": {
+          "table": "Dogs",
+          "column": "date_departed",
+          "type": "VARCHAR",
+          "position": 13
+        }
+      },
+      "owners": {
+        "owner_id": {
+          "table": "Owners",
+          "column": "owner_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "first_name": {
+          "table": "Owners",
+          "column": "first_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "last_name": {
+          "table": "Owners",
+          "column": "last_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "street": {
+          "table": "Owners",
+          "column": "street",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "city": {
+          "table": "Owners",
+          "column": "city",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "state": {
+          "table": "Owners",
+          "column": "state",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "zip_code": {
+          "table": "Owners",
+          "column": "zip_code",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "email_address": {
+          "table": "Owners",
+          "column": "email_address",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "home_phone": {
+          "table": "Owners",
+          "column": "home_phone",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "cell_number": {
+          "table": "Owners",
+          "column": "cell_number",
+          "type": "VARCHAR",
+          "position": 10
+        }
+      },
+      "professionals": {
+        "professional_id": {
+          "table": "Professionals",
+          "column": "professional_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "role_code": {
+          "table": "Professionals",
+          "column": "role_code",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "first_name": {
+          "table": "Professionals",
+          "column": "first_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "street": {
+          "table": "Professionals",
+          "column": "street",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "city": {
+          "table": "Professionals",
+          "column": "city",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "state": {
+          "table": "Professionals",
+          "column": "state",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "zip_code": {
+          "table": "Professionals",
+          "column": "zip_code",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "last_name": {
+          "table": "Professionals",
+          "column": "last_name",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "email_address": {
+          "table": "Professionals",
+          "column": "email_address",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "home_phone": {
+          "table": "Professionals",
+          "column": "home_phone",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "cell_number": {
+          "table": "Professionals",
+          "column": "cell_number",
+          "type": "VARCHAR",
+          "position": 11
+        }
+      },
+      "sizes": {
+        "size_code": {
+          "table": "Sizes",
+          "column": "size_code",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "size_description": {
+          "table": "Sizes",
+          "column": "size_description",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "treatment_types": {
+        "treatment_type_code": {
+          "table": "Treatment_Types",
+          "column": "treatment_type_code",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "treatment_type_description": {
+          "table": "Treatment_Types",
+          "column": "treatment_type_description",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "treatments": {
+        "treatment_id": {
+          "table": "Treatments",
+          "column": "treatment_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "dog_id": {
+          "table": "Treatments",
+          "column": "dog_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "professional_id": {
+          "table": "Treatments",
+          "column": "professional_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "treatment_type_code": {
+          "table": "Treatments",
+          "column": "treatment_type_code",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "date_of_treatment": {
+          "table": "Treatments",
+          "column": "date_of_treatment",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "cost_of_treatment": {
+          "table": "Treatments",
+          "column": "cost_of_treatment",
+          "type": "BIGINT",
+          "position": 6
+        }
+      }
+    },
+    "employee_hire_evaluation": {
+      "employee": {
+        "employee_id": {
+          "table": "employee",
+          "column": "Employee_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "employee",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "age": {
+          "table": "employee",
+          "column": "Age",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "city": {
+          "table": "employee",
+          "column": "City",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "evaluation": {
+        "employee_id": {
+          "table": "evaluation",
+          "column": "Employee_ID",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "year_awarded": {
+          "table": "evaluation",
+          "column": "Year_awarded",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "bonus": {
+          "table": "evaluation",
+          "column": "Bonus",
+          "type": "DOUBLE",
+          "position": 3
+        }
+      },
+      "hiring": {
+        "shop_id": {
+          "table": "hiring",
+          "column": "Shop_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "employee_id": {
+          "table": "hiring",
+          "column": "Employee_ID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "start_from": {
+          "table": "hiring",
+          "column": "Start_from",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "is_full_time": {
+          "table": "hiring",
+          "column": "Is_full_time",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "shop": {
+        "shop_id": {
+          "table": "shop",
+          "column": "Shop_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "shop",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "location": {
+          "table": "shop",
+          "column": "Location",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "district": {
+          "table": "shop",
+          "column": "District",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "number_products": {
+          "table": "shop",
+          "column": "Number_products",
+          "type": "BIGINT",
+          "position": 5
+        },
+        "manager_name": {
+          "table": "shop",
+          "column": "Manager_name",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      }
+    },
+    "flight_2": {
+      "airlines": {
+        "uid": {
+          "table": "airlines",
+          "column": "uid",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "airline": {
+          "table": "airlines",
+          "column": "Airline",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "abbreviation": {
+          "table": "airlines",
+          "column": "Abbreviation",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "country": {
+          "table": "airlines",
+          "column": "Country",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "airports": {
+        "city": {
+          "table": "airports",
+          "column": "City",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "airportcode": {
+          "table": "airports",
+          "column": "AirportCode",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "airportname": {
+          "table": "airports",
+          "column": "AirportName",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "country": {
+          "table": "airports",
+          "column": "Country",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "countryabbrev": {
+          "table": "airports",
+          "column": "CountryAbbrev",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "flights": {
+        "airline": {
+          "table": "flights",
+          "column": "Airline",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "flightno": {
+          "table": "flights",
+          "column": "FlightNo",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "sourceairport": {
+          "table": "flights",
+          "column": "SourceAirport",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "destairport": {
+          "table": "flights",
+          "column": "DestAirport",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      }
+    },
+    "museum_visit": {
+      "museum": {
+        "museum_id": {
+          "table": "museum",
+          "column": "Museum_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "museum",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "num_of_staff": {
+          "table": "museum",
+          "column": "Num_of_Staff",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "open_year": {
+          "table": "museum",
+          "column": "Open_Year",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "visit": {
+        "museum_id": {
+          "table": "visit",
+          "column": "Museum_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "visitor_id": {
+          "table": "visit",
+          "column": "visitor_ID",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "num_of_ticket": {
+          "table": "visit",
+          "column": "Num_of_Ticket",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "total_spent": {
+          "table": "visit",
+          "column": "Total_spent",
+          "type": "DOUBLE",
+          "position": 4
+        }
+      },
+      "visitor": {
+        "id": {
+          "table": "visitor",
+          "column": "ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "visitor",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "level_of_membership": {
+          "table": "visitor",
+          "column": "Level_of_membership",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "age": {
+          "table": "visitor",
+          "column": "Age",
+          "type": "BIGINT",
+          "position": 4
+        }
+      }
+    },
+    "network_1": {
+      "friend": {
+        "student_id": {
+          "table": "Friend",
+          "column": "student_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "friend_id": {
+          "table": "Friend",
+          "column": "friend_id",
+          "type": "BIGINT",
+          "position": 2
+        }
+      },
+      "highschooler": {
+        "id": {
+          "table": "Highschooler",
+          "column": "ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "Highschooler",
+          "column": "name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "grade": {
+          "table": "Highschooler",
+          "column": "grade",
+          "type": "BIGINT",
+          "position": 3
+        }
+      },
+      "likes": {
+        "student_id": {
+          "table": "Likes",
+          "column": "student_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "liked_id": {
+          "table": "Likes",
+          "column": "liked_id",
+          "type": "BIGINT",
+          "position": 2
+        }
+      }
+    },
+    "orchestra": {
+      "conductor": {
+        "conductor_id": {
+          "table": "conductor",
+          "column": "Conductor_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "conductor",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "age": {
+          "table": "conductor",
+          "column": "Age",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "nationality": {
+          "table": "conductor",
+          "column": "Nationality",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "year_of_work": {
+          "table": "conductor",
+          "column": "Year_of_Work",
+          "type": "BIGINT",
+          "position": 5
+        }
+      },
+      "orchestra": {
+        "orchestra_id": {
+          "table": "orchestra",
+          "column": "Orchestra_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "orchestra": {
+          "table": "orchestra",
+          "column": "Orchestra",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "conductor_id": {
+          "table": "orchestra",
+          "column": "Conductor_ID",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "record_company": {
+          "table": "orchestra",
+          "column": "Record_Company",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "year_of_founded": {
+          "table": "orchestra",
+          "column": "Year_of_Founded",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "major_record_format": {
+          "table": "orchestra",
+          "column": "Major_Record_Format",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      },
+      "performance": {
+        "performance_id": {
+          "table": "performance",
+          "column": "Performance_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "orchestra_id": {
+          "table": "performance",
+          "column": "Orchestra_ID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "type": {
+          "table": "performance",
+          "column": "Type",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "date": {
+          "table": "performance",
+          "column": "Date",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "official_ratings_(millions)": {
+          "table": "performance",
+          "column": "Official_ratings_(millions)",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "weekly_rank": {
+          "table": "performance",
+          "column": "Weekly_rank",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "share": {
+          "table": "performance",
+          "column": "Share",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "show": {
+        "show_id": {
+          "table": "show",
+          "column": "Show_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "performance_id": {
+          "table": "show",
+          "column": "Performance_ID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "if_first_show": {
+          "table": "show",
+          "column": "If_first_show",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "result": {
+          "table": "show",
+          "column": "Result",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "attendance": {
+          "table": "show",
+          "column": "Attendance",
+          "type": "DOUBLE",
+          "position": 5
+        }
+      }
+    },
+    "pets_1": {
+      "has_pet": {
+        "stuid": {
+          "table": "Has_Pet",
+          "column": "StuID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "petid": {
+          "table": "Has_Pet",
+          "column": "PetID",
+          "type": "BIGINT",
+          "position": 2
+        }
+      },
+      "pets": {
+        "petid": {
+          "table": "Pets",
+          "column": "PetID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "pettype": {
+          "table": "Pets",
+          "column": "PetType",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "pet_age": {
+          "table": "Pets",
+          "column": "pet_age",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "weight": {
+          "table": "Pets",
+          "column": "weight",
+          "type": "DOUBLE",
+          "position": 4
+        }
+      },
+      "student": {
+        "stuid": {
+          "table": "Student",
+          "column": "StuID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "lname": {
+          "table": "Student",
+          "column": "LName",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "fname": {
+          "table": "Student",
+          "column": "Fname",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "age": {
+          "table": "Student",
+          "column": "Age",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "sex": {
+          "table": "Student",
+          "column": "Sex",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "major": {
+          "table": "Student",
+          "column": "Major",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "advisor": {
+          "table": "Student",
+          "column": "Advisor",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "city_code": {
+          "table": "Student",
+          "column": "city_code",
+          "type": "VARCHAR",
+          "position": 8
+        }
+      }
+    },
+    "poker_player": {
+      "people": {
+        "people_id": {
+          "table": "people",
+          "column": "People_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "nationality": {
+          "table": "people",
+          "column": "Nationality",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "name": {
+          "table": "people",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "birth_date": {
+          "table": "people",
+          "column": "Birth_Date",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "height": {
+          "table": "people",
+          "column": "Height",
+          "type": "DOUBLE",
+          "position": 5
+        }
+      },
+      "poker_player": {
+        "poker_player_id": {
+          "table": "poker_player",
+          "column": "Poker_Player_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "people_id": {
+          "table": "poker_player",
+          "column": "People_ID",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "final_table_made": {
+          "table": "poker_player",
+          "column": "Final_Table_Made",
+          "type": "DOUBLE",
+          "position": 3
+        },
+        "best_finish": {
+          "table": "poker_player",
+          "column": "Best_Finish",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "money_rank": {
+          "table": "poker_player",
+          "column": "Money_Rank",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "earnings": {
+          "table": "poker_player",
+          "column": "Earnings",
+          "type": "DOUBLE",
+          "position": 6
+        }
+      }
+    },
+    "real_estate_properties": {
+      "other_available_features": {
+        "feature_id": {
+          "table": "Other_Available_Features",
+          "column": "feature_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "feature_type_code": {
+          "table": "Other_Available_Features",
+          "column": "feature_type_code",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "feature_name": {
+          "table": "Other_Available_Features",
+          "column": "feature_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "feature_description": {
+          "table": "Other_Available_Features",
+          "column": "feature_description",
+          "type": "VARCHAR",
+          "position": 4
+        }
+      },
+      "other_property_features": {
+        "property_id": {
+          "table": "Other_Property_Features",
+          "column": "property_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "feature_id": {
+          "table": "Other_Property_Features",
+          "column": "feature_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "property_feature_description": {
+          "table": "Other_Property_Features",
+          "column": "property_feature_description",
+          "type": "VARCHAR",
+          "position": 3
+        }
+      },
+      "properties": {
+        "property_id": {
+          "table": "Properties",
+          "column": "property_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "property_type_code": {
+          "table": "Properties",
+          "column": "property_type_code",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "date_on_market": {
+          "table": "Properties",
+          "column": "date_on_market",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "date_sold": {
+          "table": "Properties",
+          "column": "date_sold",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "property_name": {
+          "table": "Properties",
+          "column": "property_name",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "property_address": {
+          "table": "Properties",
+          "column": "property_address",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "room_count": {
+          "table": "Properties",
+          "column": "room_count",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "vendor_requested_price": {
+          "table": "Properties",
+          "column": "vendor_requested_price",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 8
+        },
+        "buyer_offered_price": {
+          "table": "Properties",
+          "column": "buyer_offered_price",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 9
+        },
+        "agreed_selling_price": {
+          "table": "Properties",
+          "column": "agreed_selling_price",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 10
+        },
+        "apt_feature_1": {
+          "table": "Properties",
+          "column": "apt_feature_1",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "apt_feature_2": {
+          "table": "Properties",
+          "column": "apt_feature_2",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "apt_feature_3": {
+          "table": "Properties",
+          "column": "apt_feature_3",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 13
+        },
+        "fld_feature_1": {
+          "table": "Properties",
+          "column": "fld_feature_1",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 14
+        },
+        "fld_feature_2": {
+          "table": "Properties",
+          "column": "fld_feature_2",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 15
+        },
+        "fld_feature_3": {
+          "table": "Properties",
+          "column": "fld_feature_3",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 16
+        },
+        "hse_feature_1": {
+          "table": "Properties",
+          "column": "hse_feature_1",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 17
+        },
+        "hse_feature_2": {
+          "table": "Properties",
+          "column": "hse_feature_2",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 18
+        },
+        "hse_feature_3": {
+          "table": "Properties",
+          "column": "hse_feature_3",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 19
+        },
+        "oth_feature_1": {
+          "table": "Properties",
+          "column": "oth_feature_1",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 20
+        },
+        "oth_feature_2": {
+          "table": "Properties",
+          "column": "oth_feature_2",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 21
+        },
+        "oth_feature_3": {
+          "table": "Properties",
+          "column": "oth_feature_3",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 22
+        },
+        "shp_feature_1": {
+          "table": "Properties",
+          "column": "shp_feature_1",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 23
+        },
+        "shp_feature_2": {
+          "table": "Properties",
+          "column": "shp_feature_2",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 24
+        },
+        "shp_feature_3": {
+          "table": "Properties",
+          "column": "shp_feature_3",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 25
+        },
+        "other_property_details": {
+          "table": "Properties",
+          "column": "other_property_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 26
+        }
+      },
+      "ref_feature_types": {
+        "feature_type_code": {
+          "table": "Ref_Feature_Types",
+          "column": "feature_type_code",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "feature_type_name": {
+          "table": "Ref_Feature_Types",
+          "column": "feature_type_name",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "ref_property_types": {
+        "property_type_code": {
+          "table": "Ref_Property_Types",
+          "column": "property_type_code",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "property_type_description": {
+          "table": "Ref_Property_Types",
+          "column": "property_type_description",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      }
+    },
+    "singer": {
+      "singer": {
+        "singer_id": {
+          "table": "singer",
+          "column": "Singer_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "singer",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "birth_year": {
+          "table": "singer",
+          "column": "Birth_Year",
+          "type": "DOUBLE",
+          "position": 3
+        },
+        "net_worth_millions": {
+          "table": "singer",
+          "column": "Net_Worth_Millions",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "citizenship": {
+          "table": "singer",
+          "column": "Citizenship",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      },
+      "song": {
+        "song_id": {
+          "table": "song",
+          "column": "Song_ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "title": {
+          "table": "song",
+          "column": "Title",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "singer_id": {
+          "table": "song",
+          "column": "Singer_ID",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "sales": {
+          "table": "song",
+          "column": "Sales",
+          "type": "DOUBLE",
+          "position": 4
+        },
+        "highest_position": {
+          "table": "song",
+          "column": "Highest_Position",
+          "type": "DOUBLE",
+          "position": 5
+        }
+      }
+    },
+    "student_transcripts_tracking": {
+      "addresses": {
+        "address_id": {
+          "table": "Addresses",
+          "column": "address_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "line_1": {
+          "table": "Addresses",
+          "column": "line_1",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "line_2": {
+          "table": "Addresses",
+          "column": "line_2",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "line_3": {
+          "table": "Addresses",
+          "column": "line_3",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 4
+        },
+        "city": {
+          "table": "Addresses",
+          "column": "city",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "zip_postcode": {
+          "table": "Addresses",
+          "column": "zip_postcode",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "state_province_county": {
+          "table": "Addresses",
+          "column": "state_province_county",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "country": {
+          "table": "Addresses",
+          "column": "country",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "other_address_details": {
+          "table": "Addresses",
+          "column": "other_address_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 9
+        }
+      },
+      "courses": {
+        "course_id": {
+          "table": "Courses",
+          "column": "course_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "course_name": {
+          "table": "Courses",
+          "column": "course_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "course_description": {
+          "table": "Courses",
+          "column": "course_description",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "other_details": {
+          "table": "Courses",
+          "column": "other_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 4
+        }
+      },
+      "degree_programs": {
+        "degree_program_id": {
+          "table": "Degree_Programs",
+          "column": "degree_program_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "department_id": {
+          "table": "Degree_Programs",
+          "column": "department_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "degree_summary_name": {
+          "table": "Degree_Programs",
+          "column": "degree_summary_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "degree_summary_description": {
+          "table": "Degree_Programs",
+          "column": "degree_summary_description",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "other_details": {
+          "table": "Degree_Programs",
+          "column": "other_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 5
+        }
+      },
+      "departments": {
+        "department_id": {
+          "table": "Departments",
+          "column": "department_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "department_name": {
+          "table": "Departments",
+          "column": "department_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "department_description": {
+          "table": "Departments",
+          "column": "department_description",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "other_details": {
+          "table": "Departments",
+          "column": "other_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 4
+        }
+      },
+      "sections": {
+        "section_id": {
+          "table": "Sections",
+          "column": "section_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "course_id": {
+          "table": "Sections",
+          "column": "course_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "section_name": {
+          "table": "Sections",
+          "column": "section_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "section_description": {
+          "table": "Sections",
+          "column": "section_description",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "other_details": {
+          "table": "Sections",
+          "column": "other_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 5
+        }
+      },
+      "semesters": {
+        "semester_id": {
+          "table": "Semesters",
+          "column": "semester_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "semester_name": {
+          "table": "Semesters",
+          "column": "semester_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "semester_description": {
+          "table": "Semesters",
+          "column": "semester_description",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "other_details": {
+          "table": "Semesters",
+          "column": "other_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 4
+        }
+      },
+      "student_enrolment": {
+        "student_enrolment_id": {
+          "table": "Student_Enrolment",
+          "column": "student_enrolment_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "degree_program_id": {
+          "table": "Student_Enrolment",
+          "column": "degree_program_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "semester_id": {
+          "table": "Student_Enrolment",
+          "column": "semester_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "student_id": {
+          "table": "Student_Enrolment",
+          "column": "student_id",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "other_details": {
+          "table": "Student_Enrolment",
+          "column": "other_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 5
+        }
+      },
+      "student_enrolment_courses": {
+        "student_course_id": {
+          "table": "Student_Enrolment_Courses",
+          "column": "student_course_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "course_id": {
+          "table": "Student_Enrolment_Courses",
+          "column": "course_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "student_enrolment_id": {
+          "table": "Student_Enrolment_Courses",
+          "column": "student_enrolment_id",
+          "type": "BIGINT",
+          "position": 3
+        }
+      },
+      "students": {
+        "student_id": {
+          "table": "Students",
+          "column": "student_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "current_address_id": {
+          "table": "Students",
+          "column": "current_address_id",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "permanent_address_id": {
+          "table": "Students",
+          "column": "permanent_address_id",
+          "type": "BIGINT",
+          "position": 3
+        },
+        "first_name": {
+          "table": "Students",
+          "column": "first_name",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "middle_name": {
+          "table": "Students",
+          "column": "middle_name",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "last_name": {
+          "table": "Students",
+          "column": "last_name",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "cell_mobile_number": {
+          "table": "Students",
+          "column": "cell_mobile_number",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "email_address": {
+          "table": "Students",
+          "column": "email_address",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "ssn": {
+          "table": "Students",
+          "column": "ssn",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "date_first_registered": {
+          "table": "Students",
+          "column": "date_first_registered",
+          "type": "VARCHAR",
+          "position": 10
+        },
+        "date_left": {
+          "table": "Students",
+          "column": "date_left",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "other_student_details": {
+          "table": "Students",
+          "column": "other_student_details",
+          "type": "VARCHAR",
+          "position": 12
+        }
+      },
+      "transcript_contents": {
+        "student_course_id": {
+          "table": "Transcript_Contents",
+          "column": "student_course_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "transcript_id": {
+          "table": "Transcript_Contents",
+          "column": "transcript_id",
+          "type": "BIGINT",
+          "position": 2
+        }
+      },
+      "transcripts": {
+        "transcript_id": {
+          "table": "Transcripts",
+          "column": "transcript_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "transcript_date": {
+          "table": "Transcripts",
+          "column": "transcript_date",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "other_details": {
+          "table": "Transcripts",
+          "column": "other_details",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 3
+        }
+      }
+    },
+    "tvshow": {
+      "cartoon": {
+        "id": {
+          "table": "Cartoon",
+          "column": "id",
+          "type": "DOUBLE",
+          "position": 1
+        },
+        "title": {
+          "table": "Cartoon",
+          "column": "Title",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "directed_by": {
+          "table": "Cartoon",
+          "column": "Directed_by",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "written_by": {
+          "table": "Cartoon",
+          "column": "Written_by",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "original_air_date": {
+          "table": "Cartoon",
+          "column": "Original_air_date",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "production_code": {
+          "table": "Cartoon",
+          "column": "Production_code",
+          "type": "DOUBLE",
+          "position": 6
+        },
+        "channel": {
+          "table": "Cartoon",
+          "column": "Channel",
+          "type": "VARCHAR",
+          "position": 7
+        }
+      },
+      "tv_channel": {
+        "id": {
+          "table": "TV_Channel",
+          "column": "id",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "series_name": {
+          "table": "TV_Channel",
+          "column": "series_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "country": {
+          "table": "TV_Channel",
+          "column": "Country",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "language": {
+          "table": "TV_Channel",
+          "column": "Language",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "content": {
+          "table": "TV_Channel",
+          "column": "Content",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "pixel_aspect_ratio_par": {
+          "table": "TV_Channel",
+          "column": "Pixel_aspect_ratio_PAR",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "hight_definition_tv": {
+          "table": "TV_Channel",
+          "column": "Hight_definition_TV",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "pay_per_view_ppv": {
+          "table": "TV_Channel",
+          "column": "Pay_per_view_PPV",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "package_option": {
+          "table": "TV_Channel",
+          "column": "Package_Option",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      },
+      "tv_series": {
+        "id": {
+          "table": "TV_series",
+          "column": "id",
+          "type": "DOUBLE",
+          "position": 1
+        },
+        "episode": {
+          "table": "TV_series",
+          "column": "Episode",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "air_date": {
+          "table": "TV_series",
+          "column": "Air_Date",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "rating": {
+          "table": "TV_series",
+          "column": "Rating",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "share": {
+          "table": "TV_series",
+          "column": "Share",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "18_49_rating_share": {
+          "table": "TV_series",
+          "column": "18_49_Rating_Share",
+          "type": "VARCHAR",
+          "position": 6
+        },
+        "viewers_m": {
+          "table": "TV_series",
+          "column": "Viewers_m",
+          "type": "VARCHAR",
+          "position": 7
+        },
+        "weekly_rank": {
+          "table": "TV_series",
+          "column": "Weekly_Rank",
+          "type": "DOUBLE",
+          "position": 8
+        },
+        "channel": {
+          "table": "TV_series",
+          "column": "Channel",
+          "type": "VARCHAR",
+          "position": 9
+        }
+      }
+    },
+    "voter_1": {
+      "area_code_state": {
+        "area_code": {
+          "table": "AREA_CODE_STATE",
+          "column": "area_code",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "state": {
+          "table": "AREA_CODE_STATE",
+          "column": "state",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "contestants": {
+        "contestant_number": {
+          "table": "CONTESTANTS",
+          "column": "contestant_number",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "contestant_name": {
+          "table": "CONTESTANTS",
+          "column": "contestant_name",
+          "type": "VARCHAR",
+          "position": 2
+        }
+      },
+      "votes": {
+        "vote_id": {
+          "table": "VOTES",
+          "column": "vote_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "phone_number": {
+          "table": "VOTES",
+          "column": "phone_number",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "state": {
+          "table": "VOTES",
+          "column": "state",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "contestant_number": {
+          "table": "VOTES",
+          "column": "contestant_number",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "created": {
+          "table": "VOTES",
+          "column": "created",
+          "type": "VARCHAR",
+          "position": 5
+        }
+      }
+    },
+    "world_1": {
+      "city": {
+        "id": {
+          "table": "city",
+          "column": "ID",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "name": {
+          "table": "city",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "countrycode": {
+          "table": "city",
+          "column": "CountryCode",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "district": {
+          "table": "city",
+          "column": "District",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "population": {
+          "table": "city",
+          "column": "Population",
+          "type": "BIGINT",
+          "position": 5
+        }
+      },
+      "country": {
+        "code": {
+          "table": "country",
+          "column": "Code",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "name": {
+          "table": "country",
+          "column": "Name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "continent": {
+          "table": "country",
+          "column": "Continent",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "region": {
+          "table": "country",
+          "column": "Region",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "surfacearea": {
+          "table": "country",
+          "column": "SurfaceArea",
+          "type": "DOUBLE",
+          "position": 5
+        },
+        "indepyear": {
+          "table": "country",
+          "column": "IndepYear",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "population": {
+          "table": "country",
+          "column": "Population",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "lifeexpectancy": {
+          "table": "country",
+          "column": "LifeExpectancy",
+          "type": "DOUBLE",
+          "position": 8
+        },
+        "gnp": {
+          "table": "country",
+          "column": "GNP",
+          "type": "DOUBLE",
+          "position": 9
+        },
+        "gnpold": {
+          "table": "country",
+          "column": "GNPOld",
+          "type": "DOUBLE",
+          "position": 10
+        },
+        "localname": {
+          "table": "country",
+          "column": "LocalName",
+          "type": "VARCHAR",
+          "position": 11
+        },
+        "governmentform": {
+          "table": "country",
+          "column": "GovernmentForm",
+          "type": "VARCHAR",
+          "position": 12
+        },
+        "headofstate": {
+          "table": "country",
+          "column": "HeadOfState",
+          "type": "VARCHAR",
+          "position": 13
+        },
+        "capital": {
+          "table": "country",
+          "column": "Capital",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "code2": {
+          "table": "country",
+          "column": "Code2",
+          "type": "VARCHAR",
+          "position": 15
+        }
+      },
+      "countrylanguage": {
+        "countrycode": {
+          "table": "countrylanguage",
+          "column": "CountryCode",
+          "type": "VARCHAR",
+          "position": 1
+        },
+        "language": {
+          "table": "countrylanguage",
+          "column": "Language",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "isofficial": {
+          "table": "countrylanguage",
+          "column": "IsOfficial",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "percentage": {
+          "table": "countrylanguage",
+          "column": "Percentage",
+          "type": "DOUBLE",
+          "position": 4
+        }
+      }
+    },
+    "wta_1": {
+      "matches": {
+        "best_of": {
+          "table": "matches",
+          "column": "best_of",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "draw_size": {
+          "table": "matches",
+          "column": "draw_size",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "loser_age": {
+          "table": "matches",
+          "column": "loser_age",
+          "type": "DOUBLE",
+          "position": 3
+        },
+        "loser_entry": {
+          "table": "matches",
+          "column": "loser_entry",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "loser_hand": {
+          "table": "matches",
+          "column": "loser_hand",
+          "type": "VARCHAR",
+          "position": 5
+        },
+        "loser_ht": {
+          "table": "matches",
+          "column": "loser_ht",
+          "type": "BIGINT",
+          "position": 6
+        },
+        "loser_id": {
+          "table": "matches",
+          "column": "loser_id",
+          "type": "BIGINT",
+          "position": 7
+        },
+        "loser_ioc": {
+          "table": "matches",
+          "column": "loser_ioc",
+          "type": "VARCHAR",
+          "position": 8
+        },
+        "loser_name": {
+          "table": "matches",
+          "column": "loser_name",
+          "type": "VARCHAR",
+          "position": 9
+        },
+        "loser_rank": {
+          "table": "matches",
+          "column": "loser_rank",
+          "type": "BIGINT",
+          "position": 10
+        },
+        "loser_rank_points": {
+          "table": "matches",
+          "column": "loser_rank_points",
+          "type": "BIGINT",
+          "position": 11
+        },
+        "loser_seed": {
+          "table": "matches",
+          "column": "loser_seed",
+          "type": "BIGINT",
+          "position": 12
+        },
+        "match_num": {
+          "table": "matches",
+          "column": "match_num",
+          "type": "BIGINT",
+          "position": 13
+        },
+        "minutes": {
+          "table": "matches",
+          "column": "minutes",
+          "type": "BIGINT",
+          "position": 14
+        },
+        "round": {
+          "table": "matches",
+          "column": "round",
+          "type": "VARCHAR",
+          "position": 15
+        },
+        "score": {
+          "table": "matches",
+          "column": "score",
+          "type": "VARCHAR",
+          "position": 16
+        },
+        "surface": {
+          "table": "matches",
+          "column": "surface",
+          "type": "VARCHAR",
+          "position": 17
+        },
+        "tourney_date": {
+          "table": "matches",
+          "column": "tourney_date",
+          "type": "BIGINT",
+          "position": 18
+        },
+        "tourney_id": {
+          "table": "matches",
+          "column": "tourney_id",
+          "type": "VARCHAR",
+          "position": 19
+        },
+        "tourney_level": {
+          "table": "matches",
+          "column": "tourney_level",
+          "type": "VARCHAR",
+          "position": 20
+        },
+        "tourney_name": {
+          "table": "matches",
+          "column": "tourney_name",
+          "type": "VARCHAR",
+          "position": 21
+        },
+        "winner_age": {
+          "table": "matches",
+          "column": "winner_age",
+          "type": "DOUBLE",
+          "position": 22
+        },
+        "winner_entry": {
+          "table": "matches",
+          "column": "winner_entry",
+          "type": "VARCHAR",
+          "position": 23
+        },
+        "winner_hand": {
+          "table": "matches",
+          "column": "winner_hand",
+          "type": "VARCHAR",
+          "position": 24
+        },
+        "winner_ht": {
+          "table": "matches",
+          "column": "winner_ht",
+          "type": "BIGINT",
+          "position": 25
+        },
+        "winner_id": {
+          "table": "matches",
+          "column": "winner_id",
+          "type": "BIGINT",
+          "position": 26
+        },
+        "winner_ioc": {
+          "table": "matches",
+          "column": "winner_ioc",
+          "type": "VARCHAR",
+          "position": 27
+        },
+        "winner_name": {
+          "table": "matches",
+          "column": "winner_name",
+          "type": "VARCHAR",
+          "position": 28
+        },
+        "winner_rank": {
+          "table": "matches",
+          "column": "winner_rank",
+          "type": "BIGINT",
+          "position": 29
+        },
+        "winner_rank_points": {
+          "table": "matches",
+          "column": "winner_rank_points",
+          "type": "BIGINT",
+          "position": 30
+        },
+        "winner_seed": {
+          "table": "matches",
+          "column": "winner_seed",
+          "type": "BIGINT",
+          "position": 31
+        },
+        "year": {
+          "table": "matches",
+          "column": "year",
+          "type": "BIGINT",
+          "position": 32
+        }
+      },
+      "players": {
+        "player_id": {
+          "table": "players",
+          "column": "player_id",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "first_name": {
+          "table": "players",
+          "column": "first_name",
+          "type": "VARCHAR",
+          "position": 2
+        },
+        "last_name": {
+          "table": "players",
+          "column": "last_name",
+          "type": "VARCHAR",
+          "position": 3
+        },
+        "hand": {
+          "table": "players",
+          "column": "hand",
+          "type": "VARCHAR",
+          "position": 4
+        },
+        "birth_date": {
+          "table": "players",
+          "column": "birth_date",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 5
+        },
+        "country_code": {
+          "table": "players",
+          "column": "country_code",
+          "type": "VARCHAR",
+          "position": 6
+        }
+      },
+      "rankings": {
+        "ranking_date": {
+          "table": "rankings",
+          "column": "ranking_date",
+          "type": "BIGINT",
+          "position": 1
+        },
+        "ranking": {
+          "table": "rankings",
+          "column": "ranking",
+          "type": "BIGINT",
+          "position": 2
+        },
+        "player_id": {
+          "table": "rankings",
+          "column": "player_id",
+          "type": "UNION(integer_value BIGINT, real_value DOUBLE, text_value VARCHAR, blob_value BLOB)",
+          "position": 3
+        },
+        "ranking_points": {
+          "table": "rankings",
+          "column": "ranking_points",
+          "type": "BIGINT",
+          "position": 4
+        },
+        "tours": {
+          "table": "rankings",
+          "column": "tours",
+          "type": "BIGINT",
+          "position": 5
+        }
+      }
+    }
+  },
+  "limitations": [
+    "no automatic natural-language rewrites or semantic review",
+    "join metrics apply only to fully representable equality-join labels",
+    "result fingerprints are exact multisets; ordering/tolerance need separate evaluation"
+  ],
+  "questions.jsonl_sha256": "a3776ce576521f37e4a8e83ed21db42eee415c74f43390ee853a0e1c491d393d"
+}

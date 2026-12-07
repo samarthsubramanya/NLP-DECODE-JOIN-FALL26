@@ -1,0 +1,180 @@
+{
+  "status": "complete",
+  "benchmarks": {
+    "beaver": {
+      "questions_per_variant": 6068,
+      "original_nl_and_sql_preserved": true,
+      "paired_question_ids_and_text_match": true,
+      "join_evaluable_questions_per_variant": 1997,
+      "question_hashes": {
+        "beaver_stripped": "91465e9ae095783bcfcfe6632bb81964b5dd86b096c387e0e345ca6f17c0b9ce",
+        "beaver_obfuscated": "4ff72a97df6eab7099342a737cb47f417756a6a15345508e818c850d91a0067c"
+      }
+    },
+    "spider": {
+      "questions_per_variant": 353,
+      "original_nl_and_sql_preserved": true,
+      "paired_question_ids_and_text_match": true,
+      "join_evaluable_questions_per_variant": 231,
+      "question_hashes": {
+        "spider_stripped": "a3776ce576521f37e4a8e83ed21db42eee415c74f43390ee853a0e1c491d393d",
+        "spider_obfuscated": "8bc2254f90e4cb03817cf7e6e2a3b5dbff3d4ead6783545553e393d0cda9986e"
+      }
+    },
+    "bird": {
+      "questions_per_variant": 1108,
+      "original_nl_and_sql_preserved": true,
+      "paired_question_ids_and_text_match": true,
+      "join_evaluable_questions_per_variant": 1032,
+      "question_hashes": {
+        "bird_stripped": "3665889bbe487fa52ea709883d6b4a0a77b0a6d30d3b8a3c996b4835f2644493",
+        "bird_obfuscated": "24092fd838c5e574983115e61e6c43e866d015ec881077d18c5689f090217d76"
+      }
+    },
+    "kaggledbqa": {
+      "questions_per_variant": 25,
+      "original_nl_and_sql_preserved": true,
+      "paired_question_ids_and_text_match": true,
+      "join_evaluable_questions_per_variant": 25,
+      "question_hashes": {
+        "kaggledbqa_stripped": "969a4fa93e434409d4982c4c91803565fdbf61072cc9850bf81c432c0849e7d9",
+        "kaggledbqa_obfuscated": "e344d5c3c864a5d9be60b41773a414c843aedf1b144e8663f06bffd0470ea13d"
+      }
+    },
+    "fiben": {
+      "questions_per_variant": 275,
+      "original_nl_and_sql_preserved": true,
+      "paired_question_ids_and_text_match": true,
+      "join_evaluable_questions_per_variant": 128,
+      "question_hashes": {
+        "fiben_stripped": "dc2f2a7801bf7bffcebfee260b0363911eff04c6834d05d2d9cf1cc5ba6f26bd",
+        "fiben_obfuscated": "fc9aebcc1f0c718081a73b222e78cb544eeb52c701feba5bbc138af8c0f906dc"
+      }
+    }
+  },
+  "conditions": [
+    {
+      "dataset": "beaver_stripped",
+      "condition": {
+        "dataset": "beaver_stripped",
+        "mode": "clean",
+        "rate": 0.0,
+        "seed": 0
+      },
+      "questions": 6068,
+      "execution": {
+        "error": 82,
+        "ok": 5953,
+        "row_limit_exceeded": 32,
+        "timeout": 1
+      },
+      "empty_results": 30,
+      "potentially_affected": 0,
+      "changed_from_reference": 0,
+      "frozen_questions_hash_verified": true,
+      "oracle_label_scoring_roundtrip_passed": true
+    },
+    {
+      "dataset": "beaver_stripped",
+      "condition": {
+        "dataset": "beaver_stripped",
+        "mode": "fk_null",
+        "rate": 0.9,
+        "seed": 0
+      },
+      "questions": 6068,
+      "execution": {
+        "error": 69,
+        "ok": 5999
+      },
+      "empty_results": 3350,
+      "potentially_affected": 6049,
+      "changed_from_reference": 5842,
+      "frozen_questions_hash_verified": true,
+      "oracle_label_scoring_roundtrip_passed": true
+    },
+    {
+      "dataset": "beaver_obfuscated",
+      "condition": {
+        "dataset": "beaver_obfuscated",
+        "mode": "clean",
+        "rate": 0.0,
+        "seed": 0
+      },
+      "questions": 6068,
+      "execution": {
+        "error": 82,
+        "ok": 5954,
+        "row_limit_exceeded": 32
+      },
+      "empty_results": 31,
+      "potentially_affected": 0,
+      "changed_from_reference": 0,
+      "frozen_questions_hash_verified": true,
+      "oracle_label_scoring_roundtrip_passed": true
+    },
+    {
+      "dataset": "beaver_obfuscated",
+      "condition": {
+        "dataset": "beaver_obfuscated",
+        "mode": "fk_null",
+        "rate": 0.9,
+        "seed": 0
+      },
+      "questions": 6068,
+      "execution": {
+        "error": 69,
+        "ok": 5999
+      },
+      "empty_results": 3350,
+      "potentially_affected": 6049,
+      "changed_from_reference": 5842,
+      "frozen_questions_hash_verified": true,
+      "oracle_label_scoring_roundtrip_passed": true
+    },
+    {
+      "dataset": "fiben_obfuscated",
+      "condition": {
+        "dataset": "fiben_obfuscated",
+        "mode": "fk_null",
+        "rate": 0.37,
+        "seed": 999
+      },
+      "questions": 275,
+      "execution": {
+        "ok": 275
+      },
+      "empty_results": 160,
+      "potentially_affected": 275,
+      "frozen_questions_hash_verified": true,
+      "oracle_label_scoring_roundtrip_passed": true,
+      "previously_unlisted_rate_and_seed": true
+    }
+  ],
+  "paired_results": {
+    "clean_0_s0": {
+      "both_executed": 5953,
+      "exact_multiset_matches": 5752,
+      "different_fingerprints": 201,
+      "note": "Exact fingerprints can differ for floating arithmetic or nondeterministic/tied selections."
+    },
+    "fk_null_0.9_s0": {
+      "both_executed": 5999,
+      "exact_multiset_matches": 5958,
+      "different_fingerprints": 41,
+      "note": "Exact fingerprints can differ for floating arithmetic or nondeterministic/tied selections."
+    }
+  },
+  "tests_passed": 75,
+  "reference_generation_only": true,
+  "model_evaluation_run": false,
+  "total_condition_question_observations": 24547,
+  "successful_sql_references": 24180,
+  "layout": "out/sparse_filtered/<dataset>; archived diagnostics under templates/",
+  "relocation_verified": {
+    "corpora": 10,
+    "condition_question_observations": 24547,
+    "question_and_condition_bytes_preserved": true,
+    "all_active_gold_and_reference_paths_resolve": true
+  }
+}

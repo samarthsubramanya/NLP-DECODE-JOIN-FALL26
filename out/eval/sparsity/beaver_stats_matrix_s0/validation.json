@@ -1,0 +1,161 @@
+{
+  "status": "complete",
+  "cases_verified": 12,
+  "statistics_pipeline_sources_match": true,
+  "all_per_question_evaluations_reproduced": true,
+  "gold_sql_answers_verified": 648,
+  "paired_profile_checks": [
+    {
+      "mode": "clean",
+      "rate": 0,
+      "all_column_statistics_samples_and_containment_match_after_renaming": true
+    },
+    {
+      "mode": "fk_null",
+      "rate": 0.5,
+      "all_column_statistics_samples_and_containment_match_after_renaming": true
+    },
+    {
+      "mode": "fk_null",
+      "rate": 0.9,
+      "all_column_statistics_samples_and_containment_match_after_renaming": true
+    },
+    {
+      "mode": "pk_null",
+      "rate": 0.001,
+      "all_column_statistics_samples_and_containment_match_after_renaming": true
+    },
+    {
+      "mode": "pk_null",
+      "rate": 0.01,
+      "all_column_statistics_samples_and_containment_match_after_renaming": true
+    },
+    {
+      "mode": "pk_null",
+      "rate": 0.1,
+      "all_column_statistics_samples_and_containment_match_after_renaming": true
+    }
+  ],
+  "achieved_nulls": [
+    {
+      "dataset": "beaver_stripped",
+      "mode": "pk_null",
+      "rate": 0.001,
+      "requested_rate_pct": 0.1,
+      "selected_columns": 175,
+      "selected_cells": 747200,
+      "additional_null_cells": 754,
+      "before_null_pct": 4.999732334047109,
+      "after_null_pct": 5.100642398286938,
+      "original_nonnull_values_removed_pct": 0.10622082097142745
+    },
+    {
+      "dataset": "beaver_obfuscated",
+      "mode": "pk_null",
+      "rate": 0.001,
+      "requested_rate_pct": 0.1,
+      "selected_columns": 175,
+      "selected_cells": 747200,
+      "additional_null_cells": 754,
+      "before_null_pct": 4.999732334047109,
+      "after_null_pct": 5.100642398286938,
+      "original_nonnull_values_removed_pct": 0.10622082097142745
+    },
+    {
+      "dataset": "beaver_stripped",
+      "mode": "pk_null",
+      "rate": 0.01,
+      "requested_rate_pct": 1.0,
+      "selected_columns": 175,
+      "selected_cells": 747200,
+      "additional_null_cells": 7117,
+      "before_null_pct": 4.999732334047109,
+      "after_null_pct": 5.952221627408994,
+      "original_nonnull_values_removed_pct": 1.0026174838907813
+    },
+    {
+      "dataset": "beaver_obfuscated",
+      "mode": "pk_null",
+      "rate": 0.01,
+      "requested_rate_pct": 1.0,
+      "selected_columns": 175,
+      "selected_cells": 747200,
+      "additional_null_cells": 7117,
+      "before_null_pct": 4.999732334047109,
+      "after_null_pct": 5.952221627408994,
+      "original_nonnull_values_removed_pct": 1.0026174838907813
+    },
+    {
+      "dataset": "beaver_stripped",
+      "mode": "pk_null",
+      "rate": 0.1,
+      "requested_rate_pct": 10.0,
+      "selected_columns": 175,
+      "selected_cells": 747200,
+      "additional_null_cells": 71083,
+      "before_null_pct": 4.999732334047109,
+      "after_null_pct": 14.512981798715204,
+      "original_nonnull_values_removed_pct": 10.013918590334187
+    },
+    {
+      "dataset": "beaver_obfuscated",
+      "mode": "pk_null",
+      "rate": 0.1,
+      "requested_rate_pct": 10.0,
+      "selected_columns": 175,
+      "selected_cells": 747200,
+      "additional_null_cells": 71083,
+      "before_null_pct": 4.999732334047109,
+      "after_null_pct": 14.512981798715204,
+      "original_nonnull_values_removed_pct": 10.013918590334187
+    },
+    {
+      "dataset": "beaver_stripped",
+      "mode": "fk_null",
+      "rate": 0.5,
+      "requested_rate_pct": 50.0,
+      "selected_columns": 298,
+      "selected_cells": 1178408,
+      "additional_null_cells": 535310,
+      "before_null_pct": 9.167113597327921,
+      "after_null_pct": 54.593655168668235,
+      "original_nonnull_values_removed_pct": 50.011117526266325
+    },
+    {
+      "dataset": "beaver_obfuscated",
+      "mode": "fk_null",
+      "rate": 0.5,
+      "requested_rate_pct": 50.0,
+      "selected_columns": 298,
+      "selected_cells": 1178408,
+      "additional_null_cells": 535310,
+      "before_null_pct": 9.167113597327921,
+      "after_null_pct": 54.593655168668235,
+      "original_nonnull_values_removed_pct": 50.011117526266325
+    },
+    {
+      "dataset": "beaver_stripped",
+      "mode": "fk_null",
+      "rate": 0.9,
+      "requested_rate_pct": 90.0,
+      "selected_columns": 298,
+      "selected_cells": 1178408,
+      "additional_null_cells": 963414,
+      "before_null_pct": 9.167113597327921,
+      "after_null_pct": 90.9226685494328,
+      "original_nonnull_values_removed_pct": 90.00655840625123
+    },
+    {
+      "dataset": "beaver_obfuscated",
+      "mode": "fk_null",
+      "rate": 0.9,
+      "requested_rate_pct": 90.0,
+      "selected_columns": 298,
+      "selected_cells": 1178408,
+      "additional_null_cells": 963414,
+      "before_null_pct": 9.167113597327921,
+      "after_null_pct": 90.9226685494328,
+      "original_nonnull_values_removed_pct": 90.00655840625123
+    }
+  ]
+}

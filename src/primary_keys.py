@@ -3,14 +3,14 @@ Stage 2a: single-column primary keys from Stage 1 profiles. No LLM, no declared 
 
 Score (adapted from DBAutoDoc):
     u      = |distinct(c)| / |rows(T)|
-    reject   any null, most values empty or zero, or a name on the semantic blacklist
+    reject   a missing share e above missing_cap, most values empty or zero, or a name on the semantic blacklist
              (date/time, quantity, financial, descriptive text)
     s_PK   = 50·f(u) + 20·n + 15·d + 15·p
       f(u) = u for u >= 0.95, linear from (u_floor, 0) to (0.95, 0.95) below that
       n    = 1 if the name matches the PK pattern (.*[Ii][Dd]$)
       d    = INT/BIGINT/UUID 1.0, VARCHAR 0.6, TEXT/BLOB 0.2, other 0.3
       p    = sequential int / UUID 15, natural key code 10, composite-derived 5 (all /15)
-    then   × 0.7 if nulls, × 0.5 if unique but the name is atypical, × (1 - 0.6·l_FK)
+    then   × (1 - e), e = missing share (nulls + placeholders), × 0.5 if unique but the name is atypical, × (1 - 0.6·l_FK)
            + 20 surrogate boost when the name is `id` or `{table}_id`, u >= 0.95, d >= 0.9
            × phi(position): 1.0, 0.85, 0.70, then 0.55
     accept s >= 70; the best accepted column is the table's primary key.
@@ -41,7 +41,13 @@ Choices the paper leaves open (all in DEFAULTS, change them there or on the CLI)
   - natural key code = short code-like strings: profile role "code", or a VARCHAR whose
     values are all upper/digit codes without spaces up to code_max_len (e.g. BIRD CDSCode).
   - DuckDB stores SQLite TEXT as VARCHAR, so the TEXT score (0.2) only fires for BLOB.
-  - The null penalty is unreachable while reject_nulls is on (any null is a hard reject).
+  - missing share e = (nulls + placeholder rows) / rows replaces the flat x0.7 null penalty: the score is
+    multiplied by (1 - e), recorded as multipliers["missing"].
+  - Nulls are handled by e only (no switch): a column is rejected when e > missing_cap (default 0.5, --missing-cap,
+    'none' = no cap; reason "missing share e=<e> over cap <cap>"), nulls and placeholders both count as missing, and
+    u = distinct_real / (rows - nulls - placeholder rows), unclamped (a warning is printed if u > 1). Stage 1 uses
+    the same cap for its key-like targets.
+  - null_check: the "mostly empty or zero" rejection is off (empty_or_zero_max None).
   - The blacklist is matched on name tokens (snake_case/camelCase parts) and skipped for
     names that match the PK pattern, so payment_id or date_id are not rejected.
   - l_FK comes from names: 1.0 when the name minus its id suffix names another table
@@ -62,6 +68,7 @@ Output: out/keys/<dataset>/<run>/<db_id>.json
 import argparse
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -78,11 +85,10 @@ DEFAULTS = {
     "u_floor": 0.5,
     "u_full": 0.95,
     "pk_name_pattern": r"[Ii][Dd]$",
-    "reject_nulls": True,
-    "empty_or_zero_max": 0.5,         # "most values are empty or zero"
+    "empty_or_zero_max": None,        # "most values are empty or zero"; None: off (null_check)
     "seq_min_density": 0.9,
     "code_max_len": 20,
-    "null_penalty": 0.7,
+    "missing_cap": 0.5,               # a column whose missing share e exceeds this is rejected; None: no cap
     "atypical_name_penalty": 0.5,
     "fk_penalty": 0.6,
     "surrogate_boost": 20,
@@ -90,6 +96,8 @@ DEFAULTS = {
     "use_names": True,
     # frozen 2026-10-23 from the Spider dev ablation (docs/column_profiling.md §6); `--rules` alone = none
     "rules": ["R1", "R4", "R5"],
+    "paper_nulls": False,             # True: DBAutoDoc's own null handling, u = distinct / rows and x0.7 when any
+                                      # value is null, in place of u over present values and x(1 - e)  [Paper]
     # R1
     "ref_min_containment": 0.95,
     "ref_min_distinct": {"int": 10, "text": 2},
@@ -211,12 +219,21 @@ def referenced(profile, cfg):
     return out
 
 
+def missing_share(prof):
+    """e = (nulls + placeholder rows) / rows. Read from Stage 1 (missing_share); older profiles are recomputed."""
+    if "missing_share" in prof:
+        return prof["missing_share"]
+    n = prof["rows"]
+    return (prof["nulls"] + round(prof["placeholder_rate"] * n)) / n if n else 1.0
+
+
 def hard_reject(prof, cfg, use_names):
     if prof["rows"] == 0:
         return "empty table"
-    if cfg["reject_nulls"] and prof["nulls"]:
-        return "has nulls"
-    if prof["placeholder_rate"] + prof["zero_rate"] > cfg["empty_or_zero_max"]:
+    e = missing_share(prof)
+    if cfg["missing_cap"] is not None and e > cfg["missing_cap"]:
+        return f"missing share e={e:.3f} over cap {cfg['missing_cap']}"
+    if cfg["empty_or_zero_max"] is not None and prof["placeholder_rate"] + (0 if prof.get("zero_missing") else prof["zero_rate"]) > cfg["empty_or_zero_max"]:
         return "mostly empty or zero"
     if use_names and not key_like_name(prof["name"], cfg):
         words = set(tokens(prof["name"]))
@@ -236,7 +253,14 @@ def score_column(prof, table, other_tables, cfg, use_names, referenced_by=()):
         total = sum(w.values())
         w = {k: v + spill * v / total for k, v in w.items()}
 
-    u = prof["distinct"] / prof["rows"]
+    # unique among non-missing values (not null, not a placeholder): distinct_real counts only those, so u <= 1
+    present = prof["rows"] - prof["nulls"] - round(prof["placeholder_rate"] * prof["rows"]) - prof.get("copy_rows", 0)
+    u = prof.get("distinct_real", prof["distinct"]) / max(1, present)
+    if cfg.get("paper_nulls"):
+        u = prof["distinct"] / max(1, prof["rows"])
+    if u > 1 + 1e-9:
+        print(f"  WARNING u={u:.4f} > 1: {table}.{prof['name']} rows={prof['rows']} nulls={prof['nulls']} "
+              f"distinct_real={prof.get('distinct_real')}", file=sys.stderr)
     p_points, p_kind = pattern_score(prof, cfg)
     parts = {"u": u, "f_u": f_u(u, cfg), "dtype": dtype_score(prof["declared_type"]),
              "pattern": p_points / 15, "pattern_kind": p_kind}
@@ -249,9 +273,13 @@ def score_column(prof, table, other_tables, cfg, use_names, referenced_by=()):
         parts["referenced_by"] = list(referenced_by)
 
     mult = {}
-    if prof["nulls"]:
-        mult["nulls"] = cfg["null_penalty"]
-    boost = 0
+    e = missing_share(prof)
+    if cfg.get("paper_nulls"):
+        if prof["nulls"]:
+            mult["nulls"] = 0.7
+    elif e > 0:
+        mult["missing"] = 1 - e
+    boost, boost_parts = 0, {}
     if use_names:
         stem = id_stem(prof["name"], cfg)
         own = table_forms(table)
@@ -264,9 +292,10 @@ def score_column(prof, table, other_tables, cfg, use_names, referenced_by=()):
             mult["fk_likelihood"] = 1 - cfg["fk_penalty"] * l_fk
         surrogate = norm(prof["name"]) == "id" or (parts["name"] and stem in own)
         if surrogate and u >= cfg["u_full"] and parts["dtype"] >= 0.9:
-            boost = cfg["surrogate_boost"]
+            boost = boost_parts["surrogate"] = cfg["surrogate_boost"]
     if is_referenced:
         boost += cfg["ref_bonus"]
+        boost_parts["referenced"] = cfg["ref_bonus"]
 
     phis = cfg["position_multiplier"]
     phi = phis[min(prof["position"], len(phis) - 1)]
@@ -274,8 +303,8 @@ def score_column(prof, table, other_tables, cfg, use_names, referenced_by=()):
     for m in mult.values():
         s *= m
     s = (s + boost) * phi
-    return {"score": round(s, 3), "base": round(base, 3), "parts": parts,
-            "multipliers": mult, "boost": boost, "phi": phi}
+    return {"score": round(s, 3), "base": round(base, 3), "parts": parts, "weights": w,
+            "multipliers": mult, "boost": boost, "boost_parts": boost_parts, "phi": phi}
 
 
 def score_database(profile, cfg=DEFAULTS):
@@ -316,16 +345,20 @@ def score_database(profile, cfg=DEFAULTS):
             "accept": cfg["accept"], "tables": tables}
 
 
-def load_profile(dataset, db, force=False):
+def load_profile(dataset, db, force=False, profile_cfg=None):
     """Profile from out/profiles/<dataset>/, made (and saved) first if missing."""
     path = ROOT / "out" / "profiles" / dataset / f"{db['db_id']}.json"
     if path.exists() and not force:
         return json.loads(path.read_text())
     path.parent.mkdir(parents=True, exist_ok=True)
-    prof = profile_database(open_db(db["duckdb_file"]), db["duckdb_schema"], db["tables"], PROFILE_DEFAULTS, db["db_id"])
+    prof = profile_database(open_db(db["duckdb_file"]), db["duckdb_schema"], db["tables"], profile_cfg or PROFILE_DEFAULTS, db["db_id"])
     prof.update(dataset=db["dataset"], duckdb_file=db["duckdb_file"])
     path.write_text(json.dumps(prof, indent=1, sort_keys=True, default=str))
     return json.loads(path.read_text())   # same types as a cached load (dates become strings)
+
+
+def cap_arg(text):
+    return None if str(text).lower() in ("none", "off") else float(text)
 
 
 def add_args(ap):
@@ -338,13 +371,14 @@ def add_args(ap):
     ap.add_argument("--accept", type=float, default=DEFAULTS["accept"])
     ap.add_argument("--u-floor", type=float, default=DEFAULTS["u_floor"])
     ap.add_argument("--seq-min-density", type=float, default=DEFAULTS["seq_min_density"])
-    ap.add_argument("--allow-nulls", action="store_true", help="nulls get the x0.7 penalty instead of a hard reject")
+    ap.add_argument("--missing-cap", type=cap_arg, default=DEFAULTS["missing_cap"],
+                    help="reject columns whose missing share e exceeds this (default 0.5; 'none' = no cap)")
     ap.add_argument("--reprofile", action="store_true", help="recompute Stage 1 profiles")
 
 
 def config_from(args):
     return {**DEFAULTS, "use_names": not args.no_names, "accept": args.accept, "u_floor": args.u_floor,
-            "seq_min_density": args.seq_min_density, "reject_nulls": not args.allow_nulls,
+            "seq_min_density": args.seq_min_density, "missing_cap": args.missing_cap,
             "rules": sorted(set(args.rules))}
 
 
@@ -361,7 +395,8 @@ def main():
     out_dir = ROOT / "out" / "keys" / args.dataset / args.run
     out_dir.mkdir(parents=True, exist_ok=True)
     for db in work_list(args):
-        keys = score_database(load_profile(args.dataset, db, args.reprofile), cfg)
+        keys = score_database(load_profile(args.dataset, db, args.reprofile,
+                                          {**PROFILE_DEFAULTS, "missing_cap": args.missing_cap}), cfg)
         found = sum(t["primary_key"] is not None for t in keys["tables"].values())
         print(f"  keys {db['db_id']}: primary key for {found}/{len(keys['tables'])} tables")
         (out_dir / f"{db['db_id']}.json").write_text(json.dumps(keys, indent=1, sort_keys=True))

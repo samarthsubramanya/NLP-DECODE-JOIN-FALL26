@@ -1,0 +1,505 @@
+{
+ "summary": {
+  "dataset": "bird_stripped",
+  "mode": "hard",
+  "rate": 0,
+  "gold": 101,
+  "dry": false,
+  "plain/direct": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 101,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "plain/stats": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 101,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "plain/llm": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 101,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/direct": {
+   "tp": 0,
+   "predicted": 0,
+   "gold": 101,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "repair/stats": {
+   "tp": 11,
+   "predicted": 31,
+   "gold": 101,
+   "precision": 0.3548,
+   "recall": 0.1089,
+   "f1": 0.1667
+  },
+  "repair/llm": {
+   "tp": 10,
+   "predicted": 20,
+   "gold": 101,
+   "precision": 0.5,
+   "recall": 0.099,
+   "f1": 0.1653
+  },
+  "verdicts": {
+   "plain": {},
+   "repair": {
+    "accept": 20,
+    "reject": 11,
+    "abstain": 0
+   }
+  },
+  "band_gold": {
+   "plain": {
+    "gold": 0,
+    "band": 0
+   },
+   "repair": {
+    "gold": 11,
+    "band": 31
+   }
+  }
+ },
+ "per_db": [
+  {
+   "db": "california_schools",
+   "gold": 3,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 3,
+    "verdicts": {
+     "accept": 3,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     3
+    ],
+    "llm": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "db": "card_games",
+   "gold": 7,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 9,
+    "verdicts": {
+     "accept": 7,
+     "reject": 2,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     5,
+     9
+    ],
+    "llm": [
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "db": "codebase_community",
+   "gold": 16,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 6,
+    "verdicts": {
+     "accept": 2,
+     "reject": 4,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     6
+    ],
+    "llm": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "db": "debit_card_specializing",
+   "gold": 5,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "european_football_2",
+   "gold": 16,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "financial",
+   "gold": 9,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 1,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "db": "formula_1",
+   "gold": 17,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 4,
+    "verdicts": {
+     "accept": 0,
+     "reject": 4,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     4
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "student_club",
+   "gold": 8,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 2,
+    "verdicts": {
+     "accept": 2,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     1,
+     2
+    ],
+    "llm": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "db": "superhero",
+   "gold": 11,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "thrombosis_prediction",
+   "gold": 4,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 1,
+    "verdicts": {
+     "accept": 0,
+     "reject": 1,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     1
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "db": "toxicology",
+   "gold": 5,
+   "plain": {
+    "band": 0,
+    "verdicts": {},
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     0,
+     0
+    ],
+    "llm": [
+     0,
+     0
+    ]
+   },
+   "repair": {
+    "band": 5,
+    "verdicts": {
+     "accept": 5,
+     "reject": 0,
+     "abstain": 0
+    },
+    "direct": [
+     0,
+     0
+    ],
+    "stats": [
+     5,
+     5
+    ],
+    "llm": [
+     5,
+     5
+    ]
+   }
+  }
+ ]
+}

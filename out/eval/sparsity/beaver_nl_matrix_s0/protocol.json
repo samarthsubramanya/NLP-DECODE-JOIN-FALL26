@@ -1,0 +1,77 @@
+{
+  "seed": 0,
+  "datasets": {
+    "beaver_stripped": {
+      "questions": 6068,
+      "join_evaluable_questions": 1997,
+      "by_database": {
+        "dw": 4372,
+        "nova": 889,
+        "neutron": 807
+      },
+      "questions_sha256": "91465e9ae095783bcfcfe6632bb81964b5dd86b096c387e0e345ca6f17c0b9ce"
+    },
+    "beaver_obfuscated": {
+      "questions": 6068,
+      "join_evaluable_questions": 1997,
+      "by_database": {
+        "dw": 4372,
+        "nova": 889,
+        "neutron": 807
+      },
+      "questions_sha256": "4ff72a97df6eab7099342a737cb47f417756a6a15345508e818c850d91a0067c"
+    }
+  },
+  "stages": [
+    "Stage 1 profiling",
+    "Stage 2a primary keys",
+    "Stage 2b foreign keys",
+    "statistics graph export",
+    "JoinGR retrieval and sparse NL gold scoring"
+  ],
+  "remote_llm_calls": false,
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+  "retriever": "merged",
+  "points": [
+    [
+      "clean",
+      0
+    ],
+    [
+      "pk_null",
+      0.001
+    ],
+    [
+      "pk_null",
+      0.01
+    ],
+    [
+      "pk_null",
+      0.1
+    ],
+    [
+      "fk_null",
+      0.5
+    ],
+    [
+      "fk_null",
+      0.9
+    ]
+  ],
+  "reuse": "Existing sparse inputs are read-only after condition/source/mask checks. Stage 1 profiles may be reused only with matching profiler/driver code, original command, DuckDB version, schema, seed, and unchanged input timestamps. Stages 2a/2b and NL reference/retrieval evaluation rerun. Per-case profile_cache.json records provenance.",
+  "query_cache": "Raw single-query model outputs cached; per-query table scores and per-graph adjacency lists memoized. JoinGR source and numerical formulas unchanged.",
+  "metrics": "Table scores cover all 6068 questions per case. Required-join and joint scores cover the fixed 1997 questions with fully representable equality joins. Execution-reference failures remain explicit and do not remove schema-retrieval questions.",
+  "limitations": [
+    "one seed",
+    "schema-edge availability among retrieved tables, not generated SQL correctness",
+    "gold inherits original benchmark semantics",
+    "SQL reference errors and limits are recorded separately"
+  ],
+  "jobs": 1,
+  "native_cache_limits": {
+    "DNNL_PRIMITIVE_CACHE_CAPACITY": "16",
+    "LRU_CACHE_CAPACITY": "16",
+    "MKL_DISABLE_FAST_MM": "1",
+    "OMP_NUM_THREADS": "4"
+  }
+}

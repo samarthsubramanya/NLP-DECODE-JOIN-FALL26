@@ -1,5 +1,7 @@
 # Sparsity, threshold distance, sparsity-dependent thresholds, detailed ablations and memorization (hp)
 
+> **Note (2026-12-06):** these numbers were measured with the Stage 1–2b rules before the hybrid default. The sweep now scores the hybrid rules, so a rerun gives different results. Don't compare the two directly.
+
 Owner: hp. Started 2026-11-16 from the suggestions Samarth relayed from Abhi:
 
 1. Make Spider, BIRD, FIBEN, BEAVER and KaggleDBQA as sparse and hard as possible. No new datasets.
