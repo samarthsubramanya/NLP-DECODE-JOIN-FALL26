@@ -1,64 +1,107 @@
 # DECODE-JOIN
 
-Training-free recovery of keys, joins and column descriptions from undocumented databases, feeding an unchanged JoinGR. Stages 1–4 and end-to-end retrieval run on all five benchmarks. See `docs/ddb_eval_2026-11-05.md` and `docs/beaver_repair_2026-11-06.md` for results.
+**Training-free understanding of undocumented databases for JoinGR**
 
-## The problem
+© 2026 Samarth Agasthya Mandya Subramanya, Suhas Reddy Donthi Reddy, Ushnesha Daripa, Abbhijit Venkatachalam, Hetvi Pradip Patel
 
-JoinGR needs a clean schema to build its join graph: readable names, descriptions, declared keys. Real databases often have none of that (think BIRD's `A2`–`A16`), and JoinGR's retrieval quality drops.
+Developed as a course project for **CSE 576: Topics in NLP, Fall 2026**, at **Arizona State University**.
+Course instructor: **Dr. Vivek Gupta**. Mentor: Abhijit Chakraborty.
 
-## The idea
+Our code is under the [Apache License 2.0](LICENSE). Datasets and models keep their own licenses; see [License](#license).
 
-Put a step in front of JoinGR. DECODE-JOIN takes the raw tables and produces the graph input JoinGR already accepts, so we don't touch JoinGR's code. Nothing is trained, and the LLM is frozen.
+**Contents:** [What it does](#what-it-does) · [Results](#results) · [Setup](#setup) · [Data access](#data-access) · [Demo](#demo) · [Reproduce the main results](#reproduce-the-main-results) · [Code map](#code-map) · [Status](#status) · [License](#license)
 
-1. **Profile** each column from its values, names and neighbours
-2. **Find keys and joins** with statistics (uniqueness, containment), and ask the LLM only about borderline cases. It can accept, reject or abstain, but never invent a join.
-3. **Describe** each column, marked resolved / tentative / unresolved
-4. **Refine and export** once, in JoinGR's format
+## What it does
 
-## What we're testing
+[JoinGR](https://anonymous.4open.science/r/JoinGR-E656) finds the tables needed to answer a question by walking a graph of joins. It needs declared keys, readable names and descriptions, which real databases often lack.
 
-Every database runs in three settings: **documented** (the upper bound), **stripped** (no descriptions or keys) and **obfuscated** (column names replaced too).
+DECODE-JOIN takes the raw tables and builds the graph JoinGR expects. JoinGR is not modified, nothing is trained, and the LLM is frozen.
 
-- **RQ1, structure:** how much of JoinGR's loss comes back from classic key discovery, and how much more from the LLM?
-- **RQ2, meaning:** do descriptions written from names plus values beat names alone, once we control for the model having memorized the benchmark?
-- **RQ3, sparsity:** how fast does join recovery degrade on sparse columns, and does abstaining stop false joins?
+| Stage | What it does | LLM |
+|---|---|---|
+| 1. Profile | Statistics for every column, and which columns' values are contained in others | no |
+| 2a. Keys | Scores each column as a primary key | no |
+| 2b. Joins | Scores candidate joins. Clear ones are accepted, uncertain ones go to the LLM | no |
+| 3. Review and describe | The LLM accepts, rejects or abstains on uncertain joins, and cannot add its own. Then it names and describes every column, marked resolved, tentative or unresolved | yes |
+| 4. Refine and export | One pass over the weak descriptions, then JoinGR's graph format | yes |
 
-Metrics: column and table recall@5/15, how often the full gold column set is retrieved, and join precision/recall/F1.
+We test five benchmarks (Spider, BIRD, KaggleDBQA, BEAVER, FIBEN) in two undocumented settings. **Stripped** has no keys or descriptions. **Obfuscated** also replaces column names with `col_001`, `col_002` and so on. **Documented** is JoinGR on its own full graph, for reference.
 
-## Datasets
+## Results
 
-BIRD, Spider, BEAVER, KaggleDBQA, FIBEN.
+**Retrieval:** share of questions with every needed table in the top 15 (PR@15), using the `bge` encoder. "JoinGR alone" is its dense search, because without joins its graph walk returns nothing. "Ours" is JoinGR's walk on our graph plus the top 2 dense results (`merged`).
 
-## Phases (8 weeks)
+| Benchmark | Questions | Documented | Stripped: JoinGR alone → ours | Obfuscated: JoinGR alone → ours |
+|---|---|---|---|---|
+| Spider | 459 | .998 | .998 → 1.000 | .996 → 1.000 |
+| BIRD | 1,171 | .963 | .949 → .989 | .893 → .986 |
+| KaggleDBQA | 44 | 1.000 | 1.000 → 1.000 | 1.000 → 1.000 |
+| FIBEN | 300 | .827 | .053 → .763 | .027 → .673 |
+| BEAVER (`dw`) | 120 | .492 | .308 → .392 | .158 → .400 |
 
-1. **Week 1:** confirm scope, run JoinGR and BEAVER, write the gold-column extractor from gold SQL.
-2. **Weeks 2-3:** measure the gap, build statistical key discovery, baselines on all datasets.
-3. **Weeks 4-5:** LLM adjudication for ambiguous joins, containment sweep.
-4. **Week 6:** column descriptions, memorization probes, sparsity tests.
-5. **Week 7:** blind-annotate 200+ columns, error analysis.
-6. **Week 8:** report.
+"Documented" is the better of JoinGR's dense search and walk.
 
-Early check: if the documented vs undocumented gap is tiny on Spider, we spend the rest of our effort on obfuscated BIRD/BEAVER.
+**Join discovery:** final joins compared with the joins the gold SQL uses.
 
-## Running it
+| Benchmark | Stripped P / R / F1 | Obfuscated P / R / F1 |
+|---|---|---|
+| Spider | .72 / .91 / .806 | .50 / .77 / .607 |
+| BIRD | .70 / .82 / .758 | .57 / .80 / .669 |
+| KaggleDBQA | .75 / .55 / .632 | .67 / .55 / .600 |
+| FIBEN | .63 / .57 / .597 | .61 / .63 / .623 |
+| BEAVER (`dw`) | .13 / .54 / .207 | .08 / .39 / .133 |
 
-Run everything from this folder. Stages 1–2b need no LLM and no GPU.
+Limits to keep in mind:
+- **BEAVER is not solved.** Most of the joins we predict there are not used by the gold SQL, and retrieval stays below JoinGR's documented graph.
+- **Spider and KaggleDBQA have almost no room to improve** on table retrieval, so they say little about the method.
+- **The 2 dense slots in `merged` were chosen on these same questions**, so those scores may be slightly optimistic.
+- **A description marked resolved can still be wrong.** In the demo, a Census state code is described as a FIPS code.
 
-### 1. Setup
+## Setup
 
-Expected layout, with this repository as `quartile/`:
+Python 3.11 or later. Stages 1–2b run on a laptop without an LLM or a GPU.
+
+```bash
+git clone https://github.com/samarthsubramanya/NLP-DECODE-JOIN-FALL26.git code/decode-join-repo
+cd code/decode-join-repo
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Main dependencies: DuckDB, sqlglot, PyTorch, sentence-transformers and FAISS. The full list is in [requirements.txt](requirements.txt).
+
+Data and JoinGR sit **next to** the repository:
 
 ```text
 code/
-  quartile/                  this repository
+  decode-join-repo/          this repository (any name works)
   data/decode-join-duckdb/   benchmark DuckDB files
-  JoinGR-E656/               JoinGR, unchanged (retrieval only)
-  datasets/                  raw KaggleDBQA and FIBEN (retrieval only)
+  JoinGR-E656/               JoinGR, unchanged (grading and retrieval)
+  datasets/                  raw KaggleDBQA and FIBEN files (grading and retrieval)
 ```
 
-Get the JoinGR source from the public archive and extract it into the sibling
-directory above. The archive contains the repository contents directly, including
-`joingraph/` and `data/`:
+**LLM access (Stages 3 and 4).** We use `glm-5-3` on ASU Research Computing's Voyager gateway, which needs an ASU key. Put it in a `.env` file in the repository root. Git ignores that file; never commit it.
+
+```text
+VOYAGER_API_KEY=...
+```
+
+Replies are cached in `out/llm_cache/`, so repeating a run is free and gives the same answer. The cache is not in the repository, so a fresh clone calls the model and its wording can differ from ours.
+
+**macOS crash.** If PyTorch, FAISS and scikit-learn crash together, run `python evals/share_openmp_macos.py` once in the active environment. It makes them share one OpenMP library and keeps backups.
+
+## Data access
+
+**1. Benchmark databases (about 20 GB).** All five benchmarks in all settings are on Hugging Face at [SuhxsReddy/decode-join-duckdb](https://huggingface.co/datasets/SuhxsReddy/decode-join-duckdb). The dataset is gated: log in, accept the access request on that page, then download.
+
+```bash
+hf auth login
+hf download SuhxsReddy/decode-join-duckdb --repo-type dataset --local-dir ../data/decode-join-duckdb
+```
+
+To try one benchmark, skip the download. Each file is fetched when first used. Set `DECODE_JOIN_DUCKDB_DIR` to keep the files somewhere else.
+
+**2. JoinGR**, for grading and retrieval:
 
 ```bash
 curl -fL https://anonymous.4open.science/api/repo/JoinGR-E656/zip -o /tmp/JoinGR-E656.zip
@@ -66,57 +109,52 @@ mkdir ../JoinGR-E656
 python -m zipfile -e /tmp/JoinGR-E656.zip ../JoinGR-E656
 ```
 
-Python 3.11 or later:
+**3. Raw KaggleDBQA and FIBEN files**, for grading and retrieval on those two. IBM's FIBEN repository is no longer public, so we keep the two files we need in `data/fiben/`.
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/Chia-Hsuan-Lee/KaggleDBQA.git ../datasets/KaggleDBQA
+mkdir -p ../datasets/fiben-benchmark
+cp data/fiben/FIBEN.sql data/fiben/FIBEN_Queries.json ../datasets/fiben-benchmark/
 ```
 
-On macOS, PyTorch, FAISS and scikit-learn wheels may bundle separate OpenMP
-runtimes, causing a native crash when used together. If that happens, run
-`python evals/share_openmp_macos.py` in the active environment. It links FAISS and
-scikit-learn to PyTorch's ABI-compatible runtime and keeps the original libraries
-as backups. It does not enable duplicate-runtime suppression.
+**What is already in the repository:** the list of databases per benchmark (`out/filtered/`), gold columns (`gold/`), and saved scores (`out/eval/`). Don't re-run the filter for KaggleDBQA: 4 of its 8 databases were added by hand to match JoinGR's table pool, and the filter would drop them.
 
-Download the benchmark files (about 20 GB). `src/duckdb_driver.py` reads this folder, or `$DECODE_JOIN_DUCKDB_DIR`, and otherwise downloads each file from Hugging Face when first used.
+Original sources: [Spider](https://yale-lily.github.io/spider), [BIRD](https://bird-bench.github.io/), [KaggleDBQA](https://github.com/Chia-Hsuan-Lee/KaggleDBQA), [BEAVER](https://huggingface.co/collections/beaverbench/beaver-dataset), FIBEN (IBM).
+
+## Demo
+
+One small database, start to finish: three tables whose columns are only called `col_001`, `col_002` and so on. It prints the input, each stage and the output. Press Enter to move on.
 
 ```bash
-hf download SuhxsReddy/decode-join-duckdb --repo-type dataset --local-dir ../data/decode-join-duckdb
+python demo/demo.py
 ```
 
-For Stages 3 and 4, put `VOYAGER_API_KEY=...` in `.env`. They use `glm-5-3` on ASU's Voyager gateway. Replies are cached in `out/llm_cache/`, so reruns are free.
+It recovers both joins the gold SQL uses. The LLM rejects one false join and leaves one column blank. It takes a few seconds with cached replies. Without them, Stage 3 needs the key and a few minutes.
 
-The work lists in `out/filtered/` are committed, so no filtering step is needed. **Don't re-run the filter for KaggleDBQA:** 4 of its 8 databases were added by hand so the retrieval pool matches JoinGR's, and the filter removes them.
+## Reproduce the main results
 
-### 2. Run the pipeline
+Datasets are `spider`, `bird`, `kaggledbqa`, `beaver` and `fiben`, each with `_stripped` or `_obfuscated`. Run everything from the repository root.
 
-Datasets are `bird`, `spider`, `beaver`, `kaggledbqa` and `fiben`, each also with `_stripped` or `_obfuscated`. For obfuscated datasets, add `--no-names` to Stage 2a.
+**1. Keys and joins (no LLM):**
 
 ```bash
-python src/profile_columns.py --dataset bird --force
-python src/profile_columns.py --dataset bird --overlaps
-python src/primary_keys.py --dataset bird --run ddb
-python src/foreign_keys.py --dataset bird --keys-run ddb --run ddb
-python src/describe_columns.py --dataset bird --joins-run ddb --run ddb_low --reasoning-effort low --workers 8
-python src/export_joingr.py --dataset bird --stage3-run ddb_low --run ddb_full --reasoning-effort low --workers 8
+DS=kaggledbqa_stripped
+python src/profile_columns.py --dataset $DS --force
+python src/profile_columns.py --dataset $DS --overlaps
+python src/primary_keys.py --dataset $DS --run hybrid        # obfuscated datasets: add --no-names
+python src/foreign_keys.py --dataset $DS --keys-run hybrid --run hybrid
 ```
 
-Add `--databases <id> ...` to any stage to run only some databases, and `--no-describe` to Stage 3 when only joins matter.
+Add `--databases <id> ...` to any stage to run only some databases. `--overlaps` must run before the last step, because Stage 2b uses it to find candidates for tables left without a join.
 
-**Stage 2b defaults to the hybrid rules.** They include the repair for truncated data: tables left with no join get candidates from shared values, which is why `--overlaps` must run before Stage 2b. Pass `--repair-isolated 0` to turn only the repair off, or `--preset plain` for the plain rules; neither needs the overlaps.
-
-### 3. Grade joins
+**2. LLM review, descriptions and export:**
 
 ```bash
-python evals/grade_joins_all.py --dataset bird --run ddb_low
-python evals/join_attribution.py --dataset bird --run ddb_low
+python src/describe_columns.py --dataset $DS --joins-run hybrid --run hybrid_low --reasoning-effort low
+python src/export_joingr.py --dataset $DS --stage3-run hybrid_low --run hybrid_full --reasoning-effort low
 ```
 
-Grading `beaver` and `kaggledbqa` needs the graphs from the next step.
-
-### 4. Score retrieval
-
-One-time setup per benchmark, shown for `kaggledbqa`. JoinGR ships graphs for `bird`, `spider` and `beaver`, so run `build_graph` only for `kaggledbqa` and `fiben`. The first `index` run downloads the encoders.
+**3. Prepare JoinGR, once per benchmark.** JoinGR ships graphs for Spider, BIRD and BEAVER, so `build_graph` is only for `kaggledbqa` and `fiben`. The first `index` run downloads the encoders.
 
 ```bash
 python -m baselines.build_graph --dataset kaggledbqa
@@ -125,231 +163,68 @@ python -m baselines.index --dataset kaggledbqa --setting documented
 python -m baselines.index --dataset kaggledbqa --setting stripped
 ```
 
-Then score JoinGR alone and the pipeline's graph. This reports dense (`vanilla`), walk (`heuristic`) and `merged`, and saves per-question rankings in `results/`.
+**4. Score:**
 
 ```bash
-python evals/score_joingr.py alone kaggledbqa stripped
-python evals/score_joingr.py pipeline kaggledbqa_stripped ddb_full
-python evals/rescued_lost.py kaggledbqa stripped ddb_full
+python evals/grade_join_f1.py --run hybrid_low $DS            # join table above
+python evals/score_joingr.py pipeline $DS hybrid_full         # retrieval table, ours
+python evals/score_joingr.py alone kaggledbqa stripped        # retrieval table, JoinGR alone
 ```
 
-### 5. Other experiments
+`score_joingr.py` prints `vanilla` (dense search), `heuristic` (graph walk) and `merged` for two encoders.
 
-Truncation test (needs the LLM and the retrieval setup):
+**Other experiments:**
 
-```bash
-evals/run_truncation.sh /tmp/trunc 0.5 0 bird bird_obfuscated
-```
+| Experiment | Where |
+|---|---|
+| Sparsity: nulls, placeholders, missing rows, duplicated keys | `evals/sparsity_sweep.py`, [docs/rq3_results.md](docs/rq3_results.md), [docs/sparsity_hp_results.md](docs/sparsity_hp_results.md) |
+| Questions and answers for sparsified databases | [docs/sparse_gold.md](docs/sparse_gold.md) |
+| Component ablation | `evals/ablation/`, [docs/ablation_hp.md](docs/ablation_hp.md) |
+| Truncated tables | `evals/run_truncation.sh`, [docs/beaver_repair_2026-11-06.md](docs/beaver_repair_2026-11-06.md) |
+| Memorization | `evals/memorization/`, `evals/perturb_values.py` |
 
-Batching (`--batch-columns`, `--batch-candidates`) is off by default. We don't recommend it; see `docs/stage3_summary.md`.
+Those write-ups are dated, and most describe runs from before the current Stage 2b rules, so their numbers can differ from the tables above.
 
-### 6. Tests
+**Tests:**
 
 ```bash
 python -m pytest tests -q
 ```
 
-### Portable natural-language sparse gold
-
-Use `out/sparse_filtered/<benchmark>_<variant>/` for the original
-benchmark natural-language questions, with SQL and labels mapped to stripped or
-obfuscated schemas. The natural language is preserved verbatim.
-
-Build the frozen question sets once, using the `nlp` environment and cached data:
-
-```bash
-conda activate nlp
-python evals/build_sparse_nl_gold.py
-```
-
-The builder uses the original sources configured by `out/filtered/*/summary.json`
-(or the existing filtered question file). A compact, source-attributed copy of
-KaggleDBQA's original questions is in `data/kaggledbqa/questions.jsonl`. Questions
-must read at least two real tables, resolve against the documented schema, and
-bind in DuckDB. Rejections, including dialect/type incompatibilities, are saved in
-`rejected.jsonl`. Selection never depends on a sparse answer or a model output.
-The same question IDs and NL are used for stripped and obfuscated variants;
-scope-aware renaming changes physical SQL columns while preserving CTE/output aliases.
-
-Each variant has one fixed `questions.jsonl` and `manifest.json`. Rebuilding an
-identical question set is a no-op; changing it requires a new versioned `--out`.
-Do not overwrite the question set to accommodate a particular rate or seed.
-
-Generate sparse gold answers from the frozen NL/SQL questions and the actual
-sparse database. Sparsification mode, rate, and seed are not inputs to this step:
-
-```bash
-conda activate nlp
-python evals/observe_sparse_nl_gold.py \
-  --gold out/sparse_filtered/beaver_stripped \
-  --db-dir out/sparse_runs/beaver_stats_matrix_s0/beaver_stripped/fk_null_0.5_s0/databases
-```
-
-Use the matching stripped/obfuscated gold. The database filenames and schemas must
-match `out/filtered/<variant>/databases.json`. The gold directory contains the
-fixed `questions.jsonl` and its integrity/provenance manifest. Every retained SQL
-query is executed against the supplied sparse records to compute its reference
-answer; original clean answers are not copied to the sparse benchmark. Original
-NL, SQL, table labels, and join labels remain in the frozen questions file.
-
-New `conditions.jsonl` rows link to those questions with `query_id` and contain the
-actual expected SQL result, execution status, dataset, and database `snapshot_id`.
-They have no `mode`, `rate`, or `seed` fields or placeholders. The answer manifest
-uses `format: "sparse_sql_answers_v1"` and `input_snapshot: {dataset, snapshot_id}`.
-The snapshot is derived from database file hashes and logical DB/schema mappings.
-By default, the output folder takes the sparse input directory name. For the
-standard `<dataset>/<copy>/databases` layout, it becomes `<dataset>__<copy>`.
-The example writes `beaver_stripped/conditions/beaver_stripped__fk_null_0.5_s0/`.
-Use `--name` to set a different dataset label, or `--out` for an explicit path.
-Snapshot fingerprints remain the identity used for evaluation.
-
-The observer reads databases read-only. It requires neither `condition.json` nor
-sparsification metadata, and does not infer injection percentages from NULL
-counts. Known generator settings can be retained as optional manifest provenance
-and used for impact annotations. Original question selection and expected SQL
-answers never depend on those settings. Use a fresh `--out` to regenerate answers;
-existing observations are not overwritten.
+## Code map
 
 ```text
-out/sparse_filtered/beaver_stripped/
-  questions.jsonl                         # fixed original NL, SQL, tables, joins
-  manifest.json                           # frozen questions hash and provenance
-  rejected.jsonl
-  conditions/
-    beaver_stripped__fk_null_0.5_s0/
-      conditions.jsonl                    # sparse answers linked by query_id
-      manifest.json                       # gold and database fingerprints
+src/                 the pipeline, one file per stage
+  duckdb_driver.py     opens the benchmark files (local copy or Hugging Face)
+  profile_columns.py   Stage 1   -> out/profiles/, out/overlaps/
+  primary_keys.py      Stage 2a  -> out/keys/
+  foreign_keys.py      Stage 2b  -> out/joins/
+  describe_columns.py  Stage 3   -> out/descriptions/
+  export_joingr.py     Stage 4   -> out/joingr/
+demo/                the demo and its transcript
+baselines/           adapter around JoinGR: graphs, indexes, retrieval
+evals/               grading, sparsity, ablation and memorization experiments
+data/                loaders and name mappings for each benchmark
+gold/                gold columns extracted from the gold SQL
+poc/                 the first prototype; Stages 3 and 4 still use its LLM client and exporter
+docs/                design notes and results for each stage
+tests/               unit tests
+licenses/            licenses of the datasets and the LLM
 ```
 
-To observe multiple sparse copies using the same fixed question files, create a
-JSON plan with `jobs`, each containing `gold`, `db_dir`, and optional `name`/`out`.
-Paths are absolute or relative to the working directory. Run the saved plan
-for the two currently available local copies:
+Each stage reads the previous stage's JSON files, so any stage can be rerun or inspected on its own. Declared keys, gold SQL and shipped descriptions are used only for grading, never by the pipeline.
 
-```bash
-python evals/observe_sparse_nl_gold.py \
-  --batch out/sparse_filtered/observation_jobs.json --resume
-```
+## Status
 
-The batch checks that all requested inputs exist before executing SQL, then writes
-one answer directory per sparse copy. Its `.results.json` index maps dataset names
-to gold and answer paths for downstream evaluation. `--resume` verifies completed
-answers against frozen gold, actual database hashes, and execution limits before
-reusing them. Five copies of each of five benchmarks require 25 answer files and
-five fixed question files per schema variant; both variants require 50 answer
-files and ten question files. The current plan uses only the two saved local
-copies explicitly selected for observation.
+**Complete:** all four stages on five benchmarks in both undocumented settings, join grading, JoinGR retrieval, the sparsity sweep without the LLM, and the test suite.
 
-The scorer/retriever also read historical condition files. Graphs evaluated
-against new answer files must carry the matching `input_snapshot` from the answer
-manifest; fresh pipeline runs attach it automatically. Mode/rate/seed remain
-parameters of synthetic data generation and pipeline experiments.
+**In progress:** comparing our descriptions with [DBAutoDoc](https://www.npmjs.com/package/@memberjunction/db-auto-doc)'s on KaggleDBQA, the same comparison on the other benchmarks, and carrying the sparsity tests through to retrieval.
 
-Each condition retains **every frozen question**, including empty results and SQL
-execution failures. Successful references contain result row counts, typed sample
-rows, and exact multiset/order hashes. Duplicate result rows are preserved.
-Timeouts, result-size limits, and errors have separate statuses and are never
-treated as empty or correct answers. Defaults are 5 seconds and 100,000 result
-rows per query; adjust `--timeout` and `--max-rows` when needed. `zero_answer` means
-an empty result set; a scalar aggregate of zero is recorded as `scalar_zero`.
-Floating-point tolerance and ordering within ties require separate evaluation;
-an exact fingerprint is not a general semantic SQL-equivalence judge.
+## License
 
-Potential impact is the intersection of SQL column lineage and the actual
-generator's selected perturbation columns (or sampled tables). With an unknown
-external mask, impact stays unknown and the gold remains usable. `--mask` can
-supply JSON with `columns: [[db, table, shown_column], ...]` and
-`tables: [[db, table], ...]`. Optional `--reference <clean-observation-directory>`
-records whether successful results differ from the clean reference. Neither
-impact nor changed/empty results filters the question set.
+- **Our code and documentation:** [Apache License 2.0](LICENSE), with the copyright notice in [NOTICE](NOTICE). This covers `src/`, `demo/`, `baselines/`, `evals/`, `poc/`, `tests/`, `docs/` and the Python loaders in `data/`.
+- **Dataset content is not covered by our license.** Files derived from the benchmarks in `data/`, `gold/` and `out/`, and the DuckDB copies on Hugging Face, stay under each dataset's license. Spider, BIRD and KaggleDBQA are CC BY-SA 4.0, BEAVER is MIT and FIBEN is Apache 2.0.
+- **GLM-5.3** is under its own GLM-5.3 License. We call it through a gateway and include no weights.
+- **JoinGR and DBAutoDoc** are used but not included.
 
-The corpus inherits original benchmark SQL semantics over the available records.
-It does not automatically rewrite joins or claim to recover information removed
-by sparsification. Completeness wording is flagged for domain review. Join
-metrics exclude queries whose full requirements cannot be represented as exact
-equality pairs (for example non-equality joins, alternative predicates, and
-ambiguous/repeated table references); their table metrics remain available.
-
-The existing scorer/retriever accept a separate `--conditions` directory:
-
-```bash
-python evals/retrieve_sparse_gold.py \
-  --gold out/sparse_filtered/beaver_stripped \
-  --conditions out/sparse_filtered/beaver_stripped/conditions/beaver_stripped__fk_null_0.5_s0 \
-  --graph /path/to/graph_for_this_sparse_copy.json \
-  --encoder minilm --method merged --out out/eval/natural_sparse_retrieval.jsonl
-```
-
-The pipeline runner also supports portable gold and creates its condition file
-automatically after materialization. Portable runs default to
-`out/sparse_runs/nl/<dataset>/<condition>/`, separate from older template runs.
-For example, a previously unlisted rate and seed:
-
-```bash
-python evals/run_sparse_pipeline.py --dataset beaver_obfuscated \
-  --gold out/sparse_filtered/beaver_obfuscated \
-  --mode fk_null --rate 0.75 --seed 7 --encoder minilm --method merged \
-  --no-llm
-```
-
-Omit `--no-llm` to include LLM adjudication/descriptions/refinement. Building or
-observing the gold requires no LLM calls. Retrieval scores still measure schema
-recovery; generating SQL and comparing its execution is a separate task.
-
-The BEAVER matrix also uses the portable NL corpora by default:
-
-```bash
-python evals/run_sparse_matrix.py --include-clean --jobs 2
-```
-
-It generates a separate condition file in each run and saves comparisons under
-`out/eval/sparsity/beaver_nl_matrix_s0/` (workspaces under
-`out/sparse_runs/beaver_nl_matrix_s0/`). Earlier template predictions are not
-reused for the NL question set.
-
-Add `--reuse-inputs` to reuse existing materialized BEAVER copies read-only while
-rerunning key/join inference and NL evaluation. The runner checks the condition
-and original source/mask contract before linking the input directory. Stage 1
-profiles are reused only when the profiler/driver code, original command, seed,
-DuckDB version, schema coverage, and input timestamps still match; otherwise
-profiling reruns. Cache provenance is saved in `profile_cache.json`.
-Standalone runs accept `--input-dir <existing-databases-directory>` for the same
-purpose. Raw single-query encodings are cached across conditions; repeated graph
-scores are memoized without changing JoinGR's formulas or rankings.
-
-Compare the old NL/SQL gold and portable gold after completing that matrix:
-
-```bash
-python evals/compare_sparse_gold.py
-```
-
-This compares the original 7,961-question filtered pool, the historical 120-query
-DW retrieval benchmark, and the new 6,068-question corpus on identical saved
-graphs with the same 381-table pool. It reuses existing rankings and only ranks
-additional question texts. Outputs under
-`out/eval/sparsity/beaver_old_vs_sparse_gold_s0/` include precision, recall, F1,
-all-table recovery, shared-question differences, corpus/label audits, and counts
-of table-complete questions that still lack required join edges. Different
-full-cohort scores reflect selection/composition; shared-question results and
-added join diagnostics should be used to assess evaluation improvements.
-
-Shared schema and sparsification helpers live in `evals/sparse_gold_common.py`.
-The former template builder and generated template corpora have been retired.
-Original source/mask metadata for existing sparse inputs is preserved under
-`out/sparse_filtered/provenance/`; saved inputs and condition observations refer
-to those records. Historical template scores and run snapshots remain as records
-of those experiments. Use the portable NL commands above for new evaluations.
-
-### Results
-
-Saved scores are in `out/eval/`, and the write-ups are in `docs/`: `ddb_eval_2026-11-05.md` (all benchmarks), `beaver_repair_2026-11-06.md` (repair, merged ranking, truncation test), `rq3_plan.md` (sparsity plan).
-
-## Where things are
-
-JoinGR: https://anonymous.4open.science/r/JoinGR-E656
-CoreT: https://github.com/UKPLab/emnlp2026-core-t
-BEAVER: Code: https://github.com/beaverbench/beaver , Dataset: https://huggingface.co/collections/beaverbench/beaver-dataset
-Spider: https://yale-lily.github.io/spider
-BIRD: https://bird-bench.github.io/
-KaggleDBQA: https://www.microsoft.com/en-us/research/publication/kaggledbqa-realistic-evaluation-of-text-to-sql-parsers/
-FIBEN: https://github.com/IBM/fiben-benchmark
+License texts, sources and the changes we made are in [licenses/](licenses/README.md).
