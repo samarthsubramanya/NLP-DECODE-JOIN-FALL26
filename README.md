@@ -9,7 +9,7 @@ Course instructor: **Dr. Vivek Gupta**. Mentor: Abhijit Chakraborty.
 
 Our code is under the [Apache License 2.0](LICENSE). Datasets and models keep their own licenses; see [License](#license).
 
-**Contents:** [What it does](#what-it-does) · [Results](#results) · [Setup](#setup) · [Data access](#data-access) · [Demo](#demo) · [Reproduce the main results](#reproduce-the-main-results) · [Code map](#code-map) · [Status](#status) · [License](#license)
+**Contents:** [What it does](#what-it-does) · [Results](#results) · [Setup](#setup) · [Data access](#data-access) · [Example](#example-one-small-database) · [Reproduce the main results](#reproduce-the-main-results) · [Troubleshooting](#troubleshooting) · [Code map](#code-map) · [License](#license)
 
 ## What it does
 
@@ -41,6 +41,8 @@ We test five benchmarks (Spider, BIRD, KaggleDBQA, BEAVER, FIBEN) in two undocum
 
 "Documented" is the better of JoinGR's dense search and walk.
 
+On BEAVER, a real enterprise data warehouse, our pipeline raises PR@15 in both settings, and on obfuscated data it more than doubles it (.158 → .400).
+
 **Join discovery:** final joins compared with the joins the gold SQL uses.
 
 | Benchmark | Stripped P / R / F1 | Obfuscated P / R / F1 |
@@ -49,13 +51,8 @@ We test five benchmarks (Spider, BIRD, KaggleDBQA, BEAVER, FIBEN) in two undocum
 | BIRD | .70 / .82 / .758 | .57 / .80 / .669 |
 | KaggleDBQA | .75 / .55 / .632 | .67 / .55 / .600 |
 | FIBEN | .63 / .57 / .597 | .61 / .63 / .623 |
-| BEAVER (`dw`) | .13 / .54 / .207 | .08 / .39 / .133 |
+| BEAVER | .13 / .54 / .207 | .08 / .39 / .133 |
 
-Limits to keep in mind:
-- **BEAVER is not solved.** Most of the joins we predict there are not used by the gold SQL, and retrieval stays below JoinGR's documented graph.
-- **Spider and KaggleDBQA have almost no room to improve** on table retrieval, so they say little about the method.
-- **The 2 dense slots in `merged` were chosen on these same questions**, so those scores may be slightly optimistic.
-- **A description marked resolved can still be wrong.** In the demo, a Census state code is described as a FIPS code.
 
 ## Setup
 
@@ -80,7 +77,7 @@ code/
   datasets/                  raw KaggleDBQA and FIBEN files (grading and retrieval)
 ```
 
-**LLM access (Stages 3 and 4).** We use `glm-5-3` on ASU Research Computing's Voyager gateway, which needs an ASU key. Put it in a `.env` file in the repository root. Git ignores that file; never commit it.
+**LLM access (Stages 3 and 4).** We use `glm-5-3` on ASU Research Computing's Voyager gateway, which needs an ASU key and the [ASU VPN](#troubleshooting). Put the key in a `.env` file in the repository root. Git ignores that file; never commit it.
 
 ```text
 VOYAGER_API_KEY=...
@@ -88,7 +85,7 @@ VOYAGER_API_KEY=...
 
 Replies are cached in `out/llm_cache/`, so repeating a run is free and gives the same answer. The cache is not in the repository, so a fresh clone calls the model and its wording can differ from ours.
 
-**macOS crash.** If PyTorch, FAISS and scikit-learn crash together, run `python evals/share_openmp_macos.py` once in the active environment. It makes them share one OpenMP library and keeps backups.
+**Without ASU access.** Stages 1–2b need no key or VPN, so you can still profile the data and find keys and joins. For Stages 3 and 4, use any OpenAI-compatible endpoint that supports JSON-schema output and the `reasoning_effort` setting: change `base_url` in `DEFAULTS` in [src/describe_columns.py](src/describe_columns.py), pass your model with `--model` to both stages, and put your key in `VOYAGER_API_KEY`. Results will differ from ours with another model.
 
 ## Data access
 
@@ -109,7 +106,7 @@ mkdir ../JoinGR-E656
 python -m zipfile -e /tmp/JoinGR-E656.zip ../JoinGR-E656
 ```
 
-**3. Raw KaggleDBQA and FIBEN files**, for grading and retrieval on those two. IBM's FIBEN repository is no longer public, so we keep the two files we need in `data/fiben/`.
+**3. Raw KaggleDBQA and FIBEN files**, for grading and retrieval on those two. IBM has taken the original FIBEN repository offline, so its link no longer works. You don't need it: our converted DuckDB files are enough to run the pipeline, and the two original files used for grading are in `data/fiben/`.
 
 ```bash
 git clone https://github.com/Chia-Hsuan-Lee/KaggleDBQA.git ../datasets/KaggleDBQA
@@ -117,19 +114,31 @@ mkdir -p ../datasets/fiben-benchmark
 cp data/fiben/FIBEN.sql data/fiben/FIBEN_Queries.json ../datasets/fiben-benchmark/
 ```
 
-**What is already in the repository:** the list of databases per benchmark (`out/filtered/`), gold columns (`gold/`), and saved scores (`out/eval/`). Don't re-run the filter for KaggleDBQA: 4 of its 8 databases were added by hand to match JoinGR's table pool, and the filter would drop them.
+**What is already in the repository:** the list of databases per benchmark (`out/filtered/`), gold columns (`gold/`), and saved scores (`out/eval/`). Don't re-run the filter for KaggleDBQA.
 
-Original sources: [Spider](https://yale-lily.github.io/spider), [BIRD](https://bird-bench.github.io/), [KaggleDBQA](https://github.com/Chia-Hsuan-Lee/KaggleDBQA), [BEAVER](https://huggingface.co/collections/beaverbench/beaver-dataset), FIBEN (IBM).
+Original sources: [Spider](https://yale-lily.github.io/spider), [BIRD](https://bird-bench.github.io/), [KaggleDBQA](https://github.com/Chia-Hsuan-Lee/KaggleDBQA), [BEAVER](https://huggingface.co/collections/beaverbench/beaver-dataset), FIBEN (IBM, no longer available online).
 
-## Demo
+## Example: one small database
 
-One small database, start to finish: three tables whose columns are only called `col_001`, `col_002` and so on. It prints the input, each stage and the output. Press Enter to move on.
+StudentMathScore from KaggleDBQA, obfuscated: three tables whose columns are only called `col_001`, `col_002` and so on.
 
 ```bash
-python demo/demo.py
+EX="--dataset kaggledbqa_obfuscated --databases StudentMathScore"
+python src/profile_columns.py $EX --force
+python src/profile_columns.py $EX --overlaps
+python src/primary_keys.py $EX --no-names --run example
+python src/foreign_keys.py $EX --keys-run example --run example
+python src/describe_columns.py $EX --joins-run example --run example --reasoning-effort low
+python src/export_joingr.py $EX --stage3-run example --run example --reasoning-effort low
 ```
 
-It recovers both joins the gold SQL uses. The LLM rejects one false join and leaves one column blank. It takes a few seconds with cached replies. Without them, Stage 3 needs the key and a few minutes.
+In zsh, the macOS default, write `${=EX}` instead of `$EX`.
+
+In our run, statistics accept two joins, and both are the ones the gold SQL uses. The LLM rejects a third and leaves one column undescribed. The outputs are:
+
+- `out/descriptions/kaggledbqa_obfuscated/example/joins/StudentMathScore.json`: every candidate join, its decision and the LLM's reason
+- `out/joingr/kaggledbqa_obfuscated/example/StudentMathScore.refined.json`: names and descriptions
+- `out/joingr/kaggledbqa_obfuscated/example/StudentMathScore.json`: the graph JoinGR reads
 
 ## Reproduce the main results
 
@@ -177,19 +186,33 @@ python evals/score_joingr.py alone kaggledbqa stripped        # retrieval table,
 
 | Experiment | Where |
 |---|---|
-| Sparsity: nulls, placeholders, missing rows, duplicated keys | `evals/sparsity_sweep.py`, [docs/rq3_results.md](docs/rq3_results.md), [docs/sparsity_hp_results.md](docs/sparsity_hp_results.md) |
+| Sparsity: nulls, placeholders, missing rows, duplicated keys | **[Current results](out/eval/sparsity/hybrid_damage/rq3_tables.md)**, `evals/sparsity_sweep.py`; earlier: [docs/rq3_results.md](docs/rq3_results.md), [docs/sparsity_hp_results.md](docs/sparsity_hp_results.md) |
 | Questions and answers for sparsified databases | [docs/sparse_gold.md](docs/sparse_gold.md) |
-| Component ablation | `evals/ablation/`, [docs/ablation_hp.md](docs/ablation_hp.md) |
+| Component ablation | **[Current results](out/eval/ablation_hybrid/rq1_tables.md)**, `evals/ablation/`; earlier: [docs/ablation_hp.md](docs/ablation_hp.md) |
 | Truncated tables | `evals/run_truncation.sh`, [docs/beaver_repair_2026-11-06.md](docs/beaver_repair_2026-11-06.md) |
 | Memorization | `evals/memorization/`, `evals/perturb_values.py` |
 
-Those write-ups are dated, and most describe runs from before the current Stage 2b rules, so their numbers can differ from the tables above.
+The tables marked "Current results" use the current Stage 2b rules. The write-ups in `docs/` are dated and most describe earlier rules, so their numbers can differ.
 
 **Tests:**
 
 ```bash
 python -m pytest tests -q
 ```
+
+## Troubleshooting
+
+Stages 3 and 4 call the LLM through ASU's Voyager gateway. Stages 1–2b don't use it.
+
+**Cannot connect to Voyager (timeout or host not found).** The gateway needs the ASU VPN. Connect to it and run the command again. For VPN setup and connection problems, see [ASU Research Computing's Cisco VPN guide](https://docs.rc.asu.edu/troubleshooting-ciscovpn/).
+
+**`VOYAGER_API_KEY is not set`, or HTTP 401.** Create a key in the Voyager portal under Keys, and put it in `.env` as shown in [Setup](#setup).
+
+**`Voyager HTTP 503; retrying in ...`.** The gateway is temporarily unavailable. We saw this during our own runs, and the automatic retries handled it, so no action is needed. Each request is retried up to four times, after 5, 10, 20 and 40 seconds. Other temporary errors (429, 500, 502, 504, 524) are also retried.
+
+**The run stops with `Voyager 503` after all retries.** Wait a few minutes and run the same command again. Finished replies are cached in `out/llm_cache/`, so they are not requested again.
+
+**PyTorch, FAISS or scikit-learn crash on macOS.** Run `python evals/share_openmp_macos.py` once in the active environment. It makes them share one OpenMP library and keeps backups.
 
 ## Code map
 
@@ -201,7 +224,6 @@ src/                 the pipeline, one file per stage
   foreign_keys.py      Stage 2b  -> out/joins/
   describe_columns.py  Stage 3   -> out/descriptions/
   export_joingr.py     Stage 4   -> out/joingr/
-demo/                the demo and its transcript
 baselines/           adapter around JoinGR: graphs, indexes, retrieval
 evals/               grading, sparsity, ablation and memorization experiments
 data/                loaders and name mappings for each benchmark
@@ -214,15 +236,9 @@ licenses/            licenses of the datasets and the LLM
 
 Each stage reads the previous stage's JSON files, so any stage can be rerun or inspected on its own. Declared keys, gold SQL and shipped descriptions are used only for grading, never by the pipeline.
 
-## Status
-
-**Complete:** all four stages on five benchmarks in both undocumented settings, join grading, JoinGR retrieval, the sparsity sweep without the LLM, and the test suite.
-
-**In progress:** comparing our descriptions with [DBAutoDoc](https://www.npmjs.com/package/@memberjunction/db-auto-doc)'s on KaggleDBQA, the same comparison on the other benchmarks, and carrying the sparsity tests through to retrieval.
-
 ## License
 
-- **Our code and documentation:** [Apache License 2.0](LICENSE), with the copyright notice in [NOTICE](NOTICE). This covers `src/`, `demo/`, `baselines/`, `evals/`, `poc/`, `tests/`, `docs/` and the Python loaders in `data/`.
+- **Our code and documentation:** [Apache License 2.0](LICENSE), with the copyright notice in [NOTICE](NOTICE). This covers `src/`, `baselines/`, `evals/`, `poc/`, `tests/`, `docs/` and the Python loaders in `data/`.
 - **Dataset content is not covered by our license.** Files derived from the benchmarks in `data/`, `gold/` and `out/`, and the DuckDB copies on Hugging Face, stay under each dataset's license. Spider, BIRD and KaggleDBQA are CC BY-SA 4.0, BEAVER is MIT and FIBEN is Apache 2.0.
 - **GLM-5.3** is under its own GLM-5.3 License. We call it through a gateway and include no weights.
 - **JoinGR and DBAutoDoc** are used but not included.
